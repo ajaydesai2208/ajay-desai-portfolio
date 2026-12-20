@@ -1,4 +1,6 @@
 import { motion, AnimatePresence } from "motion/react";
+import PropTypes from "prop-types";
+import { MotionVisibility } from "./Marquee";
 const Alert = ({ type, text }) => {
   const alertVarients = {
     hidden: { opacity: 0, y: 50, scale: 0.8 },
@@ -6,32 +8,42 @@ const Alert = ({ type, text }) => {
     exit: { opacity: 0, y: -50, scale: 0.8 },
   };
   return (
-    <AnimatePresence>
-      <motion.div
-        className="fixed z-50 flex items-center justify-center bottom-5 right-5"
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        variants={alertVarients}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-      >
-        <div
-          className={`p-2 ${
-            type === "danger" ? "bg-red-800" : "bg-royal"
-          } items-center text-indigo-100 leading-none lg:rounded-full flex lg:inline-flex rounded-md p-5`}
-        >
-          <p
-            className={`flex rounded-full ${
-              type === "danger" ? "bg-red-500" : "bg-lavender"
-            } uppercase px-2 py-1 text-xs font-semibold mr-3`}
+    <MotionVisibility>
+      {(ref, { paused, reducedMotion }) => (
+        <AnimatePresence>
+          <motion.div
+            ref={ref}
+            className="fixed z-50 flex items-center justify-center bottom-5 right-5"
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            variants={alertVarients}
+            transition={{ duration: paused || reducedMotion ? 0 : 0.3, ease: "easeInOut" }}
           >
-            {type === "danger" ? "Failed" : "Success"}
-          </p>
-          <p className="mr-2 text-left">{text}</p>
-        </div>
-      </motion.div>
-    </AnimatePresence>
+            <div
+              className={`p-2 ${
+                type === "danger" ? "bg-red-800" : "bg-royal"
+              } items-center text-indigo-100 leading-none lg:rounded-full flex lg:inline-flex rounded-md p-5`}
+            >
+              <p
+                className={`flex rounded-full ${
+                  type === "danger" ? "bg-red-500" : "bg-lavender"
+                } uppercase px-2 py-1 text-xs font-semibold mr-3`}
+              >
+                {type === "danger" ? "Failed" : "Success"}
+              </p>
+              <p className="mr-2 text-left">{text}</p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      )}
+    </MotionVisibility>
   );
+};
+
+Alert.propTypes = {
+  type: PropTypes.string.isRequired,
+  text: PropTypes.node.isRequired,
 };
 
 export default Alert;

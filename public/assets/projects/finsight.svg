@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#0d2029"/>
+  <g fill="none" stroke="#1f414b">
+    <path d="M0 220h800M0 270h800M0 320h800M0 370h800"/>
+    <path stroke="#3cdfaf" stroke-width="6" d="M-5 350l80-45 70 12 95-57 85 28 122-86 85 25 88-94 90 22 100-103"/>
+    <circle cx="620" cy="133" r="17" stroke="#90ffdb" stroke-width="6" fill="#0d2029"/>
+  </g>
+  <g font-family="Arial,sans-serif">
+    <text x="122" y="98" font-size="24" letter-spacing="4" fill="#88ebcb">PERSONAL FINANCE</text>
+    <text x="118" y="178" font-size="68" font-weight="bold" fill="white">Finsight AI</text>
+  </g>
+</svg>

@@ -1,57 +1,40 @@
-import { useEffect, useRef, useState } from "react";
 import Project from "../components/Project";
 import { myProjects } from "../constants";
-import { motion, useMotionValue, useSpring } from "motion/react";
-const Projects = () => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { damping: 10, stiffness: 50 });
-  const springY = useSpring(y, { damping: 10, stiffness: 50 });
-  const rafScheduled = useRef(false);
-  const prefersReducedMotion = useRef(false);
+import "./work.css";
 
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia) {
-      const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-      prefersReducedMotion.current = !!media.matches;
-      const listener = () => (prefersReducedMotion.current = !!media.matches);
-      media.addEventListener?.("change", listener);
-      return () => media.removeEventListener?.("change", listener);
-    }
-  }, []);
+const chapters = [
+  { id: 8, illustration: "merge", subject: "01 / Personal finance", lead: "Did I really spend that much?",
+    choice: "I use a unique transaction key in PostgreSQL so an overlapping import can’t inflate the answer. Replay a file, then try a budget rule." },
+  { id: 5, illustration: "compare", subject: "02 / Investment research", lead: "Which stock gained more?",
+    choice: "Python handles the arithmetic. The agent explains the difference with news and filings. Start both lines at 100 and the cheaper stock’s lead becomes obvious." },
+  { id: 10, illustration: "mesh", subject: "03 / Local messaging · In progress", lead: "Did that message get through?",
+    choice: "I built peer discovery and a persistent outbox into a TypeScript networking core. Drop a receipt to see why a sender might need to try again." },
+  { id: 1, illustration: "legal", subject: "04 / Syracuse University", lead: "Where does it say that?",
+    choice: "I indexed passages in Weaviate so a question could lead back to a source. Try taking the supporting passage away." },
+  { id: 9, illustration: "evaluate", subject: "05 / Applied AI", lead: "Right mood. Wrong answer.",
+    choice: "I evaluate sentiment, themes and requests separately. A single score can hide the very feature someone asked for." },
+  { id: 4, illustration: "feed", subject: "06 / Mobile video", lead: "How did they make that clip?",
+    choice: "I paired the video and its prompt in an Appwrite post. In the React Native app, the title is what makes that post searchable. Try changing it." },
+];
 
-  const handleMouseMove = (e) => {
-    if (rafScheduled.current) return;
-    rafScheduled.current = true;
-    requestAnimationFrame(() => {
-      x.set(e.clientX + 20);
-      y.set(e.clientY + 20);
-      rafScheduled.current = false;
-    });
-  };
-  const [preview, setPreview] = useState(null);
+export default function Projects() {
   return (
-    <section
-      onMouseMove={handleMouseMove}
-      className="relative c-space section-spacing"
-      id="projects"
-    >
-      <h2 className="text-heading">My Selected Projects</h2>
-      <div className="bg-gradient-to-r from-transparent via-neutral-700 to-transparent mt-12 h-[1px] w-full" />
-      {myProjects.map((project) => (
-        <Project key={project.id} {...project} setPreview={setPreview} />
-      ))}
-      {preview && (
-        <motion.img
-          className="fixed top-0 left-0 z-50 object-cover h-56 rounded-lg shadow-lg pointer-events-none w-80"
-          src={preview}
-          loading="lazy"
-          decoding="async"
-          style={{ x: springX, y: springY }}
-        />
-      )}
+    <section id="projects" className="work-section" aria-labelledby="work-title">
+      <div className="wrap work-wrap">
+        <header className="work-intro">
+          <p className="eyebrow work-kicker">Selected work</p>
+          <h2 className="section-title work-title" id="work-title">Things I’ve <em>built.</em></h2>
+          <p>Six interactive studies. The projects are real. The examples run locally with sample data.</p>
+          <a className="text-link" href="#more-work">More projects ↓</a>
+        </header>
+        {chapters.map((chapter) => (
+          <Project key={chapter.id} project={myProjects.find(p => p.id === chapter.id)} chapter={chapter} />
+        ))}
+        <div className="work-archive" id="more-work">
+          <h3>More <em>projects.</em></h3>
+          {myProjects.filter(p => !chapters.some(c => c.id === p.id)).map(project => <Project key={project.id} project={project} />)}
+        </div>
+      </div>
     </section>
   );
-};
-
-export default Projects;
+}

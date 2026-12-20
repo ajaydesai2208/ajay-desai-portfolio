@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#1f143e"/>
+  <g font-family="Arial,sans-serif">
+    <text x="120" y="90" font-size="24" letter-spacing="4" fill="#c6a6ff">LLM EVALUATION</text>
+    <text x="116" y="166" font-size="59" font-weight="bold" fill="white">Feedback Insights</text>
+    <g font-size="23" fill="#ece2ff">
+      <text x="120" y="252">Sentiment</text>
+      <text x="120" y="319">Request match</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#bba0ff" stroke-width="34" stroke-dasharray="34 14">
+    <path d="M310 245h192 M550 245h130 M310 311h48 M406 311h192 M646 311h34"/>
+  </g>
+  <path d="M502 245h34 M358 311h34 M598 311h34" stroke="#ff976e" stroke-width="34"/>
+</svg>

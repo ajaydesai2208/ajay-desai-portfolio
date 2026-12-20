@@ -1,24 +1,56 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import PropTypes from "prop-types";
 import { twMerge } from "tailwind-merge";
-export const FlipWords = ({ words, duration = 3000, className }) => {
-  const [currentWord, setCurrentWord] = useState(words[0]);
-  const [isAnimating, setIsAnimating] = useState(false);
+import { MotionVisibility } from "./Marquee";
 
-  // thanks for the fix Julian - https://github.com/Julian-AT
-  const startAnimation = useCallback(() => {
-    const word = words[words.indexOf(currentWord) + 1] || words[0];
-    setCurrentWord(word);
-    setIsAnimating(true);
-  }, [currentWord, words]);
+export const FlipWords = ({ words, duration = 3000, className }) => {
+  return (
+    <MotionVisibility>
+      {(ref, { visible, paused, reducedMotion }) => (
+        <div ref={ref} className="relative">
+          <AnimatedWords
+            words={words}
+            duration={duration}
+            className={className}
+            active={visible && !paused && !reducedMotion}
+          />
+        </div>
+      )}
+    </MotionVisibility>
+  );
+};
+
+const wordProps = {
+  words: PropTypes.arrayOf(PropTypes.string).isRequired,
+  duration: PropTypes.number,
+  className: PropTypes.string,
+};
+FlipWords.propTypes = wordProps;
+
+function AnimatedWords({ words, duration, className, active }) {
+  const [index, setIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const currentWord = words[index] ?? words[0] ?? "";
+  const wordClassName = twMerge("z-10 inline-block relative text-left", className);
 
   useEffect(() => {
-    if (!isAnimating)
-      setTimeout(() => {
-        startAnimation();
-      }, duration);
-  }, [isAnimating, duration, startAnimation]);
+    if (!active) {
+      setIsAnimating(false);
+      return;
+    }
+    if (isAnimating || words.length < 2) return;
+    const timer = window.setTimeout(() => {
+      setIndex((index + 1) % words.length);
+      setIsAnimating(true);
+    }, duration);
+    return () => window.clearTimeout(timer);
+  }, [active, index, isAnimating, words.length, duration]);
+
+  if (!active || words.length < 2) {
+    return <span className={wordClassName}>{currentWord}</span>;
+  }
 
   return (
     <AnimatePresence
@@ -48,8 +80,8 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
           scale: 2,
           position: "absolute",
         }}
-        className={twMerge("z-10 inline-block relative text-left", className)}
-        key={currentWord}
+        className={wordClassName}
+        key={index}
       >
         {/* edit suggested by Sajal: https://x.com/DewanganSajal */}
         {currentWord.split(" ").map((word, wordIndex) => (
@@ -83,4 +115,6 @@ export const FlipWords = ({ words, duration = 3000, className }) => {
       </motion.div>
     </AnimatePresence>
   );
-};
+}
+
+AnimatedWords.propTypes = { ...wordProps, active: PropTypes.bool.isRequired };

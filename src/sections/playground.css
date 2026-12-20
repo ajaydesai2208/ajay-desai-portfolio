@@ -1,0 +1,513 @@
+.flight-playground {
+  --flight-ink: #061116;
+  --flight-paper: #fff5df;
+  --flight-muted: #b7c5c5;
+  --flight-peach: #ffab6c;
+  --flight-ice: #8cdcd1;
+  --flight-line: #fff5df35;
+  --flight-edge: #b7c5c577;
+  --flight-ease: var(--ease, cubic-bezier(.22, .7, .25, 1));
+  --flight-mono: Menlo, ui-monospace, monospace;
+  --flight-inset: clamp(.8rem, 2.1vw, 1.5rem);
+  color: var(--flight-paper);
+  background: var(--flight-ink);
+  font: 400 1rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.flight-playground .flight-wrap {
+  width: min(88%, 1180px);
+  margin-inline: auto;
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--flight-line);
+}
+
+.flight-playground :is(button, textarea, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--flight-ice);
+  outline-offset: 3px;
+}
+
+.flight-playground :is(.flight-heading, .flight-status, .flight-detail-heading) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+}
+
+.flight-playground .flight-heading {
+  align-items: flex-end;
+  margin-bottom: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.flight-playground :is(.flight-kicker, .flight-version, .flight-context, .flight-detail-heading span) {
+  font: 500 .75rem/1.5 var(--flight-mono);
+}
+
+.flight-playground :is(.flight-kicker, .flight-version) {
+  color: var(--flight-peach);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.flight-playground .flight-heading h2 {
+  margin-block: .24rem .5rem;
+  font-size: clamp(2.75rem, 6.6vw, 5.8rem);
+  font-weight: 550;
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+
+.flight-playground .flight-heading em {
+  color: var(--flight-peach);
+  font: italic 400 1em/1 Georgia, serif;
+  letter-spacing: -.07em;
+}
+
+.flight-playground :is(
+  .flight-heading p:not(.flight-kicker), .flight-context, .flight-muted,
+  .flight-break-content p, .flight-step-detail > p, .flight-history-list p
+) {
+  color: var(--flight-muted);
+}
+
+.flight-playground :is(.flight-skip, .flight-link) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .35rem;
+  color: var(--flight-ice);
+  font-size: .84rem;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.flight-playground .flight-skip {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.flight-playground .flight-workbench {
+  display: grid;
+  grid-template:
+    "input review" auto
+    "lab review" 1fr / minmax(0, .82fr) minmax(0, 1.18fr);
+  border-block: 1px solid var(--flight-line);
+  background: radial-gradient(ellipse at bottom right, #ffab6c0f, transparent 70%), #09202780;
+}
+
+.flight-playground .flight-inputs { grid-area: input; min-width: 0; }
+.flight-playground .flight-breaks { grid-area: lab; min-width: 0; }
+.flight-playground .flight-review { grid-area: review; border-left: 1px solid var(--flight-line); }
+
+.flight-playground :is(.flight-request, .flight-review) {
+  min-width: 0;
+  padding: var(--flight-inset);
+}
+
+.flight-playground :is(.flight-request label, h3, h4) {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.flight-playground .flight-request textarea {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  margin-top: .55rem;
+  border: 1px solid var(--flight-edge);
+  border-left: 2px solid var(--flight-peach);
+  background: #061116a0;
+  color: inherit;
+  padding: .75rem .8rem;
+  font: inherit;
+  resize: vertical;
+}
+
+.flight-playground :is(.flight-actions, .flight-examples, .flight-break-actions, .flight-evidence) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .85rem;
+}
+
+.flight-playground .flight-context span { display: inline-block; }
+.flight-playground .flight-version { white-space: nowrap; }
+
+.flight-playground .flight-live {
+  margin-top: .55rem;
+  border-left: 2px solid var(--flight-ice);
+  padding: .4rem .65rem;
+  background: #8cdcd10a;
+}
+
+.flight-playground .flight-live strong {
+  display: block;
+  font: .75rem/1.4 var(--flight-mono);
+  color: var(--flight-ice);
+}
+
+.flight-playground .flight-message {
+  margin-top: .13rem;
+  font-size: .88rem;
+}
+
+.flight-playground .flight-safety-note {
+  margin-top: .25rem;
+  color: var(--flight-ice);
+  font-size: .82rem;
+}
+
+.flight-playground .flight-workbench[data-alert="true"] .flight-live {
+  border-color: var(--flight-peach);
+  background: #ffab6c0d;
+}
+
+.flight-playground .flight-workbench[data-alert="true"] .flight-live strong {
+  color: var(--flight-peach);
+}
+
+.flight-playground :is(button, summary) { cursor: pointer; }
+
+.flight-playground .flight-button {
+  min-height: 44px;
+  padding: .45rem .9rem;
+  border: 1px solid var(--flight-edge);
+  border-radius: 999px;
+  color: var(--flight-paper);
+  font-size: .85rem;
+  font-weight: 630;
+  transition: background-color 160ms var(--flight-ease), border-color 160ms var(--flight-ease);
+}
+
+.flight-playground .flight-button:not(:disabled):hover,
+.flight-playground .flight-button[aria-pressed="true"] {
+  border-color: var(--flight-ice);
+  background: #8cdcd11a;
+}
+
+.flight-playground .flight-primary {
+  border-color: var(--flight-peach);
+  background: var(--flight-peach);
+  color: var(--flight-ink);
+}
+
+.flight-playground .flight-primary:not(:disabled):hover {
+  border-color: var(--flight-paper);
+  background: var(--flight-paper);
+}
+
+.flight-playground button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+.flight-playground .flight-diff {
+  width: 100%;
+  margin-top: .75rem;
+  border-collapse: collapse;
+  font-size: .84rem;
+  text-align: left;
+}
+
+.flight-playground .flight-diff caption {
+  text-align: left;
+  margin-bottom: .12rem;
+  font-weight: 650;
+}
+
+.flight-playground .flight-diff :is(th, td) {
+  padding: .31rem .3rem;
+  border-bottom: 1px solid var(--flight-line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.flight-playground .flight-diff thead {
+  color: var(--flight-muted);
+  font-size: .75rem;
+}
+
+.flight-playground .flight-diff :is(time, .flight-diff-arrow) { white-space: nowrap; }
+.flight-playground .flight-diff tbody th { font-weight: 600; }
+.flight-playground .flight-diff tbody td:last-child { color: var(--flight-muted); }
+.flight-playground .flight-diff:not(.flight-proposal) tbody td:last-child::first-letter { text-transform: uppercase; }
+
+.flight-playground .flight-diff tr[data-changed="true"] {
+  background: #8cdcd109;
+}
+
+.flight-playground .flight-diff tr[data-changed="true"] td:nth-child(3) {
+  color: var(--flight-ice);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.flight-playground .flight-evidence { justify-content: space-between; }
+.flight-playground :is(.flight-receipt, .flight-snapshot) {
+  padding-block: .45rem;
+  font: .75rem/1.5 var(--flight-mono);
+  color: var(--flight-muted);
+  overflow-wrap: anywhere;
+}
+
+.flight-playground .flight-receipt code { color: var(--flight-ice); }
+.flight-playground .flight-actions { margin-top: .7rem; }
+.flight-playground .flight-restart { display: inline-flex; gap: .85rem; margin-inline-start: auto; }
+
+.flight-playground .flight-breaks {
+  align-self: start;
+  margin-inline: var(--flight-inset);
+  border-top: 1px solid var(--flight-line);
+}
+
+.flight-playground summary {
+  min-height: 44px;
+  padding-block: .64rem;
+  color: var(--flight-ice);
+  font-size: .84rem;
+}
+
+.flight-playground .flight-break-content {
+  display: grid;
+  gap: .5rem;
+  padding-bottom: .85rem;
+  font-size: .85rem;
+}
+
+.flight-playground .flight-break-actions { gap: .4rem; }
+.flight-playground .flight-risk strong { color: var(--flight-paper); }
+
+.flight-playground .flight-inspector { margin-top: 1.35rem; }
+
+.flight-playground .flight-steps {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: .46rem 0 .64rem;
+  isolation: isolate;
+}
+
+.flight-playground .flight-steps li { position: relative; min-width: 0; }
+
+.flight-playground .flight-step-link {
+  position: absolute;
+  z-index: -1;
+  top: 1.28rem;
+  left: -50%;
+  width: 100%;
+  height: 1px;
+  overflow: clip;
+  background: var(--flight-line);
+  pointer-events: none;
+}
+
+.flight-playground .flight-steps [data-step-status="done"] .flight-step-link { background: var(--flight-ice); }
+.flight-playground .flight-steps [data-step-status="skipped"] .flight-step-link { opacity: .4; }
+.flight-playground .flight-steps [data-step-status="blocked"] .flight-step-link {
+  background: repeating-linear-gradient(90deg, var(--flight-peach) 0 4px, transparent 4px 8px);
+}
+
+.flight-playground .flight-step-signal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--flight-peach) 78%, var(--flight-paper));
+  opacity: 0;
+  animation: flight-connect 240ms var(--flight-ease) calc(var(--arrival) * 60ms) both;
+}
+
+.flight-playground .flight-steps button {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: .3rem;
+  width: 100%;
+  height: 100%;
+  min-height: 78px;
+  padding: .35rem .1rem;
+  border: 1px solid transparent;
+  font-size: .79rem;
+  text-align: center;
+  line-height: 1.15;
+  transition: background-color 160ms var(--flight-ease);
+}
+
+.flight-playground .flight-steps button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--flight-line);
+  background: #fff5df08;
+}
+
+.flight-playground .flight-step-index {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--flight-edge);
+  border-radius: 50%;
+  background: var(--flight-ink);
+  color: var(--flight-muted);
+  font: .7rem/1 var(--flight-mono);
+}
+
+.flight-playground .flight-steps [data-step-status="done"] .flight-step-index {
+  color: var(--flight-ice);
+  border-color: var(--flight-ice);
+}
+
+.flight-playground .flight-steps [data-step-status="blocked"] .flight-step-index,
+.flight-playground .flight-steps [aria-pressed="true"] .flight-step-index {
+  color: var(--flight-peach);
+  border-color: var(--flight-peach);
+}
+
+.flight-playground .flight-steps [data-step="evaluate"][data-step-status="done"] .flight-step-index {
+  color: var(--flight-ink);
+  background: var(--flight-ice);
+  border-color: var(--flight-ice);
+}
+
+.flight-playground .flight-steps small {
+  color: var(--flight-muted);
+  font: .69rem/1.15 var(--flight-mono);
+}
+
+.flight-playground .flight-safety-result {
+  display: block;
+  margin-top: .16rem;
+  color: var(--flight-ice);
+}
+
+.flight-playground .flight-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  border: 1px solid var(--flight-line);
+  background: #09202755;
+}
+
+.flight-playground :is(.flight-step-detail, .flight-history) {
+  min-width: 0;
+  padding: .78rem .9rem;
+  font-size: .86rem;
+}
+
+.flight-playground .flight-step-detail { border-left: 2px solid var(--flight-ice); }
+.flight-playground .flight-history { border-left: 1px solid var(--flight-line); }
+.flight-playground .flight-detail-heading span { color: var(--flight-ice); }
+.flight-playground :is(.flight-step-detail > p, .flight-history > p) { margin-top: .25rem; }
+.flight-playground .flight-step-detail .flight-step-reading { color: var(--flight-paper); }
+.flight-playground .flight-back-to-flow { display: none; }
+
+.flight-playground .flight-checks {
+  display: grid;
+  gap: .28rem;
+  margin-block: .55rem .15rem;
+}
+
+.flight-playground .flight-checks strong {
+  display: inline-block;
+  min-width: 2.75rem;
+  color: var(--flight-ice);
+  font: .75rem/1.5 var(--flight-mono);
+}
+
+.flight-playground .flight-checks [data-check="false"] strong { color: var(--flight-peach); }
+
+.flight-playground .flight-payload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+
+.flight-playground .flight-payload-attempt { padding-bottom: .65rem; }
+.flight-playground .flight-payload h5 { margin-block: .25rem; font-size: .8rem; }
+
+.flight-playground .flight-payload pre {
+  max-height: 15rem;
+  overflow: auto;
+  padding: .55rem;
+  background: #0005;
+  font: .75rem/1.5 var(--flight-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.flight-playground .flight-history-list { margin-top: .18rem; }
+.flight-playground .flight-history-list > li + li { border-top: 1px solid var(--flight-line); }
+
+.flight-playground .flight-history-list > li > details > summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  list-style: none;
+  padding-block: .4rem;
+  color: var(--flight-paper);
+}
+
+.flight-playground .flight-history-list > li > details > summary::-webkit-details-marker { display: none; }
+.flight-playground .flight-history-list > li > details > summary::before { content: "+" / ""; color: var(--flight-ice); }
+.flight-playground .flight-history-list > li > details[open] > summary::before { content: "−" / ""; }
+.flight-playground .flight-history-version { margin-inline-start: auto; white-space: nowrap; color: var(--flight-muted); font: .72rem/1.5 var(--flight-mono); }
+.flight-playground .flight-history-earlier { border-top: 1px solid var(--flight-line); }
+
+@media (max-width: 759px) {
+  .flight-playground .flight-wrap { width: calc(100% - 40px); }
+  .flight-playground .flight-heading { align-items: flex-start; flex-direction: column; gap: .15rem; }
+  .flight-playground .flight-workbench { grid-template: "input" "review" "lab" / minmax(0, 1fr); }
+  .flight-playground .flight-review { border-left: 0; border-top: 1px solid var(--flight-line); }
+  .flight-playground :is(.flight-proof, .flight-payload-grid) { grid-template-columns: minmax(0, 1fr); }
+  .flight-playground .flight-history { border-left: 0; border-top: 1px solid var(--flight-line); }
+  .flight-playground .flight-steps { grid-template-columns: 1fr; }
+  .flight-playground .flight-steps button {
+    grid-template: auto / 1.8rem minmax(0, 1fr) auto;
+    justify-items: start;
+    gap: .65rem;
+    min-height: 44px;
+    padding-inline: .35rem;
+    text-align: left;
+  }
+  .flight-playground .flight-step-link {
+    top: -50%;
+    left: calc(.35rem + 1px + .9rem);
+    width: 1px;
+    height: 100%;
+  }
+  .flight-playground .flight-steps [data-step-status="blocked"] .flight-step-link {
+    background: repeating-linear-gradient(0deg, var(--flight-peach) 0 4px, transparent 4px 8px);
+  }
+  .flight-playground .flight-step-signal {
+    background: linear-gradient(180deg, transparent, var(--flight-peach) 78%, var(--flight-paper));
+    animation-name: flight-connect-vertical;
+  }
+  .flight-playground .flight-back-to-flow { display: inline-flex; }
+}
+
+@media (max-width: 380px) {
+  .flight-playground .flight-diff-arrow { display: none; }
+  .flight-playground .flight-restart { margin-inline-start: 0; }
+}
+
+@keyframes flight-connect {
+  from { opacity: 1; transform: translateX(-100%); }
+  75% { opacity: 1; }
+  to { opacity: 0; transform: translateX(100%); }
+}
+
+@keyframes flight-connect-vertical {
+  from { opacity: 1; transform: translateY(-100%); }
+  75% { opacity: 1; }
+  to { opacity: 0; transform: translateY(100%); }
+}
+
+html[data-paused] .flight-playground * {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight-playground * {
+    animation: none;
+    transition: none;
+  }
+}
