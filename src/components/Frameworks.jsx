@@ -1,10 +1,11 @@
 import { OrbitingCircles } from "./OrbitingCircles";
+import PropTypes from "prop-types";
 
 export function Frameworks() {
   const skills = [
     "python", "javascript", "java", "typescript", "react", "nodejs",
-    "springboot", "django", "mongodb", "mysql", "docker", "kubernetes",
-    "aws", "azure", "git", "tailwindcss"
+    "springboot", "fastapi", "go", "mysql", "docker", "kubernetes",
+    "aws", "openai", "git", "tailwindcss"
   ];
   return (
     <div className="relative flex h-[15rem] w-full flex-col items-center justify-center">
@@ -23,5 +24,11 @@ export function Frameworks() {
 }
 
 const Icon = ({ src }) => (
-  <img src={src} className="duration-200 rounded-sm hover:scale-110" />
+  <img
+    src={src}
+    alt=""
+    className="duration-200 rounded-sm motion-safe:[:root:not([data-paused])_&]:hover:scale-110"
+  />
 );
+
+Icon.propTypes = { src: PropTypes.string.isRequired };

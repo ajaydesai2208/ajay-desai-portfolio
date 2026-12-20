@@ -1,23 +1,8 @@
-import { mySocials } from "../constants";
-const Footer = () => {
+export default function Footer() {
   return (
-    <section className="flex flex-wrap items-center justify-between gap-5 pb-3 text-sm text-neutral-400 c-space">
-      <div className="mb-4 bg-gradient-to-r from-transparent via-neutral-700 to-transparent h-[1px] w-full" />
-      <div className="flex gap-2">
-        <p>Terms & Conditions</p>
-        <p>|</p>
-        <p>Privacy Policy</p>
-      </div>
-      <div className="flex gap-3">
-        {mySocials.map((social, index) => (
-          <a href={social.href} key={index}>
-            <img src={social.icon} className="w-5 h-5" alt={social.name} />
-          </a>
-        ))}
-      </div>
-      <p>© 2025 Ajay Desai. All rights reserved.</p>
-    </section>
+    <footer className="wrap credits">
+      <a href="#home">Ajay Desai © 2026 ↑</a>
+      <p>First edition astronaut from <a href="https://sketchfab.com/3d-models/tenhun-falling-spaceman-fanart-9fd80b6a259f41fd99e6f56eee686dc5">Tenhun Falling spaceman (FanArt)</a> by <a href="https://sketchfab.com/wallmasterr">wallmasterr</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </footer>
   );
-};
-
-export default Footer;
+}
