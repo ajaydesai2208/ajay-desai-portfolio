@@ -1,0 +1,206 @@
+.quant {
+  --table-focus: #1966ac;
+  --q-ink: #18272d;
+  --q-muted: #4d5a54;
+  --q-rule: #b9beb0;
+  --q-a: #70ddd3;
+  --q-b: #ffc980;
+  background: #edf0e5;
+  color: var(--q-ink);
+  color-scheme: light;
+  padding: clamp(16px, 3.2%, 40px);
+  border-radius: 4px;
+}
+
+.quant-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--q-ink);
+}
+.quant-head p, .quant-note > p:first-child { color: var(--q-muted); font-size: .875rem; }
+.quant-head h3 {
+  margin-top: 4px;
+  font: 400 clamp(2rem, 5vw, 4.25rem)/.98 Georgia, serif;
+  letter-spacing: -.058em;
+}
+
+.quant button, .quant select {
+  border: 1px solid var(--q-rule);
+  border-radius: 4px;
+  padding-inline: 12px;
+  font-size: .9375rem;
+}
+.quant button { transition: color 150ms, background-color 150ms, transform 100ms var(--table-ease); }
+.quant-rebase, .quant-switch button[aria-pressed="true"] {
+  background: var(--q-ink);
+  border-color: var(--q-ink);
+  color: #f6faef;
+}
+.quant-rebase { margin-top: 8px; }
+
+.quant-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.quant-plot {
+  background: #16292c;
+  color: #d3e3da;
+  padding: 12px 12px 8px;
+  border-radius: 4px 4px 0 0;
+}
+.quant-grid {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+}
+.quant-grid svg {
+  width: 100%;
+  height: clamp(124px, 20vw, 228px);
+  display: block;
+  overflow: visible;
+}
+.quant-scale { position: relative; }
+.quant-scale span {
+  position: absolute;
+  inset-inline-end: 4px;
+  transform: translateY(-50%);
+  font-size: .8125rem;
+}
+.quant-time {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 2.5% 4px;
+  font-size: .8125rem;
+}
+.quant-gridline { stroke: #416265; }
+.quant-origin { stroke: #87a69b; stroke-width: 2; }
+.quant-track--A { color: var(--q-a); }
+.quant-track--B { color: var(--q-b); }
+.quant-pen { stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.quant-track--B .quant-pen { stroke-dasharray: 4 3; }
+.quant-mark { fill: currentColor; }
+.quant-track--A .quant-mark { rx: 4px; }
+
+.quant-instruments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--q-rule);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+}
+.quant-instruments button {
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+  display: grid;
+  align-content: center;
+  padding: 8px 12px;
+}
+.quant-instruments button + button { border-inline-start: 1px solid var(--q-rule); }
+.quant-instruments button[aria-pressed="true"] { background: #d4e2d5; }
+.quant-instruments span { display: flex; align-items: center; gap: 8px; }
+.quant-instruments span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #16675f;
+  border-radius: 50%;
+}
+.quant-instruments [data-instrument="B"] span::before { background: #9b5209; border-radius: 0; }
+.quant-instruments strong { font-weight: 600; }
+
+.quant-note {
+  align-self: center;
+  min-width: 0;
+  padding-inline-start: 20px;
+  border-inline-start: 1px solid var(--q-rule);
+}
+.quant-return {
+  display: block;
+  padding: 4px 0 8px;
+  font: 400 clamp(2.7rem, 7.2vw, 6.25rem)/.95 Georgia, serif;
+  letter-spacing: -.07em;
+  color: #164f4a;
+}
+.quant-closes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 8px;
+  margin-top: 16px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--q-rule);
+  color: var(--q-muted);
+  list-style: none;
+  font-size: .875rem;
+}
+
+.quant-sizing { margin-top: 20px; border-block: 1px solid var(--q-rule); }
+.quant-sizing summary { padding: 12px 4px; font-weight: 600; }
+.quant-worksheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: 4px 16px;
+}
+.quant-sizing-inputs { display: grid; align-content: start; gap: 12px; }
+.quant-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.quant-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 8px;
+}
+.quant-fields label, .quant-range { display: grid; align-content: start; gap: 4px; min-width: 0; font-size: .875rem; }
+.quant select {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  padding-inline-end: 28px;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--q-muted) 50%) right 15px center / 5px 5px no-repeat,
+    linear-gradient(135deg, var(--q-muted) 50%, transparent 50%) right 10px center / 5px 5px no-repeat,
+    #f8fbf2;
+}
+.quant-range input { width: 100%; margin: 0; accent-color: #164f4a; }
+.quant-range span { display: flex; justify-content: space-between; }
+.quant-formula, .quant-signals { color: var(--q-muted); font-size: .875rem; }
+.quant-calculation { align-self: start; padding: 12px 16px; background: #e2e6d9; }
+.quant-entry { font-weight: 600; }
+.quant-result {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--q-rule);
+  font-size: .9375rem;
+}
+.quant-result strong { font: 400 1.875rem/1.15 Georgia, serif; }
+.quant-over { color: #8a3217; }
+
+@media (hover: hover) {
+  .quant :is(.quant-rebase, button[aria-pressed="false"]):hover { box-shadow: inset 0 0 0 1px currentColor; }
+}
+@media (max-width: 790px) {
+  .quant-spread { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .quant-note { border-inline-start: 0; padding-inline-start: 0; }
+  .quant-return { font-size: 2.75rem; }
+  .quant-closes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .quant-worksheet { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 8px; }
+  .quant-sizing-inputs { gap: 8px; }
+  .quant-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .quant-switch button { padding-inline: 4px; overflow-wrap: anywhere; line-height: 1.2; }
+  .quant-calculation { padding: 8px; overflow-wrap: anywhere; }
+  .quant-result { gap: 4px; margin-top: 8px; font-size: .875rem; }
+  .quant-result strong { font-size: 1.375rem; }
+  .quant-range span { flex-wrap: wrap; gap: 0 4px; }
+}
+
+@media (max-width: 360px) {
+  .quant select { padding-inline-start: 6px; }
+}
+
+@media (max-width: 900px) and (max-height: 600px) {
+  .quant-calculation { position: sticky; inset-block-start: 76px; }
+}

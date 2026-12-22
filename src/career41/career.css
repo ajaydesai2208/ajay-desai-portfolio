@@ -1,0 +1,389 @@
+.career41-roles {
+  display: grid;
+  gap: clamp(16px, 3vw, 44px);
+  margin-block-start: clamp(12px, 2vw, 28px);
+  padding: 0;
+  list-style: none;
+}
+
+.career41-role {
+  --career-inset: clamp(16px, 4vw, 48px);
+  --career-texture: repeating-linear-gradient(var(--career-angle), #ffffff0a 0 1px, transparent 1px 4px);
+}
+
+[data-career-material="storefront"] {
+  --career-angle: 32deg;
+  --career-light: #8fbeff;
+  --career-stock: #225294;
+}
+
+[data-career-material="tape"] {
+  --career-angle: 105deg;
+  --career-light: #acf38a;
+  --career-stock: #162e82;
+}
+
+[data-career-material="paper"] {
+  --career-angle: 90deg;
+  --career-light: #ffe4b0;
+  --career-stock: #514433;
+}
+
+[data-career-material="ledger"] {
+  --career-angle: 32deg;
+  --career-light: #efb186;
+  --career-stock: #4a2b30;
+}
+
+.career41-role-header {
+  display: grid;
+  gap: 4px;
+  padding: clamp(14px, 3vw, 32px) var(--career-inset) 8px;
+  border-inline-start: 2px solid var(--career-light);
+  background: var(--career-texture), var(--career-stock);
+}
+
+.career41-role-header h3 {
+  font-size: clamp(1.625rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.career41-role-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: .875rem;
+  color: var(--paper);
+}
+
+.career41-outcome {
+  max-inline-size: 64ch;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  text-wrap: pretty;
+}
+
+.career41-evidence {
+  margin-block-start: 4px;
+}
+
+.career41-evidence summary {
+  width: fit-content;
+  min-block-size: 44px;
+  padding-block: 10px;
+  color: var(--ice);
+}
+
+.career41-evidence summary::marker {
+  color: var(--signal);
+}
+
+.career41-evidence ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  max-inline-size: 980px;
+  margin-block: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career41-evidence h4 {
+  margin-block-end: 4px;
+}
+
+.career41-evidence li p {
+  color: var(--muted);
+}
+
+.dealer41 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  background: #0a162b;
+  border: 1px solid #344c73;
+}
+
+@property --dealer41-entry {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --dealer41-open {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.dealer41-art {
+  --entry: clamp(0, var(--scene, var(--dealer41-entry)), 1);
+  --lift: calc(var(--dealer41-open) * var(--entry) * var(--entry) * (3 - 2 * var(--entry)));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-inline-size: 0;
+  padding: 16px var(--career-inset) clamp(12px, 3vw, 32px);
+  overflow: clip;
+  isolation: isolate;
+  transition: --dealer41-open 320ms var(--ease);
+  background:
+    var(--career-texture),
+    linear-gradient(var(--career-stock), transparent 24%),
+    repeating-linear-gradient(121deg, #040a2112 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 32% 12%, #3667b9, #143775 70%, #102654);
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 48%) {
+  .dealer41-art {
+    animation: dealer41-enter 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 48%;
+  }
+}
+
+@keyframes dealer41-enter {
+  from { --dealer41-entry: 0; }
+  to { --dealer41-entry: 1; }
+}
+
+.dealer41-art[data-assembled] {
+  --dealer41-open: 0;
+}
+
+.dealer41-art-head h4 {
+  font-size: clamp(1.125rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+.dealer41-art-head p {
+  margin-block-start: 4px;
+  color: #e2edff;
+  font-size: .875rem;
+}
+
+.dealer41-diorama {
+  position: relative;
+  margin-inline: calc(-1 * var(--career-inset));
+  margin-block-end: 12px;
+  aspect-ratio: 960 / 720;
+  transform: translateY(calc(-10px * (1 - var(--material-entry))));
+}
+
+.dealer41-diorama::before {
+  position: absolute;
+  inset: 67% 9% 7% 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #030919d4 9%, #07173382 37%, transparent 71%);
+  transform: translateY(calc(10% * var(--lift)));
+  content: "";
+}
+
+.dealer41-diorama img {
+  position: absolute;
+  inset-block-start: 10%;
+  inset-inline-start: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.dealer41-base { transform: translateY(calc(4% * var(--lift))); }
+.dealer41-walls { transform: translateY(calc(-6% * var(--lift))); }
+.dealer41-roof { transform: translateY(calc(-21% * var(--lift))); }
+
+html[data-paused] .dealer41-art {
+  --lift: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dealer41-art { --lift: 0; }
+}
+
+.dealer41-layers {
+  display: grid;
+  grid-template-columns: .9fr 1.2fr .9fr;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.dealer41-layers li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid #91b6ec;
+  line-height: 1.2;
+}
+
+.dealer41-layers span {
+  color: #e2edff;
+  font-size: .875rem;
+}
+
+.dealer41-console {
+  min-inline-size: 0;
+  padding: clamp(12px, 2.5vw, 28px);
+}
+
+.dealer41-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-block-end: 20px;
+}
+
+.dealer41 button,
+.dealer41 select {
+  min-block-size: 44px;
+  padding: 6px 8px;
+  border: 1px solid #687e9f;
+  border-radius: 3px;
+  line-height: 1.3;
+}
+
+.dealer41 button[aria-pressed="true"],
+.dealer41 button.dealer41-primary {
+  border-color: #bce7ff;
+  background: #bce7ff;
+  color: #06172a;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .dealer41 button:not(:disabled):hover {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: #06172a;
+  }
+}
+
+.dealer41 button:disabled {
+  border-color: #465675;
+  color: #a6b8d5;
+}
+
+.dealer41-tool h5,
+.dealer41-inventory h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dealer41-tool > p {
+  margin-block-start: 4px;
+  color: #cad5e8;
+  text-wrap: pretty;
+}
+
+.dealer41-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-start: 16px;
+}
+
+.dealer41-fields label {
+  display: grid;
+  gap: 4px;
+  color: #dbe5f6;
+}
+
+.dealer41-fields select {
+  inline-size: 100%;
+  background: #101f38;
+}
+
+.dealer41-status {
+  margin-block-start: 16px;
+  padding: 8px 12px;
+  border-inline-start: 2px solid #8bd6ff;
+  background: #142948;
+}
+
+.dealer41-status p + p {
+  margin-block-start: 4px;
+  color: #dbe5f6;
+}
+
+.dealer41-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-block-start: 16px;
+}
+
+.dealer41-inventory {
+  grid-column: 1 / -1;
+  padding: clamp(12px, 2.5vw, 28px);
+  border-block-start: 1px solid #344c73;
+}
+
+.dealer41-inventory ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-block-start: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.dealer41-inventory li {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 4px 8px 8px;
+  background: radial-gradient(ellipse at 27% 45%, #263f63, #101e35 70%);
+}
+
+.dealer41-inventory li img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.dealer41-inventory li span,
+.dealer41-published span {
+  display: block;
+  color: #cbd9ef;
+  font-size: .875rem;
+}
+
+.dealer41-published {
+  margin-block-start: 24px;
+}
+
+.dealer41-published > p + p {
+  color: #cbd9ef;
+}
+
+.dealer41-published > div {
+  display: grid;
+  gap: 4px;
+  margin-block-start: 8px;
+  padding: 12px;
+  border-block-start: 2px solid #8bd6ff;
+  background: #142948;
+}
+
+@media (max-width: 54rem) {
+  .dealer41 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 37rem) {
+  .career41-role-header,
+  .career41-evidence ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dealer41-inventory li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    font-size: .875rem;
+  }
+}

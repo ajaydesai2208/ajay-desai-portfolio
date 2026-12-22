@@ -1,0 +1,99 @@
+.finsight .money43-receipt-id,
+.finsight .finsight__batch [data-bank="TX-01"] {
+  width: fit-content;
+  padding-inline: 3px;
+  border-inline-start: 2px solid var(--finsight-mark);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  color: var(--finsight-mark);
+  font: 700 .875rem/1.3 var(--finsight-mono);
+}
+
+.finsight .finsight__batch [data-bank="TX-01"]::after { content: none; }
+.finsight .finsight__batch [data-receipt-disposition="repeat"] strong {
+  text-decoration: line-through;
+  text-decoration-color: var(--finsight-mark);
+}
+.finsight .finsight__batch [data-receipt-disposition="valid"] { border-top-style: dashed; }
+.finsight p.money43-receipt-balance {
+  padding-block: 6px;
+  border-top: 1px dashed #8e745c;
+  color: var(--finsight-muted);
+  font-size: .8125rem;
+}
+
+.quant .quant-track[data-chart-selected="false"] { opacity: .69; }
+.quant .quant-track[data-chart-selected="true"] .quant-pen { stroke-width: 2.75; }
+.quant .quant-track[data-chart-selected="true"] .quant-mark:last-child {
+  stroke: #f6faef;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.sales .money43-sales-gap {
+  stroke: var(--sales-orange);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2;
+}
+.sales .money43-sales-change { color: #7a2a17; font-weight: 600; }
+
+.route-flight .route-flight-map {
+  inset-block-start: 4px;
+  height: calc(100% - 36px);
+}
+.route-flight .money43-flight-stop text {
+  fill: #fff4d8;
+  font: 700 11px ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .finsight[data-motion="on"] .finsight__bank-total {
+    box-shadow: inset 0 3px rgb(156 65 27 / var(--rim,0));
+    background-color: rgb(245 176 70 / calc(.27 * var(--rim,0)));
+  }
+
+  html:not([data-paused]) .frame41[data-intro]:not([hidden]) .quant[data-still="false"]
+    [data-chart-selected="true"] .quant-mark {
+    animation: money43-plot-ink 430ms ease-out calc(var(--money43-beat) * 65ms);
+  }
+
+  html:not([data-paused]) .frame41[data-intro]:not([hidden]) .sales[data-still="false"]
+    .sales-observation[data-december] {
+    animation: money43-december-ink 590ms ease-out;
+  }
+
+  html:not([data-paused]) .frame41[data-intro]:not([hidden]) .route-flight[data-motion="true"]
+    .route-flight-track[data-selected="true"] {
+    animation: money43-route-ink 650ms ease-out;
+  }
+
+  html:not([data-paused]) .route-flight[data-motion="true"] .money43-flight-stop {
+    animation: money43-stop-ink 220ms ease-out;
+  }
+}
+
+@keyframes money43-plot-ink {
+  0%, 100% { stroke: currentColor; stroke-width: 1.5; }
+  33% { stroke: #f6faef; stroke-width: 3; }
+}
+
+@keyframes money43-december-ink {
+  0%, 100% { stroke: transparent; stroke-width: 1; }
+  35% { stroke: var(--sales-orange); stroke-width: 5; }
+}
+
+@keyframes money43-route-ink {
+  from { stroke-dasharray: 1; stroke-dashoffset: .32; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes money43-stop-ink {
+  from { opacity: .25; }
+  to { opacity: 1; }
+}
+
+.sample44 {margin-top:12px;font: 15px/1.45 var(--finsight-mono);color:#412f26}
+.sample44 div {display:flex;gap:10px;align-items:center;padding:6px 0;border-block-end:1px solid #80593955}
+.sample44 b {background:linear-gradient(#f3c17d 0 0) left/calc(var(--match,1)*100%) 100% no-repeat}
+.sample44 strong {margin-left:auto}
+.sample44 p:last-child {margin-top:10px;font:17px/1.3 Georgia,serif}

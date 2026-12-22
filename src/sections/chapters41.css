@@ -1,0 +1,329 @@
+.chapter41-about,
+.chapter41-contact {
+  --chapter-join: clamp(0, var(--cut, var(--scene, 1)), 1);
+  position: relative;
+  isolation: isolate;
+  background-color: #030611;
+}
+
+.chapter41-about {
+  --chapter-top: clamp(56px, 7vw, 104px);
+  --aperture-open: clamp(0, (var(--chapter-join) - .12) / .72, 1);
+  color: #fff2e5;
+  background-color: transparent;
+}
+
+.chapter41-about::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--chapter-top) 0 0;
+  content: "";
+  background:
+    linear-gradient(#030611, transparent 25% 56%, #030611),
+    radial-gradient(ellipse at 35% 38%, #483028, #170f19 55%, #030611 80%);
+  mask-image: linear-gradient(transparent, #000 36px);
+}
+
+.chapter41-about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 80px);
+  inline-size: min(1200px, 88%);
+  margin-inline: auto;
+  padding-block: var(--chapter-top) 36px;
+}
+
+.chapter41-bio {
+  align-self: center;
+}
+
+.chapter41-location {
+  font-size: .875rem;
+  color: #e4bfae;
+}
+
+.chapter41-bio .section-title {
+  margin-block: 8px 20px;
+  font-size: clamp(2.625rem, 6.5vw, 5.75rem);
+}
+
+.chapter41-bio p:not(.chapter41-location) {
+  max-inline-size: 32ch;
+  font-size: clamp(1rem, 1.32vw, 1.25rem);
+  color: #f4dbd0;
+  text-wrap: pretty;
+}
+
+.chapter41-bio p + p {
+  margin-block-start: 8px;
+}
+
+.chapter41-bio .text-link {
+  margin-block-start: 12px;
+  color: #ffe3c8;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+
+.chapter41-bio .text-link:is(:hover, :focus-visible) {
+  color: #ffc28f;
+}
+
+.chapter41-sheet {
+  --print-inset: clamp(8px, 1.2vw, 16px);
+  --film-edge: #ffd9aa;
+  position: relative;
+  min-inline-size: 0;
+}
+
+.chapter41-sheet::before {
+  position: absolute;
+  z-index: 1;
+  inset: -8px auto auto -8px;
+  inline-size: 26px;
+  block-size: 26px;
+  border-block-start: 1px solid var(--film-edge);
+  border-inline-start: 1px solid var(--film-edge);
+  content: "";
+  opacity: calc(var(--aperture-open) * (1 - var(--aperture-open)) * 4);
+}
+
+.chapter41-print {
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+  aspect-ratio: 1.27;
+  padding: var(--print-inset);
+}
+
+.chapter41-print::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(145deg, #9a6d54, #382725 54%, #ad764e 100%);
+  border: 1px solid #efbb8b75;
+  box-shadow: 8px 12px 28px #03061188;
+  opacity: var(--aperture-open);
+}
+
+.chapter41-aperture {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: clip;
+  background: #3c2724;
+  clip-path: circle(calc(6% + 135% * var(--aperture-open)) at 96% 35%);
+}
+
+.chapter41-aperture img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.chapter41-ray {
+  position: absolute;
+  z-index: 1;
+  inset: -8px 0 0 -8px;
+  inline-size: calc(100% + 8px);
+  block-size: calc(100% + 8px);
+  overflow: visible;
+  pointer-events: none;
+  opacity: calc(clamp(0, var(--arrival, var(--chapter-join)) * 1.6, 1) * (1 - var(--aperture-open)));
+  fill: none;
+  stroke: #ffcca4;
+  stroke-width: 1;
+  background: radial-gradient(circle closest-side, #fffbe5 3%, #ffc28f63 10%, transparent 100%) 97% 33% / 7% 12% no-repeat;
+}
+
+/* The handoff owns presentation on the first dealer figure only. The
+   published state still drives the dealer's registered --dealer41-open. */
+.dealer41-art[data-portrait-transfer] {
+  --lift: calc(.38 * var(--dealer41-open));
+}
+
+.dealer41-art[data-portrait-transfer] .dealer41-diorama {
+  transform: none;
+}
+
+.dealer41-art[data-portrait-transfer] .dealer41-diorama::before {
+  opacity: var(--portrait-base, 1);
+}
+
+.dealer41-art[data-portrait-transfer] .dealer41-roof {
+  opacity: var(--portrait-roof, 1);
+}
+
+.dealer41-art[data-portrait-transfer] .dealer41-walls {
+  opacity: var(--portrait-walls, 1);
+  transform: translateY(calc(-6% * var(--lift) - (1 - var(--portrait-walls, 1)) * 12px));
+}
+
+.dealer41-art[data-portrait-transfer] .dealer41-base {
+  opacity: var(--portrait-base, 1);
+  transform: translateY(calc(4% * var(--lift) + (1 - var(--portrait-base, 1)) * 14px));
+}
+
+.chapter41-connector {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.chapter41-connector[data-active] {
+  visibility: visible;
+}
+
+.chapter41-connector path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chapter41-connector-guide { stroke-width: 1; }
+.chapter41-connector-edge { stroke-width: 2.4; }
+.chapter41-connector-roof { stroke: #bee8f8; stroke-width: 1.35; }
+.chapter41-connector-seams { stroke: #a5c1d5; stroke-width: .8; }
+
+html[data-paused] .chapter41-connector {
+  visibility: hidden;
+}
+
+html[data-paused] .dealer41-art[data-portrait-transfer] {
+  --lift: 0;
+}
+
+.shell4-contact.chapter41-contact {
+  padding-block: 0 clamp(40px, 5vw, 76px);
+}
+
+.chapter41-sky {
+  --sky-height: clamp(184px, 27vw, 344px);
+  --orbit-rise: calc(1 - var(--chapter-join));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  block-size: var(--sky-height);
+  margin-block-end: clamp(16px, 3vw, 40px);
+  pointer-events: none;
+  background:
+    linear-gradient(#030611, transparent 24% 67%, #030611 94%),
+    url("/space/stars.webp") 50% 56% / cover no-repeat;
+}
+
+.chapter41-eclipse {
+  position: absolute;
+  inset: 50% auto auto 56%;
+  inline-size: clamp(324px, 48vw, 632px);
+  aspect-ratio: 1;
+  mask-image: radial-gradient(closest-side, #000 66%, transparent 100%);
+  transform: translate(-50%, calc(-51% + 23% * var(--orbit-rise)));
+  opacity: calc(.18 + .82 * var(--chapter-join));
+}
+
+.chapter41-eclipse img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.chapter41-corona {
+  opacity: .72;
+  filter: saturate(.45);
+}
+
+.chapter41-sun {
+  transform: translate(1.4%, -.8%);
+  filter: saturate(.52);
+}
+
+.chapter41-horizon {
+  position: absolute;
+  inset: 0 -24% auto;
+  block-size: 108%;
+  border-radius: 50% 50% 0 0 / calc(50% * var(--chapter-join)) calc(50% * var(--chapter-join)) 0 0;
+  border-block-start: 1px solid #acc9e1a1;
+  transform: translateY(calc(var(--sky-height) * var(--chapter-join) * .66));
+  mask-image: linear-gradient(90deg, transparent, #000 32% 68%, transparent);
+}
+
+.chapter41-horizon::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  background: radial-gradient(ellipse at 54% 0%, #263c59, #0c192d 5%, #030611 29%);
+  opacity: var(--chapter-join);
+}
+
+.chapter41-contact .shell4-contact-layout {
+  margin-block-end: clamp(24px, 4vw, 56px);
+}
+
+.chapter41-contact .section-title {
+  max-inline-size: 18ch;
+  font-size: clamp(2.375rem, 5vw, 4.75rem);
+  letter-spacing: -.035em;
+}
+
+.chapter41-contact .resume-pair {
+  max-inline-size: 44rem;
+}
+
+html[data-paused] :is(.chapter41-about, .chapter41-contact),
+:is(.chapter41-about, .chapter41-contact):target {
+  --chapter-join: 1;
+}
+
+@media (max-width: 760px) {
+  .chapter41-about {
+    --chapter-top: 44px;
+  }
+
+  .chapter41-about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block-end: 24px;
+  }
+
+  .chapter41-print {
+    aspect-ratio: 1.17;
+  }
+
+  .chapter41-aperture img {
+    object-position: 50% 34%;
+  }
+
+  .chapter41-bio .section-title {
+    margin-block-end: 12px;
+  }
+
+  .chapter41-sky {
+    --sky-height: clamp(156px, 40vw, 224px);
+  }
+
+  .chapter41-horizon {
+    inset-inline: -60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.chapter41-about, .chapter41-contact) {
+    --chapter-join: 1;
+  }
+
+  .chapter41-connector {
+    visibility: hidden;
+  }
+
+  .dealer41-art[data-portrait-transfer] {
+    --lift: 0;
+  }
+}

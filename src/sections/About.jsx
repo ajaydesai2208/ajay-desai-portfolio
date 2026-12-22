@@ -1,24 +1,39 @@
+import { useEffect, useRef } from "react";
+import { connectPortrait } from "./portraitTransfer.js";
+import "./chapters41.css";
+
 export default function About() {
+  const print = useRef(null);
+  useEffect(() => connectPortrait(print.current), []);
+
   return (
-    <section id="about" aria-labelledby="about-title">
-      <div className="wrap portrait">
-        <div className="greeting">
-          <p className="eyebrow">About · New York, NY</p>
-          <h2 className="section-title" id="about-title">Hey, I’m <em>Ajay.</em></h2>
-        </div>
-        <figure className="sunprint">
-          <img loading="lazy" src="/flight/ajay-sm.webp" srcSet="/flight/ajay-sm.webp 860w, /flight/ajay.webp 1600w" sizes="(max-width:759px) 80vw, 35vw" alt="Ajay Desai outdoors in the evening sun" />
-          <svg viewBox="0 0 400 500" aria-hidden="true">
-            <path pathLength="1" d="M49 486C-43 282 5 1 200 1S446 278 350 486"/>
-            <circle cx="63" cy="61" r="7" />
-          </svg>
+    <section className="chapter41-about" data-scene data-cut="home-about" id="about" aria-labelledby="about-title">
+      <div className="chapter41-about-layout">
+        <figure className="chapter41-sheet">
+          <div className="chapter41-print" ref={print}>
+            <svg className="chapter41-ray" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M0 0C24 1 72 3 94 35" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <div className="chapter41-aperture">
+              <img
+                src="/flight/ajay-sm.webp"
+                srcSet="/flight/ajay-sm.webp 860w, /flight/ajay.webp 1600w"
+                sizes="(max-width: 760px) 88vw, (max-width: 1360px) 48vw, 650px"
+                width="860"
+                height="1147"
+                loading="lazy"
+                decoding="async"
+                alt="Ajay Desai outdoors in the evening sun"
+              />
+            </div>
+          </div>
         </figure>
-        <div className="bio">
-          <p>I’m usually somewhere between figuring out what a product should do and making sure it still works when things go sideways.</p>
-          <p>I build backend services in Go and Java, interfaces in React and TypeScript, and AI tools in Python. Lately I’ve been thinking about where to trust a model and where to insist on code.</p>
-          <blockquote>My favorite compliment is <em>“Wait, that’s it?”</em></blockquote>
-          <p>Getting there usually takes a little work.</p>
-          <a className="text-link" href="#experience">See where I’ve worked ↓</a>
+        <div className="chapter41-bio">
+          <p className="chapter41-location">About · New York, NY</p>
+          <h2 className="section-title" id="about-title">I’m Ajay</h2>
+          <p>I build software for jobs that have too many steps.</p>
+          <p>My favorite reaction is “Wait, that’s it?”</p>
+          <a className="text-link" href="#experience">See where I’ve worked <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>

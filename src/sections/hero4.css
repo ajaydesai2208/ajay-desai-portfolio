@@ -1,0 +1,202 @@
+#home.hero4 {
+  --eclipse-x: 72%;
+  --eclipse-y: 46%;
+  --eclipse-size: min(75vw, 112svh);
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: max(620px, 100svh);
+  height: auto;
+  padding: 108px 0 clamp(64px, 10svh, 126px);
+  isolation: isolate;
+  overflow: visible;
+  z-index: 1;
+  background: #030611;
+  color: #eff5ff;
+}
+
+.hero4-art,
+.hero4-sky,
+.hero4-trace {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero4-art {
+  z-index: -1;
+  overflow: clip;
+}
+
+.hero4-sky {
+  background: linear-gradient(0deg, #030611 0%, transparent 26%),
+    linear-gradient(90deg, #0306115c, transparent 65%),
+    url("/space/stars.webp") 55% 44% / cover no-repeat;
+}
+
+.hero4-eclipse {
+  position: absolute;
+  left: var(--eclipse-x);
+  top: var(--eclipse-y);
+  width: var(--eclipse-size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.hero4-eclipse img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero4-plate,
+.hero4-art[data-ready] .hero4-poster {
+  visibility: hidden;
+}
+
+.hero4-art[data-ready] .hero4-plate {
+  visibility: visible;
+}
+
+.hero4-field {
+  position: absolute;
+  left: 59%;
+  top: 41%;
+  width: min(107vw, 151svh);
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0;
+  mask-image: linear-gradient(110deg, transparent 23%, #000 57%);
+}
+
+.hero4-dust-near,
+.hero4-debris-near {
+  left: 68%;
+}
+
+.hero4-trace {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.hero4-trace path {
+  fill: none;
+  stroke: url(#hero4-print-light);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.hero4-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero4-copy h1 {
+  margin: 0;
+  font-size: clamp(56px, 8.35vw, 144px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  font-weight: 550;
+}
+
+.hero4-copy > p {
+  margin-top: clamp(10px, 1.8vw, 20px);
+  color: #b9c7de;
+  font-size: clamp(17px, 1.7vw, 24px);
+  line-height: 1.35;
+}
+
+.hero4 .hero4-routes {
+  margin-top: 24px;
+  gap: 12px clamp(14px, 2vw, 28px);
+}
+
+.hero4 .hero4-routes .action {
+  min-height: 48px;
+  background: #eff5ff;
+  color: #09152f;
+  padding-inline: 16px;
+  border-radius: 4px;
+}
+
+.hero4 .hero4-routes .action:hover {
+  background: #cbdafe;
+}
+
+.hero4 .hero4-routes .text-link span {
+  color: #a6bcff;
+}
+
+@media (max-width: 759px) {
+  #home.hero4 {
+    --eclipse-x: 56%;
+    --eclipse-y: clamp(223px, 34svh, 370px);
+    --eclipse-size: min(133vw, 70svh, 680px);
+    min-height: max(620px, 100svh);
+    padding: max(346px, 49svh) 0 clamp(38px, 7svh, 72px);
+  }
+
+  .hero4-copy h1 {
+    font-size: clamp(48px, 13.35vw, 77px);
+  }
+
+  .hero4-sky {
+    background-position: 68% 20%;
+  }
+
+  .hero4-field {
+    left: 52%;
+    top: 32%;
+    width: 166vw;
+    mask-image: linear-gradient(0deg, transparent 5%, #000 40%);
+  }
+}
+
+@media (max-width: 359px) {
+  .hero4 .hero4-routes {
+    column-gap: 10px;
+  }
+
+  .hero4 .hero4-routes .action {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .hero4 .home-tools {
+    column-gap: 12px;
+  }
+}
+
+html[data-paused] .hero4 .hero4-art[data-ready] .hero4-poster {
+  visibility: visible;
+}
+
+html[data-paused] .hero4 .hero4-eclipse {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+html[data-paused] .hero4 :is(.hero4-plate, .hero4-field, .hero4-trace) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero4 .hero4-art[data-ready] .hero4-poster {
+    visibility: visible;
+  }
+
+  .hero4 .hero4-eclipse {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero4 .hero4-plate,
+  .hero4 .hero4-field,
+  .hero4 .hero4-trace {
+    display: none;
+  }
+}

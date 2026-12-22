@@ -1,0 +1,263 @@
+.shell4-experience.career41 {
+  background: var(--ink);
+  overflow-x: clip;
+}
+
+.career41 .career41-role {
+  position: relative;
+  --career-stock: #0c1422;
+  --career-texture: repeating-linear-gradient(var(--career-angle), #eff5ff07 0 1px, transparent 1px 4px);
+  --career-pool: #19283d;
+}
+
+.career41 [data-career-material="tape"] { --career-pool: #1b2e44; }
+.career41 [data-career-material="paper"] { --career-pool: #25272c; }
+.career41 [data-career-material="ledger"] { --career-pool: #26232b; }
+
+.career41 .career41-role-header {
+  position: relative;
+  z-index: 2;
+  border-color: transparent;
+  background: radial-gradient(ellipse at 23% 112%, var(--career-pool), transparent 73%),
+    var(--ink);
+  text-shadow: 0 1px 3px var(--ink);
+}
+
+.career41 .career41-role-header > * {
+  position: relative;
+  z-index: 2;
+}
+
+.career41 .career41-role-header::before {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 26%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--career-light), transparent);
+  opacity: .42;
+  content: "";
+}
+
+.career41 .dealer41 {
+  border-color: #6584af35;
+  background: #0c1422;
+}
+
+.career41 .dealer41-art {
+  background: var(--career-texture), radial-gradient(ellipse at 29% 35%, #263f59, #101d31 62%, #0c1422);
+}
+
+.career41 .dealer41-inventory {
+  border-color: #6584af35;
+}
+
+.career41 .dealer41-inventory li {
+  background: radial-gradient(ellipse at 27% 45%, #243952, #101a2b 78%);
+}
+
+.career41 .career41-shot {
+  isolation: auto;
+}
+
+.career41 :is(.dealer41-art, .career41-shot)::after {
+  content: none;
+}
+
+.career41 .trade41 {
+  background: var(--career-texture), radial-gradient(ellipse at 34% 42%, #203650, #101c30 65%, #0c1422);
+}
+
+.career41 .trade41-report {
+  background: #0b1322;
+  border-color: #9fc6ff43;
+}
+
+.career41 .research41 {
+  background: var(--career-texture), radial-gradient(ellipse at 34% 37%, #38343a, #181c26 69%, #0c1422);
+}
+
+.career41 .claims41 {
+  background: var(--career-texture), radial-gradient(ellipse at 57% 35%, #322b32, #1a1c26 67%, #0c1422);
+}
+
+.career41 :is(.trade41-figure figcaption, .trade41-positions, .trade41-report figcaption, .career41-controls, .career41-evidence, .claims41 figcaption) {
+  position: relative;
+  z-index: 2;
+}
+
+.career41 :is(.research41-paper, .trade41-ticket, .claims41-book) {
+  z-index: 2;
+}
+
+.career41-transfer {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  block-size: 0;
+  pointer-events: none;
+  --p: clamp(0, var(--cut, 1), 1);
+  --out: clamp(0, (var(--p) - .05) / .30, 1);
+  --in: clamp(0, (var(--p) - .52) / .38, 1);
+  --x: calc(var(--from-x) + (var(--via-x) - var(--from-x)) * var(--out) + (var(--to-x) - var(--via-x)) * var(--in));
+  --y: calc(var(--from-y) + (-12px - var(--from-y)) * var(--out) + (var(--to-y) + 12px) * var(--in));
+}
+
+.career41-transfer-mark {
+  position: absolute;
+  display: block;
+  inline-size: calc(var(--from-width, 0px) + (12px - var(--from-width, 0px)) * var(--out) + (var(--to-width, 0px) - 12px) * var(--in));
+  block-size: 2px;
+  opacity: clamp(0, min((var(--p) - .05) * 10, (.95 - var(--p)) * 16), 1);
+  transform: translate3d(var(--x, 0px), var(--y, 0px), 0) translate(-50%, -50%);
+}
+
+.career41-transfer:is(:not([data-measured]), [data-interrupted]),
+html[data-paused] .career41-transfer {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career41-transfer { visibility: hidden; }
+}
+
+[data-cut="career-tape"] {
+  --fold: clamp(0, (var(--p) - .14) / .20, 1);
+  --pass: clamp(0, (var(--p) - .34) / .30, 1);
+  --enter: clamp(0, (var(--p) - .64) / .15, 1);
+  --seat: clamp(0, (var(--p) - .83) / .15, 1);
+  --ticket-width: 148px;
+}
+
+.career41-role:target > [data-cut="career-tape"] { visibility: hidden; }
+
+.career41-exchange-stock {
+  --width: calc(var(--listing-width) + (var(--fold-width) - var(--listing-width)) * var(--fold)
+    + (var(--ticket-width) - var(--fold-width)) * var(--enter) + (4px - var(--ticket-width)) * var(--seat));
+  --height: calc(var(--listing-height) + (56px - var(--listing-height)) * var(--fold)
+    - 24px * var(--enter) - 12px * var(--seat));
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--width);
+  height: var(--height);
+  border: 1px solid #b5cbd1;
+  border-inline-start: 4px solid #e9f2ec;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #bdc8c7, #697e88 54%, #3e5360);
+  box-shadow: 0 3px #324b5a, 0 6px 12px #020712bf;
+  opacity: clamp(0, min((var(--p) - .025) * 24, (1 - var(--p)) * 32), 1);
+  transform: translate3d(
+    calc(var(--listing-x) + (var(--stock-edge) - var(--listing-x)) * var(--fold)
+      + (var(--ticket-x) - var(--stock-edge)) * var(--enter)),
+    calc(var(--listing-y) + (var(--ticket-y) - var(--listing-y)) * var(--pass)),
+    0
+  ) translate(-50%, -50%);
+}
+
+.career41-exchange-stock::after {
+  position: absolute;
+  inset: 0 0 50%;
+  border-block-end: 1px solid #e1ebeb;
+  background: linear-gradient(162deg, #edf3ef, #84979f);
+  opacity: calc(var(--fold) * (1 - var(--enter)));
+  content: "";
+}
+
+.career41-exchange-listing {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 18% 0%, #304e68, #101a2b 76%);
+  opacity: clamp(0, (.31 - var(--p)) * 14, 1);
+}
+
+.career41-exchange-listing img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-cut="career-tape"]:not([data-listing]) .career41-exchange-listing { display: none; }
+
+.career41-exchange-ticket {
+  justify-self: stretch;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  color: #17334a;
+  background: linear-gradient(145deg, #f1f7ff, #bed6e9);
+  font: 700 1.4rem/1 "Courier New", monospace;
+  opacity: clamp(0, min((var(--p) - .71) * 16, (.92 - var(--p)) * 16), 1);
+}
+
+[data-cut="career-paper"] {
+  --turn: clamp(0, (var(--p) - .25) / .38, 1);
+  --lower: clamp(0, (var(--p) - .41) / .17, 1);
+  --spread: clamp(0, (var(--p) - .57) / .13, 1);
+  --settle: clamp(0, (var(--p) - .72) / .19, 1);
+  --x: calc(var(--from-x) + (var(--via-x) - var(--from-x)) * var(--out) + (var(--mid-x) - var(--via-x)) * var(--spread) + (var(--to-x) - var(--mid-x)) * var(--settle));
+  --y: calc(var(--from-y) + (-12px - var(--from-y)) * var(--out) + (var(--mid-y) + 12px) * var(--lower) + (var(--to-y) - var(--mid-y)) * var(--settle));
+}
+
+[data-cut="career-paper"] .career41-transfer-mark {
+  inline-size: 0;
+  block-size: 0;
+  color: color-mix(in srgb, #c9f5ff, #986125 calc(var(--spread) * 100%));
+}
+
+[data-cut="career-paper"] i {
+  --offset: 0;
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: calc(15px + 39px * var(--spread) + (var(--to-width) - 54px) * var(--settle));
+  block-size: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 0 0 0 1px #0c1422a0;
+  opacity: calc(1 - .9 * var(--settle));
+  transform: translate(
+    calc(var(--offset) * var(--source-gap) * (1 - .86 * var(--out)) * (1 - var(--turn))),
+    calc(var(--offset) * 7px * var(--turn))) translate(-50%, -50%) rotate(calc(90deg * (1 - var(--turn))));
+}
+
+[data-cut="career-paper"] i:first-child { --offset: -1; }
+[data-cut="career-paper"] i:last-child { --offset: 1; }
+
+[data-cut="career-paper"] i:is(:first-child, :last-child) {
+  opacity: clamp(0, (.76 - var(--p)) * 25, 1);
+}
+
+[data-cut="career-ledger"] {
+  --out: clamp(0, (var(--p) - .10) / .33, 1);
+  --drop: clamp(0, (var(--p) - .46) / .28, 1);
+  --in: clamp(0, (var(--p) - .74) / .17, 1);
+  --y: calc(var(--from-y) + (-12px - var(--from-y)) * var(--out) + (var(--approach-y) + 12px) * var(--drop) + (var(--to-y) - var(--approach-y)) * var(--in));
+  --crease: clamp(0, (var(--p) - .35) / .45, 1);
+  --bend: calc(4 * var(--crease) * (1 - var(--crease)));
+  --lane: calc(var(--out) * (1 - var(--in)));
+}
+
+[data-cut="career-ledger"] .career41-transfer-mark {
+  inline-size: calc(var(--from-width) + (46px - var(--from-width)) * var(--out) + 8px * var(--in));
+  block-size: calc(5px + 10px * var(--crease));
+  background: #f4bc50;
+  border-radius: 1px;
+  perspective: 100px;
+  box-shadow: 0 2px 5px #1b0f0c8a;
+  transform-origin: left center;
+  transform: translate3d(var(--x, 0px), var(--y, 0px), 0) translateY(-50%) rotate(calc(-82deg * var(--lane)));
+}
+
+[data-cut="career-ledger"][data-empty-source] .career41-transfer-mark {
+  background: #f0d5a6;
+}
+
+[data-cut="career-ledger"] i {
+  position: absolute;
+  inset: 0;
+  background: #ab6b4b;
+  border-block-start: 2px solid #fff0ca;
+  transform-origin: bottom;
+  transform: rotateX(calc(-92deg * var(--bend)));
+  opacity: var(--crease);
+}

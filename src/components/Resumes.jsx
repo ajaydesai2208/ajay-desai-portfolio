@@ -12,7 +12,7 @@ export default function Resumes({ inline = false }) {
     <a key={file} href={`/resumes/${file}`} download>{label} <small>PDF ↓</small></a>)}</div>;
   if (inline) return <div className="resume-pair"><h3 className="eyebrow">Download my résumé</h3>{links}</div>;
   return <>
-    <button className="resume-launch" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>Résumés ↓</button>
+    <button className="resume-launch" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({ preventScroll: true }); dialog.current.showModal(); }}>View résumés</button>
     <dialog className="resume-dialog" ref={dialog} aria-labelledby="resume-title">
       <form method="dialog"><h2 id="resume-title">Download a résumé</h2><button aria-label="Close résumés">×</button></form>
       {links}

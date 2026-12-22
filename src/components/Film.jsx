@@ -1,45 +1,130 @@
-import { useRef, useState } from "react";
-import { contactEmail } from "../constants";
+import { useEffect, useRef, useState } from "react";
+import { getSiteSound, pauseOtherMedia, stopSiteMotif } from "./media-sound.js";
+import "./film.css";
 
 export default function Film() {
   const dialog = useRef(null);
-  const [open, setOpen] = useState(false);
-  const [portrait, setPortrait] = useState(false);
+  const player = useRef(null);
+  const trigger = useRef(null);
+  const playButton = useRef(null);
+  const previousAudio = useRef(null);
+  const [screening, setScreening] = useState(null);
+  const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
-  return (
-    <>
-      <button className="watch" aria-haspopup="dialog" onClick={() => {
-        setPortrait(matchMedia("(orientation: portrait)").matches);
-        setFailed(false);
-        setOpen(true);
-        dialog.current.showModal();
+
+  useEffect(() => {
+    function hide() {
+      if (document.hidden) player.current?.pause();
+    }
+    document.addEventListener("visibilitychange", hide);
+    return () => document.removeEventListener("visibilitychange", hide);
+  }, []);
+
+  function rememberAudio(video) {
+    previousAudio.current = {
+      preference: screening.preference,
+      muted: video.muted,
+      volume: video.volume,
+    };
+  }
+
+  function open() {
+    stopSiteMotif();
+    pauseOtherMedia();
+    const preference = getSiteSound();
+    const previous = previousAudio.current;
+    setScreening({
+      portrait: matchMedia("(orientation: portrait)").matches,
+      preference,
+      muted: previous?.preference === preference ? previous.muted : !preference.enabled,
+      volume: previous?.volume ?? 1,
+    });
+    setStarted(false);
+    setFailed(false);
+    dialog.current.showModal();
+  }
+
+  function close() {
+    const video = player.current;
+    if (video && started) rememberAudio(video);
+    video?.pause();
+    dialog.current.close();
+  }
+
+  function play() {
+    const video = player.current;
+    if (!video || !video.paused || document.hidden) return;
+    stopSiteMotif();
+    pauseOtherMedia(video);
+    if (video.volume !== screening.volume) video.volume = screening.volume;
+    video.muted = screening.muted;
+    video.play().catch(error => {
+      if (error.name !== "AbortError" && player.current === video && dialog.current?.open) setFailed(true);
+    });
+  }
+
+  const portrait = screening?.portrait;
+  return <>
+    <button ref={trigger} type="button" className="watch" aria-haspopup="dialog" onClick={open}>
+      <span aria-hidden="true">▶</span> Watch the film <small>00:40</small>
+    </button>
+    <dialog ref={dialog} className="film" aria-labelledby="film-title"
+      onCancel={event => { event.preventDefault(); close(); }}
+      onClose={() => {
+        if (dialog.current.open) return;
+        player.current?.pause();
+        setScreening(null);
+        trigger.current.focus({ preventScroll: true });
       }}>
-        <span aria-hidden="true">▶</span> Watch the film <small>00:54</small>
-      </button>
-      <dialog ref={dialog} className="film" aria-labelledby="film-title" onClose={() => {
-        if (!dialog.current.open) setOpen(false);
-      }}>
-        <div className="film-bar">
-          <h2 id="film-title">Ajay Desai · Selected work</h2>
-          <button aria-label="Close film" onClick={() => dialog.current.close()}>×</button>
-        </div>
-        {open && !failed && <video controls playsInline autoPlay muted poster={portrait ? "/film/vertical.jpg" : "/film/poster.jpg"}
-          aria-label="Silent portfolio film" onError={() => setFailed(true)}>
+      <div className="film-bar">
+        <h2 id="film-title">The Second Copy</h2>
+        <button type="button" aria-label="Close film" onClick={close}>×</button>
+      </div>
+      {screening && !failed && <>
+        {!started && <p className="film-play">
+          <button ref={playButton} type="button" className="action secondary" onClick={play}>
+            {screening.muted || screening.volume === 0 ? "Play muted" : "Play with sound"}
+          </button>
+          <span>Site sound sets the default. Change it in the player.</span>
+        </p>}
+        <video ref={player} controls={started} playsInline muted preload="none"
+          tabIndex={started ? 0 : -1}
+          poster={portrait ? "/film/vertical.jpg" : "/film/poster.jpg"}
+          aria-hidden={!started}
+          aria-label="Portfolio film with optional instrumental score"
+          onPlay={event => {
+            const video = event.currentTarget;
+            if (!dialog.current.open || document.hidden) {
+              video.pause();
+              return;
+            }
+            setStarted(true);
+            if (document.activeElement === playButton.current) requestAnimationFrame(() => {
+              if (player.current === video && dialog.current.open) video.focus({ preventScroll: true });
+            });
+          }}
+          onVolumeChange={event => { if (started) rememberAudio(event.currentTarget); }}
+          onError={event => { if (event.target === event.currentTarget) setFailed(true); }}>
           {portrait && <source src="/film/vertical.mp4" type="video/mp4" />}
           <source src="/film/ajay.mp4" type="video/mp4" />
-          <source src="/film/ajay.webm" type="video/webm" />
-        </video>}
-        {failed && <div role="alert">Playback unavailable. <button onClick={() => setFailed(false)}>Try again</button> · <a href="/film/ajay.webm" download>Download WebM</a></div>}
-        <details>
-          <summary>Read the film</summary>
-          <p>00:00 · Ajay Desai, software engineer. An explorer rises above a sunlit ridge. The tether turns into a timeline.</p>
-          <p>00:05 · Faster claims reporting at LTIMindtree, legal search at Syracuse, a trading view at JPMorgan Chase, and AI tools with human approval at Revvable.</p>
-          <p>00:13 · FinQuant puts two synthetic stocks on the same starting line. A gained 16.7%, B gained 5%. Finsight skips one duplicate across two imports, leaving three transactions totaling $54.</p>
-          <p>00:25 · Lapchat delivers a message. The receipt gets lost, so the sender retries. This time the acknowledgment arrives.</p>
-          <p>00:31 · A fictional library policy allows two renewals unless another reader has a hold. The highlighted passage explains why the answer is no. Feedback Insights catches a model that identified the sentiment and themes but missed “Please let me save my filters.”</p>
-          <p>00:43 · Ajay’s portrait appears above the valley. “My favorite compliment is ‘Wait, that’s it?’ Getting there takes a little work.” Building something interesting? <a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
-        </details>
-      </dialog>
-    </>
-  );
+          <source src="/film/ajay.webm" type="video/webm" onError={() => setFailed(true)} />
+        </video>
+      </>}
+      {failed && <div role="alert">Playback unavailable. <button type="button" onClick={() => {
+        if (previousAudio.current?.preference === screening.preference) {
+          const { muted, volume } = previousAudio.current;
+          setScreening({ ...screening, muted, volume });
+        }
+        setStarted(false);
+        setFailed(false);
+      }}>Try again</button> · <a href="/film/ajay.webm" download>Download WebM</a></div>}
+      <details>
+        <summary>Read the film</summary>
+        <p><strong>00:00 · Receipt.</strong> Two $12 Paper Moon receipts carry TX-01. Counting both would turn $54 into $66. Finsight skips the repeat and keeps the new $8 purchase. The bank shows $54 spent, with $46 posted to the budget and $8 awaiting a category.</p>
+        <p><strong>00:10 · Message.</strong> Workshop receives “Meet at the side door,” but its acknowledgment gets lost. Studio retries M-01. Workshop keeps one message and the second acknowledgment reaches Studio.</p>
+        <p><strong>00:24 · Feedback.</strong> “Search keeps timing out. Please let me save my filters.” The scripted extraction labels the sentiment Negative and the theme Search, leaving the request blank. Comparing the result with the quoted words recovers “Save filters.”</p>
+        <p><strong>00:34 · Credits.</strong> Ajay Desai, Software Engineer. A three-note instrumental theme carries through the receipt, relay and recovery. The examples use fictional records.</p>
+      </details>
+    </dialog>
+  </>;
 }
