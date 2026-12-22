@@ -1,0 +1,25 @@
+[data-table-study] {
+  --table-ease: var(--ease, cubic-bezier(.2,.72,.2,1));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+[data-table-study] :is(button, summary, select, input) { min-block-size: 44px; }
+[data-table-study] :is(button, summary, select, input):focus-visible {
+  outline: 3px solid var(--table-focus);
+  outline-offset: 2px;
+}
+[data-table-study] button:not(:disabled):active { transform: scale(.96); }
+[data-table-study] .table-glide { transition: transform 320ms var(--table-ease), opacity 180ms var(--table-ease); }
+[data-table-study][data-still="true"] :is(button, .table-glide),
+html[data-paused] [data-table-study] :is(button, .table-glide) {
+  transition: none;
+  animation: none;
+}
+[data-table-study][data-still="true"] button:not(:disabled):active,
+html[data-paused] [data-table-study] button:not(:disabled):active { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-table-study] :is(button, .table-glide) { transition: none; animation: none; }
+  [data-table-study] button:not(:disabled):active { transform: none; }
+}

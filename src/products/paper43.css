@@ -1,0 +1,85 @@
+.shelf-legal-page h3,
+.shelf-anime-rating label {
+  position: relative;
+}
+
+.paper43-action {
+  position: relative;
+  display: block;
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid #a8c987;
+}
+
+.paper43-action > span {
+  display: block;
+  color: #e9d4af;
+  font-size: .875rem;
+}
+
+.paper43-fridge-reason { display: none; }
+
+@media (max-width: 780px) {
+  .fridge .paper43-fridge-reason {
+    display: block;
+    margin-block-start: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .frame41[data-intro] .shelf-legal[data-still="false"] .shelf-legal-page h3::after,
+  html:not([data-paused]) .frame41[data-intro] .shelf-anime[data-still="false"] label[for="shelf-anime-signal"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    pointer-events: none;
+    transform-origin: left;
+  }
+
+  html:not([data-paused]) .frame41[data-intro] .shelf-legal[data-still="false"] .shelf-legal-page h3::after {
+    background: #8e5432;
+    animation: paper43-folio 780ms ease-out both;
+  }
+
+  html:not([data-paused]) .frame41[data-intro] .signal-feedback[data-active="true"][data-still="false"] mark[data-phrase] {
+    animation: paper43-quote 860ms ease-out both;
+  }
+
+  html:not([data-paused]) .frame41[data-intro] .fridge[data-still="false"] .fridge-meal:nth-child(2) .fridge-plate img {
+    animation: paper43-gratin 720ms cubic-bezier(.25,.72,.18,1);
+  }
+
+  html:not([data-paused]) .frame41[data-intro] .shelf-anime[data-still="false"] label[for="shelf-anime-signal"]::after {
+    width: min(100%, 8ch);
+    background: #fbd38a;
+    animation: paper43-rating 820ms ease-out both;
+  }
+
+  html:not([data-paused]) .signal-feedback[data-active="true"][data-still="false"] .paper43-action {
+    animation: paper43-action-in 220ms cubic-bezier(.25,.72,.18,1);
+  }
+}
+
+@keyframes paper43-folio {
+  from { transform: scaleX(0); opacity: .9; }
+  55% { transform: scaleX(1); opacity: .9; }
+  to { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes paper43-quote {
+  35%, 60% { background-color: #e1b460; text-decoration-color: #785126; }
+}
+
+@keyframes paper43-gratin {
+  45% { translate: 0 -4px; rotate: 2deg; }
+}
+
+@keyframes paper43-rating {
+  0% { transform: scaleX(.25); opacity: 0; }
+  40%, 65% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes paper43-action-in {
+  from { transform: translateX(-4px); opacity: .72; }
+}

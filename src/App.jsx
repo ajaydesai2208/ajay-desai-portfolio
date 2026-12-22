@@ -1,3 +1,6 @@
+import { bindJourneySound } from "./components/media-sound";
+import Proof from "./sections/Proof";
+import { useSceneProgress } from "./scene";
 import { useEffect, useState } from "react";
 import Navbar from "./sections/Navbar";
 import Hero from "./sections/Hero";
@@ -5,11 +8,14 @@ import About from "./sections/About";
 import Projects from "./sections/Projects";
 import Experiences from "./sections/Experiences";
 import Contact from "./sections/Contact";
+import BuildStory from "./components/BuildStory";
 import Footer from "./sections/Footer";
 import "./orbit.css";
 
 export default function App() {
   const [paused, setPaused] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useSceneProgress(paused);
+  useEffect(bindJourneySound, []);
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setPaused(preference.matches);
@@ -17,6 +23,7 @@ export default function App() {
     return () => preference.removeEventListener("change", change);
   }, []);
   useEffect(() => {
+    if (paused) document.querySelectorAll("video").forEach(video => video.pause());
     document.documentElement.toggleAttribute("data-paused", paused);
   }, [paused]);
   return (
@@ -27,10 +34,15 @@ export default function App() {
         <Hero paused={paused} />
         <About />
         <Experiences />
-        <Projects />
+        <Proof />
+        <Projects paused={paused} />
+        <div className="return43" aria-hidden="true">
+          <svg><path pathLength="1" /></svg>
+        </div>
         <Contact />
       </main>
       <Footer />
+      <BuildStory />
     </>
   );
 }

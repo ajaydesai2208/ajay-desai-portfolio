@@ -1,0 +1,269 @@
+.dealer41 .dealer41-art {
+  --dealer-thumbnail-axis: 17.1875%;
+  animation: none;
+  justify-content: flex-start;
+}
+
+.dealer41-art .dealer41-diorama,
+.dealer41-art .dealer44-draft {
+  --dealer-progress: clamp(0, var(--beat, 1), 1);
+}
+
+.dealer41-art .dealer41-diorama {
+  --roof: clamp(0, (var(--dealer-progress) - .20) / .19, 1);
+  --glass: clamp(0, (var(--dealer-progress) - .32) / .10, 1);
+  --frame: clamp(0, (var(--dealer-progress) - .37) / .19, 1);
+  --forecourt: clamp(0, (var(--dealer-progress) - .53) / .14, 1);
+  --eligibility: clamp(0, (var(--dealer-progress) - .66) / .12, 1);
+  --separate: clamp(0, (var(--dealer-progress) - .29) / .27, 1);
+  --lift-ease: calc(var(--separate) * var(--separate) * (3 - 2 * var(--separate)));
+  --settle: clamp(0, (var(--dealer-progress) - .60) / .14, 1);
+  --opening: calc(var(--lift-ease) * (1 - var(--settle) * var(--settle) * (3 - 2 * var(--settle))));
+  --roof-rise: calc(-19.15% * var(--opening));
+  --wall-rise: calc(-3.4% * var(--opening));
+  --register: clamp(0, (var(--dealer-progress) - .65) / .12, 1);
+  --land: clamp(0, (var(--dealer-progress) - .77) / .035, 1);
+  --leader-ink: calc(.72 - .30 * var(--land));
+  transform: none;
+}
+
+.dealer41-art[data-assembled] .dealer41-diorama {
+  --roof-rise: 0%;
+  --wall-rise: 0%;
+}
+
+.dealer41-art .dealer41-diorama::before {
+  opacity: var(--forecourt);
+  transform: none;
+}
+
+.dealer41-art .dealer41-roof {
+  z-index: 4;
+  opacity: var(--roof);
+  transform: translateY(var(--roof-rise));
+}
+
+.dealer41-art .dealer41-walls {
+  z-index: 1;
+  opacity: var(--frame);
+  transform: translateY(var(--wall-rise));
+}
+
+.dealer41-art .dealer41-base {
+  opacity: var(--forecourt);
+  transform: none;
+}
+
+.dealer41-art .dealer41-diorama > svg {
+  position: absolute;
+  inset: 10% 0 auto;
+  width: 100%;
+  pointer-events: none;
+  fill: none;
+}
+
+.dealer41-diorama svg path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dealer44-plan {
+  color: #a0d4fb;
+  opacity: calc(.83 - .58 * var(--forecourt));
+  stroke: currentColor;
+  stroke-width: .8;
+}
+
+.dealer44-plan .dealer44-plan-fill { fill: #4e80ad20; }
+.dealer44-plan .dealer44-dimension { stroke: #d2ebff; }
+
+.dealer44-guides {
+  z-index: 2;
+  stroke: #c0edfa;
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  opacity: calc(var(--opening) * .72);
+}
+
+.dealer44-pin {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: scaleY(var(--opening));
+}
+
+.dealer44-eave-shadow {
+  z-index: 2;
+  transform: translateY(var(--wall-rise));
+  opacity: calc(var(--frame) * var(--opening) * .47);
+}
+
+.dealer41-art[data-assembled] :is(.dealer44-guides, .dealer44-eave-shadow) { opacity: 0; }
+
+.dealer44-glass,
+.dealer44-eligible,
+.dealer44-transfer {
+  z-index: 3;
+  stroke: #92e7fa;
+  stroke-width: 1.25;
+}
+
+.dealer44-glass { opacity: calc(var(--glass) * (1 - var(--frame))); }
+.dealer44-eligible { opacity: 0; stroke: #92e7fa70; }
+[data-eligible] .dealer44-eligible { opacity: calc(.82 * var(--eligibility)); }
+
+.dealer44-rule {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc((1 - var(--register)) * 1px);
+  opacity: calc(var(--register) * var(--leader-ink));
+}
+
+.dealer44-contact {
+  fill: #92e7fa;
+  stroke: none;
+  opacity: calc(var(--register) * var(--leader-ink));
+}
+
+.dealer44-leader-end {
+  position: absolute;
+  z-index: 3;
+  inset-block: calc(10% + 638 / 720 * 100%) -24px;
+  inset-inline-start: var(--dealer-thumbnail-axis);
+  width: 1px;
+  background: #92e7fa;
+  opacity: calc(var(--land) * var(--leader-ink));
+  pointer-events: none;
+}
+
+.dealer44-draft {
+  --record: clamp(0, (var(--dealer-progress) - .56) / .22, 1);
+  position: relative;
+  margin-inline: calc(-1 * var(--career-inset));
+  padding-inline: var(--career-inset);
+  display: grid;
+  border-block-start: 1px solid transparent;
+}
+
+.dealer44-draft::before {
+  content: "";
+  position: absolute;
+  inset: -1px var(--career-inset) auto;
+  border-block-start: 1px solid #92e7fa38;
+}
+
+.dealer44-draft .dealer41-layers {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.dealer44-preview {
+  contain: size;
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: clamp(70px, 22%, 113px) minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  padding: 2px 8px;
+  line-height: 1.12;
+  border-inline-start: 2px solid rgb(146 231 250 / calc(.35 + .55 * var(--record)));
+  background: linear-gradient(110deg, #223e58, #142338 80%);
+}
+
+.dealer44-preview img {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: -6px;
+  inset-inline-start: var(--dealer-thumbnail-axis);
+  translate: -50%;
+  width: clamp(92px, 22%, 118px);
+  height: calc(100% + 8px);
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #061326b8);
+}
+
+.dealer44-preview > div {
+  grid-column: 2;
+  grid-row: 1;
+  line-height: 1.05;
+}
+
+.dealer44-preview:not([data-vehicle]) > div { grid-column: 1 / -1; }
+
+.dealer44-preview p {
+  color: #cbd9ef;
+  font-size: .8125rem;
+}
+
+.dealer44-preview p:first-child {
+  margin-block-end: 1px;
+  color: #b7e7f8;
+}
+
+.dealer44-preview p:last-child {
+  color: #eef5ff;
+  font-weight: 600;
+}
+
+@media (max-width: 38rem) {
+  .dealer41-published[data-unpublished] > .dealer42-storefront {
+    border-block-start-color: #92e7fa26;
+    background: #101c2c;
+  }
+}
+
+@media (max-width: 38rem) and (orientation: portrait) {
+  .dealer41 .dealer41-published {
+    margin-block-start: 12px;
+  }
+
+  .dealer41-published[data-unpublished] > .dealer42-storefront {
+    min-block-size: 0;
+    margin-block-start: 4px;
+    padding: 8px 12px;
+    color: #cbd9ef;
+  }
+
+  .dealer41-published[data-unpublished] .dealer42-storefront p:first-child {
+    display: none;
+  }
+}
+
+:is(html[data-paused], #experience-revvable:target) .dealer41-art :is(.dealer41-diorama, .dealer44-draft),
+.dealer41:focus-within .dealer41-art :is(.dealer41-diorama, .dealer44-draft),
+.dealer41-art:is([data-dealer-still], [data-assembled]) :is(.dealer41-diorama, .dealer44-draft) {
+  --dealer-progress: 1;
+}
+
+.chapter41-connector-tip {
+  filter: drop-shadow(0 0 4px #addcf0a6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dealer41-art :is(.dealer41-diorama, .dealer44-draft) {
+    --dealer-progress: 1;
+  }
+}
+
+.dealer41 img[data-broken] { visibility: hidden; }
+.dealer41-diorama:has(img[data-broken]) .dealer44-plan { opacity: .74; }
+
+/* Keep a confirmation on the action itself when the miniature is above the fold. */
+.dealer41 .dealer42-publish .dealer41-actions button:last-child[aria-disabled="true"] {
+  color: #d6ffee;
+  background: #143939;
+  border-color: #70bfaa;
+  position: relative;
+}
+.dealer41-actions button:last-child[aria-disabled="true"]::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 3px;
+  width: 10px;
+  height: 5px;
+  border: solid #a1f7d2;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  background: #143939;
+  box-shadow: 0 0 0 3px #143939;
+}

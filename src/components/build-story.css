@@ -1,0 +1,36 @@
+.making42{color:var(--paper);min-height:44px;font-size:16px}
+.behind43{display:block;margin:12px 0 2px auto}
+.making42 span{color:var(--signal)}
+.story42{width:min(880px,94vw);padding:clamp(20px,4vw,52px);background:#0b1221}
+.story42 form{display:flex;justify-content:flex-end;position:sticky;top:0;z-index:3;height:0}
+.story42 form button{width:44px;height:44px;background:#121e31;border-radius:50%;font-size:24px;transform:translate(12px,-12px)}
+.story42-grid{display:grid;grid-template-columns:1fr min(30vw,31vh);align-items:center;gap:6%}
+.story42 h2{font-size:clamp(28px,4vw,50px);line-height:1.03;letter-spacing:-.04em;font-weight:500;text-wrap:balance}
+.story42 p{color:#ccd6e6;margin:16px 0;line-height:1.45;font-size:16px}
+.story42-controls{display:flex;gap:4px;align-items:center}
+.story42-controls button{min-height:44px;border-radius:6px;padding-inline:14px;background:#202e44;font-size:16px}
+.story42-controls button[aria-pressed=true]{color:#081227;background:var(--paper)}
+.story42-controls button:last-child{color:var(--signal);margin-left:auto}
+.story42-screen{aspect-ratio:390/844;position:relative;overflow:hidden;border-radius:12px;outline:1px solid #536682;box-shadow:0 14px 40px #0006}
+.story42-screen video{display:block;width:200%;max-width:none;height:100%;object-fit:cover}
+.story42-screen[data-after=true] video{transform:translateX(-50%)}
+.story42 summary{line-height:1.3;min-height:44px;padding-block:10px;color:var(--signal);font-size:16px}
+.story42 button:hover,.making42:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){
+ .story42-grid{display:flex;flex-direction:column;gap:14px}
+ .story42-grid>div:first-child{display:contents}
+ .story42 h2{padding-right:40px;font-size:24px}
+ .story42-screen{order:1;width:100%;aspect-ratio:390/410;max-width:39dvh}
+ .story42-screen video{position:absolute;top:50%;height:auto;translate:0 -50%}
+ .story42 p{font-size:14px;margin:0}
+ .story42 p[aria-live]{order:2}
+ .story42-controls{width:100%}
+ .story42 details{order:3;width:100%}
+ .story42 details p{margin-block:12px}
+}
+
+
+.making42.behind43 {display:flex;align-items:center;gap:14px;text-align:left;margin:18px 0;padding:7px 0}
+.behind43 img {width:34px;height:54px;flex:none;object-fit:cover;border:1px solid #8293a8;border-radius:4px;transform:rotate(-4deg)}
+.behind43 small {display:block;font-size:14px;color:#cad5e5}
+.behind43:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:4px}

@@ -1,0 +1,159 @@
+.trade442-deck {
+  position: relative;
+  display: grid;
+  min-block-size: 0;
+  --rail-height: clamp(28px, 6vw, 66px);
+  --paper-height: clamp(23px, 3.5vw, 36px);
+  --lane-gap: clamp(13px, 2.2vw, 24px);
+  --dock: calc(100% * var(--registration));
+  --feed: clamp(0, (var(--progress) - .12) / .35, 1);
+  --close: clamp(0, (var(--progress) - .47) / .13, 1);
+  --copy-visible: clamp(0, (var(--progress) - .53) / .09, 1);
+  --impact: clamp(0, (var(--progress) - .72) / .06, 1);
+}
+
+.trade442-feed {
+  position: absolute;
+  inset: max(-12px, calc(100% - var(--rail-height) - 8px - var(--paper-height) - var(--lane-gap))) 3% 8px;
+  pointer-events: none;
+}
+
+.trade442-feed::before {
+  position: absolute;
+  inset: var(--paper-height) 0 auto;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent 34%, #9bb4d28c 64%, #9bb4d255 96%, transparent);
+  content: "";
+}
+
+.trade442-paper {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: min(22%, 126px);
+  block-size: var(--paper-height);
+  background: linear-gradient(154deg, #f6faff, #b9cde4);
+  border: 1px solid #ebf8ff;
+  border-radius: 2px;
+  color: #14263b;
+  box-shadow: inset 0 -2px #8ba4c1, 0 3px 4px #030814aa;
+  font: 700 clamp(.64rem, 1.3vw, .9rem)/1 "Courier New", monospace;
+  white-space: nowrap;
+}
+
+.trade442-paper::before {
+  position: absolute;
+  inset: 3px 3px auto;
+  block-size: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 6px, transparent 6px 8px);
+  opacity: .55;
+  content: "";
+}
+
+.trade442-first {
+  inset-inline-end: calc(100% - var(--dock) + 3px);
+  transform: translateX(calc((var(--feed) - 1) * clamp(20px, 8vw, 110px)));
+  opacity: calc(.25 + .75 * var(--feed));
+}
+
+.trade442-copy {
+  inset-inline-start: calc(var(--dock) + 3px);
+  color: #e2f0ff;
+  background: linear-gradient(154deg, #314b6a, #12233d);
+  border-color: #91aaca #567092 #567092 #91aaca;
+  box-shadow: inset 0 -2px #071426, 0 3px 4px #030814aa;
+  transform: translateX(calc((1 - var(--repeat)) * clamp(8px, 7vw - 40px, 50px)));
+  opacity: var(--copy-visible);
+}
+
+.trade442-gate {
+  position: absolute;
+  inset: 0 auto auto var(--dock);
+  inline-size: 4px;
+  block-size: calc(var(--paper-height) + var(--lane-gap) + 3px);
+  background: linear-gradient(90deg, #c5d8ef, #6888a9 55%, #354b67 55%);
+  box-shadow: 2px 2px 3px #030814b3;
+  transform: translateX(-50%) scaleY(var(--close));
+  transform-origin: center bottom;
+}
+
+.trade442-gate::after {
+  position: absolute;
+  inset: 0 0 0 1px;
+  background: #ffe0ca;
+  opacity: var(--impact);
+  content: "";
+}
+
+.trade41 .trade44-log {
+  --held: clamp(0, (var(--repeat) - .88) / .12, 1);
+  background: linear-gradient(120deg, #0f213d, #0a172b);
+}
+
+.trade41 .trade44-log p {
+  position: relative;
+  gap: 3px;
+  min-inline-size: 0;
+  font-size: clamp(.64rem, 1.3vw, .83rem);
+  font-variant-numeric: tabular-nums;
+  background-color: rgb(146 231 250 / calc(.08 * var(--active-stage)));
+  box-shadow: inset 0 1px rgb(146 231 250 / calc(.55 * var(--active-stage)));
+}
+
+.trade41 .trade44-log strong {
+  font-size: clamp(1.1rem, 2.8vw, 1.65rem);
+  line-height: 1;
+}
+
+.trade41 .trade44-log p + p::before {
+  position: absolute;
+  inset: auto auto 6px -7px;
+  background: #0c1b32;
+  color: #b7cce6;
+  font: 600 .9rem/1 system-ui, sans-serif;
+  opacity: var(--result-visible);
+  content: "→";
+}
+
+.trade41 .trade44-log p:first-child {
+  --result-visible: 1;
+  --active-stage: calc(1 - var(--booked));
+}
+
+.trade41 .trade44-log p:nth-child(2) {
+  --result-visible: var(--booked);
+  --active-stage: calc(var(--booked) * (1 - var(--held)));
+  opacity: 1;
+}
+
+.trade41 .trade44-log p:last-child {
+  --result-visible: var(--held);
+  --active-stage: var(--held);
+  opacity: 1;
+}
+
+.trade41 .trade44-log :is(strong, .trade442-result) {
+  opacity: var(--result-visible);
+}
+
+@supports not (opacity: round(down, .8, 1)) {
+  .trade442-deck { --feed: 1; --close: 1; --copy-visible: 1; --impact: 1; }
+}
+
+#experience-jpmorgan > [data-cut="career-tape"] {
+  --ticket-width: clamp(58px, 7vw, 98px);
+  --enter: clamp(0, (var(--p) - .60) / .16, 1);
+  --seat: clamp(0, (var(--p) - .75) / .12, 1);
+}
+
+#experience-jpmorgan > [data-cut="career-tape"] .career41-exchange-stock {
+  --height: calc(var(--listing-height) + (56px - var(--listing-height)) * var(--fold)
+    - 32px * var(--enter) - 12px * var(--seat));
+  translate: calc(-1 * (var(--ticket-width) / 2 + 12px) * var(--enter)) calc(6px * var(--enter));
+  opacity: clamp(0, min((var(--p) - .025) * 24, (.88 - var(--p)) * 24), 1);
+}
+
+#experience-jpmorgan > [data-cut="career-tape"] .career41-exchange-ticket {
+  font-size: clamp(.66rem, 1.6vw, 1rem);
+  opacity: clamp(0, min((var(--p) - .67) * 20, (.80 - var(--p)) * 24), 1);
+}

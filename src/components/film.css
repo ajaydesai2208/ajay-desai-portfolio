@@ -1,0 +1,12 @@
+.film .film-play {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  max-width: none;
+  padding: 0;
+}
+
+.film-play span {
+  font-size: .875rem;
+}

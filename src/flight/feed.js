@@ -1,6 +1,6 @@
 export const clips = [
-  { title: "Solar drift", video: "/film/Solar.mp4", image: "/orbit/0-sm.webp", prompt: "An explorer drifts across a solar eclipse above a mountain ridge." },
-  { title: "Blue valley", video: "/film/Valley.mp4", image: "/orbit/1-sm.webp", prompt: "Follow the light across a quiet valley at blue hour." },
+  { title: "Solar drift", video: "/film/Solar.mp4", image: "/film/Solar.jpg", prompt: "An explorer drifts across a solar eclipse above a mountain ridge." },
+  { title: "Blue valley", video: "/film/Valley.mp4", image: "/film/Valley.jpg", prompt: "Follow the light across a quiet valley at blue hour." },
 ];
 
 export function searchClips(query, editedTitle) {

@@ -3,10 +3,10 @@ export const contactEmail = "ajayhnd1983@gmail.com";
 export const myProjects = [
   {
     id: 8, title: "Finsight AI", repo: "FinsightAI", image: "finsight.svg",
-    description: "A personal finance app that answers questions about spending, subscriptions and budgets.",
+    description: "A spending tracker that catches duplicate entries across bank imports.",
     subDescription: [
       "I connected bank accounts through Plaid and built an import path for transaction files. A unique key in PostgreSQL keeps an overlapping import from doubling a purchase.",
-      "The question-answering route uses the signed-in user’s financial history. In this example, replay an import and map Paper Moon purchases to see how the subscription total changes.",
+      "The question-answering route uses the signed-in user’s financial history. In this demo, you can compare two rules before importing. During import, I skip transactions already linked to expenses, then apply merchant matches before category matches.",
     ],
     tags: ["Next.js", "PostgreSQL", "Plaid", "OpenAI"],
   },
@@ -42,7 +42,7 @@ export const myProjects = [
     description: "A way to test what a language model actually captured from a customer’s feedback.",
     subDescription: [
       "I separated sentiment, themes and feature requests. Each result can be compared with a reference and traced to the original feedback.",
-      "A model that correctly flags frustration can still miss a specific request. Try both examples to see that distinction.",
+      "A model that correctly flags frustration can still miss a specific request.",
     ],
     tags: ["Python", "FastAPI", "React", "SQLite"],
   },
@@ -72,7 +72,7 @@ export const myProjects = [
   },
   {
     id: 6, title: "File Sharing Application", repo: "FileSharingApp", image: "file-sharing.webp",
-    description: "Upload a file now and schedule when someone receives the link.",
+    description: "Schedule an email attachment for a future date.",
     subDescription: ["I separated storage from delivery. A Spring service schedules a sharing job after upload, so delivery can happen after the user has left the React app."],
     tags: ["Spring Boot", "React", "AWS S3"],
   },
@@ -116,8 +116,9 @@ export const experiences = [
   {
     title: "Software Engineer",
     job: "Revvable",
+    anchor: "experience-revvable",
     date: "May 2026 – December 2026",
-    summary: "I led Apex Builder’s rollout and built the Go framework behind four AI agents. Our team moved roughly 70 dealer sites onto Apex.",
+    summary: "I led Apex Builder’s rollout and built the Go framework behind four AI agents. I designed 24 checks for Collections. Our team moved roughly 70 dealer sites onto Apex.",
     detailLabel: "Apex launch, publishing and agents",
     contents: [
       {
@@ -145,6 +146,7 @@ export const experiences = [
   {
     title: "Software Engineer",
     job: "JPMorgan Chase",
+    anchor: "experience-jpmorgan",
     date: "January 2025 – May 2026",
     summary: "I gave traders a real-time view of equity and foreign exchange positions and cut compliance reporting from several hours to under 30 minutes.",
     detailLabel: "Trading, compliance and observability",
@@ -184,6 +186,7 @@ export const experiences = [
   {
     title: "Software Engineer",
     job: "LTIMindtree",
+    anchor: "experience-ltimindtree",
     date: "July 2021 – December 2022",
     summary: "I built healthcare APIs for patient records, billing and claims, and cut claims and compliance reporting from 45 minutes to under 20.",
     detailLabel: "Healthcare APIs, events and reporting",
