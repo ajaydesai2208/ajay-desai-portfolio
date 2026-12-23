@@ -12,8 +12,14 @@
 .career41-shot.passive44[data-input] { --arrival: 1; }
 
 /* The sample and the real position graphic share a footprint. */
-.trade41:not([data-input]) .trade41-track,
-.trade41[data-input] .trade44-replay { visibility: hidden; }
+.trade41:is(:not([data-input]), [data-replaying]) .trade41-track,
+.trade41[data-input]:not([data-replaying]) .trade44-replay { visibility: hidden; }
+
+.trade41[data-input]:not([data-replaying]) .trade44-sample,
+.trade41[data-replaying] .trade41-positions p:not(.trade44-sample) { display: none; }
+
+.trade41[data-replaying] .trade44-log { --held: var(--duplicate); }
+.trade41[data-replaying] .trade41-figure { --booked: var(--accepted); }
 
 .trade41-figure {
   --fill: clamp(0, (var(--progress) - .25) / .22, 1);
@@ -128,6 +134,11 @@
   --cite: clamp(0, (var(--progress) - .36) / .30, 1);
 }
 
+.research41[data-replaying] .research41-table {
+  --extract: clamp(0, (var(--progress) - .22) / .40, 1);
+  --cite: clamp(0, (var(--progress) - .61) / .19, 1);
+}
+
 .research41-table .research41-archive {
   opacity: calc(.88 - .40 * var(--extract));
   transform: rotate(calc(-1.5deg * (1 - var(--extract)))) scale(calc(1 - .045 * var(--extract)));
@@ -170,6 +181,14 @@
   text-transform: uppercase;
 }
 
+.claims41[data-replaying] .claims41-tabletop {
+  --scan: clamp(0, (var(--progress) - .26) / .4, 1);
+  --jump: clamp(0, (var(--progress) - .64) / .18, 1);
+}
+.claims41[data-replaying][data-lookup="index"] .claims41-tabletop { --scan-hold: 0; }
+.claims41[data-replaying][data-lookup="scan"] .claims41-tabletop { --scan-hold: 1; }
+.claims41[data-replaying] .claims41-order [data-visited] { background: #eadabc; }
+
 /* Ordered impressions share the actual ledger grid. The index tab lands by the matching row. */
 .claims41-tabletop {
   --scan: clamp(0, (var(--progress) - .13) / .33, 1);
@@ -187,11 +206,11 @@
   font: 600 clamp(.67rem, 1.1vw, .75rem)/1.25 "Courier New", monospace;
 }
 
-.claims41:not([data-input]) .claims41-order span {
+.claims41:is(:not([data-input]), [data-replaying]) .claims41-order span {
   position: relative;
 }
 
-.claims41:not([data-input]) .claims41-order span[style]::after {
+.claims41:is(:not([data-input]), [data-replaying]) .claims41-order span[style]::after {
   position: absolute;
   inset: -1px;
   border-block-start: 2px solid #84452b;
@@ -200,12 +219,12 @@
   content: "";
 }
 
-.claims41:not([data-input]) .claims41-order [data-hit],
-.claims41:not([data-input]) .claims41-book li[data-match] {
+.claims41:is(:not([data-input]), [data-replaying]) .claims41-order [data-hit],
+.claims41:is(:not([data-input]), [data-replaying]) .claims41-book li[data-match] {
   background: color-mix(in srgb, #e5ac85 calc(100% * var(--jump)), #f2e3c6);
 }
 
-.claims41:not([data-input]) .claims41-book li[data-match]::after {
+.claims41:is(:not([data-input]), [data-replaying]) .claims41-book li[data-match]::after {
   position: absolute;
   z-index: 3;
   inset-inline-end: -16px;
@@ -221,14 +240,141 @@
   content: "";
 }
 
-.claims41:not([data-input]) .claims41-index > div {
+.claims41:is(:not([data-input]), [data-replaying]) .claims41-index > div {
   background: color-mix(in srgb, #e5ac85 calc(100% * var(--jump)), #f2e3c6);
 }
 
 @media (max-width: 42rem) {
   .trade44-log p { min-block-size: 44px; }
   .research44-answer { transform: translateY(calc(-15% * (1 - var(--cite)))); }
-  .claims41:not([data-input]) .claims41-book li[data-match]::after {
+  .claims41:is(:not([data-input]), [data-replaying]) .claims41-book li[data-match]::after {
     transform: translateY(calc(54px * (1 - var(--jump)))) rotate(calc(-39deg * (1 - var(--jump))));
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .trade41[data-trace="filled"] .trade41-ticket {
+    animation: receipt-slip 520ms cubic-bezier(.21,.82,.29,1) both;
+  }
+  html:not([data-paused]) .trade41[data-trace="repeat"] .trade41-ticket {
+    background: #ffdaaa;
+    animation: receipt-reject 620ms ease-out both;
+  }
+  html:not([data-paused]) .research41[data-input] .research41-paper {
+    transform-origin: left center;
+    animation: retrieve-page 480ms cubic-bezier(.21,.82,.29,1) both;
+  }
+  html:not([data-paused]) .research41[data-input] mark {
+    background: linear-gradient(90deg,#ffe6a0 50%,#ccddeb 50%) 0 0 / 200% 100%;
+    animation: cite-passage 490ms 170ms ease-in-out both;
+  }
+  html:not([data-paused]) .research41[data-input] .research44-answer {
+    animation: reveal-evidence 430ms 440ms ease-out both;
+  }
+  html:not([data-paused]) .claims41[data-input][data-lookup="scan"] .claims41-order [data-visited] {
+    animation: inspect-file 330ms calc(var(--scan-order) * 720ms) ease-out both;
+  }
+  html:not([data-paused]) .claims41[data-input][data-lookup="index"] .claims41-order [data-hit] {
+    animation: inspect-file 440ms ease-out both;
+  }
+  html:not([data-paused]) .claims41[data-input][data-lookup="index"] .claims41-index {
+    animation: retrieve-page 420ms ease-out both;
+  }
+}
+@keyframes receipt-slip {
+  from { translate: -55% -18%; rotate: -10deg; }
+  72% { translate: 2% 0; }
+}
+@keyframes receipt-reject {
+  from { translate: -80% 0; }
+  47% { translate: 0; rotate: 4deg; }
+  to { translate: -18% 0; rotate: -4deg; }
+}
+@keyframes retrieve-page {
+  from { rotate: y -18deg; translate: -4% 5%; scale: .93; }
+  to { rotate: y 0deg; translate: 0; scale: 1; }
+}
+@keyframes cite-passage { from { background-position: 100% 0; } }
+@keyframes reveal-evidence { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes inspect-file {
+  from { background: #617c9b; }
+  35% { background: #fff4cb; translate: 0 -4px; box-shadow: 0 3px 9px #0006; }
+  to { translate: 0; }
+}
+
+/* Keep opening, fill and duplicate amounts in place when the viewer takes over. */
+.trade41[data-input]:not([data-replaying]) .trade44-log {
+  visibility: visible;
+  z-index: 1;
+  --held: 0;
+}
+.trade41[data-trace="repeat"]:not([data-replaying]) .trade44-log { --held: 1; }
+.trade41[data-trace="reset"]:not([data-replaying]) .trade41-figure { --booked: 0; }
+.trade41[data-input]:not([data-replaying]) .trade41-track {
+  align-self: start;
+  block-size: clamp(66px, 12vw, 124px);
+  margin-bottom: 58px;
+}
+.research41 .citation-route, .claims41 .claim-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+}
+.citation-route path, .claim-trace path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke: currentColor;
+}
+.citation-route {
+  color: #ffde96;
+  filter: drop-shadow(0 0 4px #ecae4f);
+}
+.citation-route circle { fill: currentColor; }
+.citation-route path { stroke-dashoffset: calc(1 - var(--extract)); }
+.research41:not([data-trace="cited"]) .citation-route { color: #efa088; }
+.research41:not([data-trace="cited"]) .citation-route path { stroke-dashoffset: .92; }
+.research41[data-trace="removed"] .research41-paper { border-left: 3px dashed #d88064; }
+.research41[data-trace="cited"] [data-archive-memo="14"] { box-shadow: inset 0 0 0 2px #ffd686; }
+.claims41-order { position: relative; }
+.claims41 .claim-trace { color: #fff0ba; z-index: 2; filter: drop-shadow(0 1px 1px #392111); }
+.claims41:not([data-input]) .claim-trace, .claims41[data-replaying] .claim-trace { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .research41[data-input][data-trace="cited"] .citation-route path {
+    animation: trace-proof .53s ease-out both;
+  }
+  html:not([data-paused]) .research41[data-input]:not([data-trace="cited"]) .citation-route path {
+    animation: trace-loss .36s ease-out backwards;
+  }
+  html:not([data-paused]) .claims41 .claim-trace path {
+    animation: trace-proof .22s ease-out backwards;
+  }
+  html:not([data-paused]) .claims41[data-lookup="scan"] .claim-trace path {
+    animation-duration: .84s;
+    animation-timing-function: linear;
+  }
+}
+@keyframes trace-proof { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes trace-loss { from { stroke-dashoffset: 0; } }
+@media (max-width: 42rem) {
+  .research41 .citation-route { display: none; }
+  .research41-paper[data-source="supported"] .research44-answer { position: relative; }
+  .research41-paper[data-source="supported"] .research44-answer::before {
+    content: "";
+    position: absolute;
+    inset: -26px auto 50% -14px;
+    width: 13px;
+    border: 2px solid #ffda8a;
+    border-width: 0 0 2px 2px;
+    opacity: var(--cite);
+    transform-origin: top left;
+    transform: scaleY(var(--cite));
+  }
+  .trade41[data-input]:not([data-replaying]) .trade41-track { margin-bottom: 70px; }
 }

@@ -94,3 +94,17 @@ const expandedIndex = new Map(filingRows.map(row => [row.id, row]));
 export function lookupFiling(mode, id) {
   return lookupClaim(mode, id, filingRows, expandedIndex);
 }
+
+const acceptedFill = applyFill([], sampleFill);
+const repeatedFill = applyFill(acceptedFill, sampleFill);
+
+export function receiptUnits({ booked, duplicate }) {
+  return filledPosition(!booked ? [] : duplicate ? repeatedFill : acceptedFill);
+}
+
+// Align the receipt with the first ticket docking and the copy hitting the stop.
+export function replayReceipt(progress) {
+  const booked = progress >= 0.47;
+  const duplicate = progress >= 0.78;
+  return { booked, duplicate, progress };
+}

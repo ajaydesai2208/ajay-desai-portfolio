@@ -65,18 +65,45 @@
 }
 
 .career41-evidence {
+  background: var(--ink);
   margin-block-start: 4px;
 }
 
-.career41-evidence summary {
+.career41-label {
   width: fit-content;
   min-block-size: 44px;
   padding-block: 10px;
   color: var(--ice);
 }
 
-.career41-evidence summary::marker {
-  color: var(--signal);
+.career41-label::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--signal);
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.career41-evidence li {
+  position: relative;
+}
+
+.career41-evidence canvas {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .career41-note[data-gather] {
+    mask-image: linear-gradient(black calc(var(--edge) - 16px), transparent calc(var(--edge) + 16px));
+  }
+}
+
+@media print {
+  .career41-evidence canvas { display: none; }
 }
 
 .career41-evidence ul {
@@ -386,4 +413,60 @@ html[data-paused] .dealer41-art {
     align-content: start;
     font-size: .875rem;
   }
+}
+
+.assembly {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: center;
+  margin: 0;
+  padding: 20px 5%;
+  color: var(--paper);
+  border: 1px solid #344c73;
+  border-top: none;
+  background: radial-gradient(ellipse at 33% 44%, #1e3653, transparent 62%), #091120;
+}
+
+.assembly-art {
+  position: relative;
+  width: min(100%, 512px);
+  aspect-ratio: 2;
+  justify-self: center;
+  background: radial-gradient(ellipse 35% 5% at 50% 94%, #03061199, transparent);
+}
+
+.assembly-art :is(canvas, img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.assembly figcaption {
+  display: grid;
+  gap: 6px;
+  padding: 0 8%;
+}
+
+.assembly figcaption > span {
+  color: var(--signal);
+  font: 13px ui-monospace, monospace;
+}
+.assembly strong { font-size: clamp(24px, 3vw, 42px); letter-spacing: -.05em; line-height: 1.1; }
+.assembly label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #bacce3;
+}
+.assembly input { width: 100%; min-width: 0; height: 36px; margin: 0; accent-color: var(--signal); cursor: ew-resize; }
+.assembly[data-ready] img { display: none; }
+.assembly:not([data-ready]) label { visibility: hidden; }
+@media (max-width: 700px) {
+  .assembly { grid-template-columns: 1fr; gap: 12px; }
+  .assembly figcaption { padding: 0; }
+  .assembly label { margin-top: 0; }
 }

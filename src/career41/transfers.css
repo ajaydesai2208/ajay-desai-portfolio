@@ -128,6 +128,11 @@ html[data-paused] .career41-transfer {
   --ticket-width: 148px;
 }
 
+/* With the listing offscreen, enter as a narrow edge in the gutter. */
+[data-cut="career-tape"]:not([data-listing]) {
+  --fold: 1;
+}
+
 .career41-role:target > [data-cut="career-tape"] { visibility: hidden; }
 
 .career41-exchange-stock {
@@ -261,3 +266,91 @@ html[data-paused] .career41-transfer {
   transform: rotateX(calc(-92deg * var(--bend)));
   opacity: var(--crease);
 }
+
+.instrument-drawing {
+  pointer-events: none;
+  width: 100%;
+  max-width: 490px;
+  aspect-ratio: 49 / 23;
+  height: auto;
+  justify-self: center;
+  background: radial-gradient(ellipse, #3553724a, transparent 69%), url(/space/stars.webp) center / cover;
+  mask-image: radial-gradient(ellipse 64% 65%, black 69%, transparent);
+}
+.career41 .career41-role-header {
+  grid-template-columns: minmax(0, 1fr) 42%;
+  align-content: center;
+  padding-block: clamp(20px,3vw,46px);
+  column-gap: 2%;
+}
+.career41-role-header .scope-view {
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: center;
+}
+.career41-role-header h3 { align-self:end; }
+.career41-role-meta { align-self:center; }
+.product-head .instrument-drawing { width: min(23%,232px); flex: none; }
+@media (max-width:900px) {
+  .career41 .career41-role-header {grid-template-columns:1fr}
+  .career41-role-header .scope-view {grid-area:auto; margin-top:14px}
+  .product-head .instrument-drawing {width:min(100%,290px);margin:6px auto 0;display:block}
+}
+
+/* Shared instrument glass keeps the scene visible behind the original controls. */
+.career41 :is(.trade41,.research41,.claims41,.dealer41-art) {
+  background:
+    radial-gradient(ellipse at 39% 78%, transparent 18%, #04081299 85%),
+    linear-gradient(115deg, #0e1d32bc, #060d19de),
+    url(/space/stars.webp) center / cover;
+  box-shadow: inset 0 1px #bbe6ff38, inset 0 -1px #88afd129;
+}
+.career41 :is(.research41-paper,.research41-archive > div,.claims41-book,.claims41-index,.claims41-order) {
+  background: linear-gradient(136deg, #213649ef, #0e1a2bfa);
+  box-shadow: inset 0 0 0 1px #98ddff50, 0 12px 24px #0004;
+  color: #e5f4ff;
+}
+.career41 .research41-archive > div :is(span,p,strong),
+.career41 .research41-paper :is(p,h5,blockquote),
+.career41 .claims41-book :is(h5,p),
+.career41 .claims41-index h5 {color: #d3e7fa}
+.career41 .research41-baselines {opacity:.6; filter:brightness(3)}
+.career41 .claims41-order span {background:#617c9b}
+.career41 .claims41-order [data-visited] {background:#9dc7e7}
+.career41 .claims41-order [data-hit] {background:#ffab64; border-color:#ffdb96}
+.career41 .research41-paper mark {color: #171504; background:#ffe6a0}
+.career41 .claims41-book::before {
+  background: linear-gradient(136deg,#394c65,#0b1019);
+  border-color: #8fa5bc;
+}
+.career41 .claims41-book::after {background:linear-gradient(145deg,#203752,#0d1725)}
+.career41 .claims44-route {color:#d2e7fd}
+.career41 .claims41-book li[data-match], .career41 .claims41-index > div {color:#291708}
+.career41 .claims41-order span {border-color:#97bada}
+.career41 .claims41-order span[style]::after {background:#dea579}
+
+.scope-view {
+  width:100%;
+  max-width:490px;
+  justify-self:center;
+}
+.scope-view canvas {display:block}
+.scope-replay {
+  position:absolute;
+  inset:0 0 auto auto;
+  display:none;
+  width:44px;
+  height:44px;
+  place-items:center;
+  font:22px/1 system-ui,sans-serif;
+  border-radius:50%;
+  color:#aac7df;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-paused]) .scope-replay[data-ready] {display:grid}
+  .scope-replay:is(:hover,:focus-visible) {color:white;background:#26405c}
+  .scope-replay[data-playing] {animation:scope-spin 2.6s ease-in-out}
+  @media (hover:hover) and (pointer:fine) {
+    html:not([data-paused]) .scope-view canvas {pointer-events:auto;cursor:ew-resize}
+  }
+}
+@keyframes scope-spin {to {rotate:360deg}}

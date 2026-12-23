@@ -191,6 +191,7 @@ export default function Dealer() {
 
   return (
     <div className="dealer41" ref={scene}
+      data-trace={currentPublished ? "Published" : approved ? "Approved" : "Draft"}
       onErrorCapture={e => { if (e.target instanceof HTMLImageElement) e.target.dataset.broken = ""; }}
       onLoadCapture={e => { if (e.target instanceof HTMLImageElement) delete e.target.dataset.broken; }}>
       <figure className="dealer41-art" data-scene="" data-assembled={published ? "" : undefined}>
@@ -198,9 +199,9 @@ export default function Dealer() {
           <h4>From inventory to storefront</h4>
           <p>Fictional dealership · Local demo</p>
         </div>
-        <DealerAnatomy showArt={showArt} vehicle={previewVehicle} eligible={offerIncluded} />
+        <DealerAnatomy storefront={published} tool={tool} showArt={showArt} vehicle={previewVehicle} eligible={offerIncluded} />
         <figcaption className="dealer44-draft" data-beat="dealer-draft">
-          <div className="dealer44-preview" data-vehicle={previewVehicle?.id} data-tool={tool}>
+          <div key={tool + previewVehicle?.id + draftCount + currentPublished + approved} className="dealer44-preview" data-vehicle={previewVehicle?.id} data-tool={tool}>
             {previewVehicle && <img src={showArt ? `/space/dealer-${previewVehicle.id}.webp` : undefined}
               width="360" height="232" loading="lazy" decoding="async" alt="" />}
             <div>
@@ -342,7 +343,18 @@ export default function Dealer() {
             <p>Northline Motor Co.</p>
             {published ? <>
               <strong>{published.title}</strong>
-              <span>{published.vehicles.map(vehicle => vehicle.name).join(" · ")}</span>
+              <div className="storefront-bays" key={published.title + published.offers.length}>
+                {published.vehicles.map((bike, index) => {
+                  const discounted = published.offers.includes(bike);
+                  return (
+                    <div key={bike.id} data-rebate={discounted || undefined} style={{ "--slot": index }}>
+                      <img src={`/space/dealer-${bike.id}.webp`} width="360" height="232" alt="" />
+                      <span>{bike.name}</span>
+                      <strong>{money.format(discounted ? priceAfterRebate(bike) : bike.price)}</strong>
+                    </div>
+                  );
+                })}
+              </div>
               {published.offers.length > 0 && <span>{published.offers[0].name} · {money.format(trailRebate)} rebate</span>}
             </> : <p>No collection published yet.</p>}
           </div>

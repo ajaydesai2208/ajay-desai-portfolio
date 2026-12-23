@@ -22,7 +22,7 @@ export default function Trade() {
 
   return (
     <div className="career41-spread" data-role-scene="trade">
-      <div className="career41-shot trade41 passive44" data-scene="" data-input={hasInput || undefined} data-direct={directVisit || undefined}>
+      <div className="career41-shot trade41 passive44" data-scene="" data-input={hasInput || undefined} data-trace={!hasInput ? "sample" : duplicate ? "repeat" : applied.length ? "filled" : "reset"} data-direct={directVisit || undefined}>
         <figure className="trade41-figure" data-beat="trade" aria-labelledby="trade41-title">
           <figcaption>
             <p>Fictional equity · KITE</p>
@@ -32,9 +32,13 @@ export default function Trade() {
             className="trade44-replay"
             style={{ "--registration": openingPosition / bookedPosition }}
             role="img"
-            aria-label={`Sample replay. ${openingPosition} units at opening. ${sampleFill.id} adds ${sampleFill.units} units once. Repeating it leaves ${bookedPosition} units.`}
+            aria-label={hasInput ? `Position ${position}. ${duplicate ? "Duplicate ignored." : ""}` : `Sample replay. ${openingPosition} units at opening. ${sampleFill.id} adds ${sampleFill.units} units once. Repeating it leaves ${bookedPosition} units.`}
           >
             <div className="trade442-deck" aria-hidden="true">
+              <svg className="trade-trails" viewBox="0 0 400 60" preserveAspectRatio="none">
+                <path d="M0 44H48L70 26L84 34L120 16L152 29L180 22L210 38L242 28H300L326 12L352 23L380 10H400" />
+                <path d="M400 49H348L320 28H300" />
+              </svg>
               <div className="trade44-measure">
                 <span className="trade44-stock" />
                 <span className="trade44-fill" />
@@ -61,22 +65,21 @@ export default function Trade() {
             <span className="trade41-ribbon trade41-opening" />
             <span className="trade41-ribbon trade41-ending" />
             <span className="trade41-tick" />
-            <span className="trade41-ticket">
-              <span>{sampleFill.id}</span><strong>+{sampleFill.units} units</strong>
+            <span key={duplicate ? "copy" : position} className="trade41-ticket">
+              <span>{sampleFill.id}</span><strong>{duplicate ? "Duplicate · +0" : applied.length ? "+" + sampleFill.units + " units" : "Pending"}</strong>
             </span>
           </div>
           <div className="trade41-positions">
-            {hasInput ? (
+            {hasInput && (
               <p><span>Your position</span><strong>{position} <small>units</small></strong></p>
-            ) : (
-              <p aria-hidden="true">
-                <span>Sample replay · Position</span>
-                <strong className="trade44-units">
-                  <span className="trade44-opening-units">{openingPosition} <small>units</small></span>
-                  <span className="trade44-booked-units">{bookedPosition} <small>units</small></span>
-                </strong>
-              </p>
             )}
+            <p className="trade44-sample" aria-hidden="true">
+              <span>Example position</span>
+              <strong className="trade44-units">
+                <span className="trade44-opening-units">{openingPosition} <small>units</small></span>
+                <span className="trade44-booked-units">{bookedPosition} <small>units</small></span>
+              </strong>
+            </p>
           </div>
         </figure>
 
@@ -87,11 +90,11 @@ export default function Trade() {
             <button type="button" onClick={() => { setHasInput(true); setReceipt({ applied: [], duplicate: false }); }}>Reset fill</button>
           </div>
           <p role="status">
-            <strong>{hasInput ? `${position} units · ${applied.length} applied.` : `Your demo starts at ${openingPosition} units.`}</strong>{" "}
+            <strong className={hasInput ? undefined : "sr-only"}>{hasInput ? `${position} units · ${applied.length} applied.` : `Your demo starts at ${openingPosition} units.`}</strong>{" "}
             {duplicate ? `Duplicate ${sampleFill.id} ignored.` : applied.length
               ? `Added ${sampleFill.units} units from ${sampleFill.id}.`
               : hasInput ? `Ready to apply ${sampleFill.id} again.`
-              : `Apply ${sampleFill.id} to add ${sampleFill.units} units.`}
+              : `Try it yourself. Apply ${sampleFill.id}, then replay the same fill.`}
           </p>
         </div>
 

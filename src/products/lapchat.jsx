@@ -4,6 +4,15 @@ import { playCue } from "../components/media-sound.js";
 import { clockTick, initialChat, maxRetries, retrySpeed, updateChat } from "./signal/lapchat-model.js";
 import "./signal/lapchat.css";
 import "./signal43.css";
+import "./relays.css";
+
+// Retain the result of each actual broadcast even when the link changes mid-retry.
+function withAttempts(state, action) {
+  const next = updateChat(state, action);
+  if (next.wire.message !== state.wire.message) return { ...next, attempts: [next.lastLink] };
+  if (next.wire.broadcasts === state.wire.broadcasts) return next;
+  return { ...next, attempts: [...state.attempts, next.lastLink] };
+}
 
 const sendLabel = {
   ready: "Ready to send",
@@ -12,8 +21,15 @@ const sendLabel = {
   failed: "Unconfirmed · retries exhausted",
 };
 
-export default function Lapchat({ active, paused }) {
-  const [chat, dispatch] = useReducer(updateChat, initialChat);
+const unconfirmed = withAttempts(withAttempts(initialChat, {type:"link", value:"lost"}), {type:"send"});
+const retried = withAttempts(unconfirmed, {type:"advance"});
+const recovered = withAttempts(withAttempts(retried, {type:"link", value:"online"}), {type:"advance"});
+const samples = [initialChat, unconfirmed, retried, recovered];
+const beats = ["One message", "ACK lost", "Retry · still one row", "3 sends · 1 stored"];
+
+export default function Lapchat({ active, paused, preview = null }) {
+  const [manual, dispatch] = useReducer(withAttempts, initialChat);
+  const chat = samples[preview] ?? manual;
   const [clockPaused, setClockPaused] = useState(false);
   const composerId = useId();
   const linkId = useId();
@@ -23,6 +39,7 @@ export default function Lapchat({ active, paused }) {
   const transmission = wire.broadcasts ? `${wire.message}-${wire.broadcasts}` : "";
 
   useEffect(() => {
+    if (preview != null) return;
     if (lastTransmission.current === transmission) return;
     lastTransmission.current = transmission;
     if (!transmission || !active || paused) return;
@@ -32,10 +49,10 @@ export default function Lapchat({ active, paused }) {
       const acknowledgment = window.setTimeout(() => playCue("reply"), 160);
       return () => window.clearTimeout(acknowledgment);
     }
-  }, [active, lastLink, paused, transmission, wire.retries]);
+  }, [preview, active, lastLink, paused, transmission, wire.retries]);
 
   useEffect(() => {
-    if (!active || paused || clockPaused || !pending) return;
+    if (preview != null || !active || paused || clockPaused || !pending) return;
 
     let timer;
     function syncClock() {
@@ -54,7 +71,17 @@ export default function Lapchat({ active, paused }) {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", syncClock);
     };
-  }, [active, paused, clockPaused, pending, wire.broadcasts]);
+  }, [preview, active, paused, clockPaused, pending, wire.broadcasts]);
+
+  function send(event) {
+    event.preventDefault();
+    if (!manual.draft.trim() || manual.wire.phase === "pending") return;
+    dispatch({ type: "send" });
+    const lane = event.currentTarget.closest(".signal-lap").querySelector(".signal-lap-channel");
+    if (innerWidth <= 690 && lane.getBoundingClientRect().top < 86) {
+      window.scrollBy({top: lane.getBoundingClientRect().top - 102, behavior: "instant"});
+    }
+  }
 
   const code = wire.message ? `LC-${String(wire.message).padStart(2, "0")}` : "—";
   const nextEvent = wire.retries === maxRetries ? "Failure check" : `Retry ${wire.retries + 1} of ${maxRetries}`;
@@ -63,10 +90,11 @@ export default function Lapchat({ active, paused }) {
   const stored = Number(wire.received > 0);
 
   return (
-    <div className="signal-lap" data-active={active} data-still={paused || clockPaused} data-phase={wire.phase}>
+    <div className="signal-lap" data-link={wire.link} data-last-link={lastLink} data-retries={wire.retries}
+      data-active={active} data-still={paused || clockPaused} data-phase={wire.phase}>
       <div className="signal-lap-top">
-        <span>Local link simulation</span>
-        <span>Nominal retry timing · {retrySpeed}×</span>
+        <span>{preview == null ? "Local link simulation" : "Sample replay"}</span>
+        <span>{beats[preview] ?? `Nominal retry timing · ${retrySpeed}×`}</span>
       </div>
       <div className="signal-lap-bench">
         <section className="signal-lap-device" aria-label="Studio sender">
@@ -83,6 +111,14 @@ export default function Lapchat({ active, paused }) {
           <div className="signal-lap-lane">
             <span>{lastLink === "offline" ? "Signal lost" : wire.retries ? "Same ID retried" : "Message"}</span>
             <i aria-hidden="true">{transmission && <b key={transmission} data-drop={lastLink === "offline"} />}</i>
+          </div>
+          <div className="relay-history" role="list" aria-label="Transmission attempts" key={code}>
+            {chat.attempts?.map((outcome, i) => (
+              <span role="listitem" key={i} data-result={outcome}
+                aria-label={`Attempt ${i+1}, ${outcome === "offline" ? "link down" : outcome === "lost" ? "acknowledgment lost" : "confirmed"}`}>
+                {outcome === "offline" ? "×" : outcome === "lost" ? "?" : "✓"}
+              </span>
+            ))}
           </div>
           <div className="signal-lap-lane signal-lap-return">
             <i aria-hidden="true">
@@ -106,13 +142,13 @@ export default function Lapchat({ active, paused }) {
         </section>
       </div>
       <div className="signal-lap-console">
-        <form onSubmit={(event) => { event.preventDefault(); dispatch({ type: "send" }); }} autoComplete="off">
+        <form onSubmit={send} autoComplete="off">
           <label htmlFor={composerId}>Compose</label>
           <div className="signal-lap-composer">
-            <input id={composerId} value={chat.draft} maxLength={140} onChange={(event) => dispatch({ type: "draft", value: event.target.value })} />
-            <button type="submit" aria-disabled={pending || !chat.draft.trim()}>Send</button>
+            <input id={composerId} value={manual.draft} maxLength={140} onChange={(event) => dispatch({ type: "draft", value: event.target.value })} />
+            <button type="submit" aria-disabled={manual.wire.phase === "pending" || !manual.draft.trim()}>Send</button>
           </div>
-          <p className="signal-lap-receipt" aria-live="polite" aria-atomic="true">
+          <p className="signal-lap-receipt" aria-live={preview == null ? "polite" : "off"} aria-atomic="true">
             <span>Receiver · {wire.received ? `${code} · ` : ""}{stored} stored{wire.received > 1 && " · Same ID"}</span>
             <strong>{sendLabel[wire.phase]}</strong>
             {lastLink === "lost" && <span className="signal43-lost-readout">ACK lost on return</span>}
@@ -120,19 +156,19 @@ export default function Lapchat({ active, paused }) {
         </form>
         <div className="signal-lap-link signal43-connection">
           <label htmlFor={linkId}>Connection</label>
-          <select id={linkId} value={wire.link} onChange={(event) => dispatch({ type: "link", value: event.target.value })}>
+          <select id={linkId} value={manual.wire.link} onChange={(event) => dispatch({ type: "link", value: event.target.value })}>
             <option value="online">Connected</option>
             <option value="lost">Drop acknowledgments</option>
             <option value="offline">Link down</option>
           </select>
         </div>
         <div className="signal-lap-clock">
-          <p>{pending ? `${nextEvent} · ${Math.ceil(remaining / 1000)}s` : "Retry clock"}</p>
+          <p>{preview == null && pending ? `${nextEvent} · ${Math.ceil(remaining / 1000)}s` : "Retry clock"}</p>
           <div>
             <button type="button" disabled={paused} onClick={() => setClockPaused(!clockPaused)}>
               {paused ? "Paused" : clockPaused ? "Resume" : "Pause"}
             </button>
-            <button type="button" aria-disabled={!pending} onClick={() => dispatch({ type: "advance" })}>Step</button>
+            <button type="button" aria-disabled={manual.wire.phase !== "pending"} onClick={() => dispatch({ type: "advance" })}>Step</button>
           </div>
         </div>
       </div>
@@ -140,4 +176,4 @@ export default function Lapchat({ active, paused }) {
   );
 }
 
-Lapchat.propTypes = { active: PropTypes.bool.isRequired, paused: PropTypes.bool.isRequired };
+Lapchat.propTypes = { preview: PropTypes.number, active: PropTypes.bool.isRequired, paused: PropTypes.bool.isRequired };

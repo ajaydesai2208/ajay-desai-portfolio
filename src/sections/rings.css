@@ -1,0 +1,215 @@
+.ice-band {
+  position: absolute;
+  width: 142%;
+  max-width: none;
+  height: 13.73%;
+  left: -21%;
+  transform: rotate(-17deg) scaleY(0.82);
+  pointer-events: none;
+}
+.far-ice {
+  bottom: 50%;
+  transform-origin: 50% 100%;
+}
+.near-ice {
+  top: 50%;
+  transform-origin: 50% 0;
+}
+.grazing-light {
+  position: absolute;
+  left: 63%;
+  top: 35%;
+  width: 34%;
+  height: 12%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 1.4%, #e8fbffab, #548aff50 33%, transparent),
+    radial-gradient(ellipse 22% 15%, #b3eaff9c, transparent),
+    radial-gradient(ellipse 43% 48%, #548cff30, transparent);
+  mix-blend-mode: screen;
+}
+html[data-paused] :is(.ice-band, .grazing-light) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ice-band,
+  .grazing-light {
+    visibility: hidden;
+  }
+  .hero4-sky {
+    transform: none !important;
+  }
+}
+
+/* Keep interaction targets fixed. Move the light, the arrow or the preview. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) {
+    & :is(.reach, .action, .text-link, .shell4-link, .neighbors41 a) > span[aria-hidden],
+    & :is(.monogram, .motion-switch, .sound-switch) svg,
+    & .behind43 img,
+    & .pick41 span {
+      display: inline-block;
+      transition:
+        translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        rotate 0.34s ease,
+        scale 0.28s ease;
+    }
+    & :is(.reach, .text-link, .shell4-link):is(:hover, :focus-visible) > span[aria-hidden] {
+      translate: 3px -3px;
+    }
+    & :is(.action, .chapter41-bio .text-link):is(:hover, :focus-visible) > span[aria-hidden] {
+      translate: 0 4px;
+    }
+    & :is(.monogram, .motion-switch, .sound-switch):is(:hover, :focus-visible) svg {
+      scale: 1.14;
+    }
+    & .monogram:is(:hover, :focus-visible) svg {
+      rotate: -8deg;
+    }
+    & .pick41:is(:hover, :focus-visible) span {
+      rotate: 90deg;
+    }
+    & .behind43:is(:hover, :focus-visible) img {
+      rotate: 8deg;
+      scale: 1.18;
+      translate: 0 -3px;
+    }
+    & .neighbors41 a:first-child:is(:hover, :focus-visible) > span {
+      translate: -5px 0;
+    }
+    & .neighbors41 a:last-child:is(:hover, :focus-visible) > span {
+      translate: 5px 0;
+    }
+    & :is(.companies43 a, .resume-launch, #links a, .shell4-address) {
+      position: relative;
+    }
+    & :is(.companies43 a, .resume-launch, #links a, .shell4-address)::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 2px;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, #83ebff22, #83ebff 88%, white);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    & :is(.companies43 a, .resume-launch, #links a, .shell4-address):is(:hover, :focus-visible)::before {
+      transform: scaleX(1);
+    }
+    &
+      :is(.action, .pick41, .career41-choice button, .dealer41 button, .restart41, .frame41 button):not(
+        :disabled,
+        [aria-disabled="true"]
+      ) {
+      transition:
+        box-shadow 0.25s ease,
+        background-color 0.18s,
+        color 0.18s,
+        transform 0.1s;
+    }
+    &
+      :is(.action, .pick41, .career41-choice button, .dealer41 button, .restart41, .frame41 button):not(
+        :disabled,
+        [aria-disabled="true"]
+      ):is(:hover, :focus-visible) {
+      box-shadow:
+        inset 0 0 0 1px #c8f5ffab,
+        0 0 20px #80cbff29;
+    }
+    & .hero4-routes .action {
+      position: relative;
+      overflow: clip;
+    }
+    & .hero4-routes .action::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 35%, #fff9 48%, transparent 61%);
+      transform: translateX(-110%);
+    }
+    & .hero4-routes .action:is(:hover, :focus-visible)::after {
+      animation: sun-sweep 0.64s ease-out;
+    }
+    & .library41 a:is(:hover, :focus-visible) img {
+      scale: 1.06;
+      rotate: -2deg;
+    }
+    & .library41 a img {
+      transition:
+        scale 0.25s,
+        rotate 0.25s,
+        transform 0.25s;
+    }
+  }
+}
+@keyframes sun-sweep {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+.night-band {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(#0003, black 15%, black 35%, #0006 70%, transparent);
+}
+.hero4-sky i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  opacity: 0;
+  background:
+    radial-gradient(circle, #fff 2%, #99c8ff66 8%, transparent 56%),
+    radial-gradient(ellipse 50% 2%, white, transparent),
+    radial-gradient(ellipse 2% 50%, white, transparent);
+  animation: scintillate 6.7s ease-in-out infinite;
+}
+@keyframes scintillate {
+  0%,
+  32%,
+  100% {
+    opacity: 0;
+    scale: 0.36;
+  }
+  14% {
+    opacity: 0.95;
+    scale: 1;
+  }
+}
+.meteorite {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: auto;
+  pointer-events: none;
+}
+.expedition .meteorite {
+  width: clamp(18px, 2.3vw, 40px);
+  left: 33%;
+  top: 14%;
+  animation: distant-drift 27s ease-in-out infinite alternate;
+  animation-play-state: var(--running);
+}
+@keyframes distant-drift {
+  to {
+    transform: translate(22vw, 15px) rotate(-36deg);
+  }
+}
+html[data-paused] .hero4-sky i {
+  animation-play-state: paused;
+}
+html[data-paused] :is(.meteorite, .night-band, .hero4-sky i) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .meteorite,
+  .night-band,
+  .hero4-sky i {
+    display: none;
+  }
+}

@@ -5,6 +5,7 @@ import { contactEmail, mySocials } from "../constants";
 import { emailDraft } from "../flight/draft";
 import "./shell4.css";
 import "./chapters41.css";
+import "./expedition.css";
 
 export default function Contact() {
   const [status, setStatus] = useState("");
@@ -57,6 +58,10 @@ export default function Contact() {
           </div>
         </div>
         <Resumes inline />
+      </div>
+      <div className="expedition">
+        <div className="outpost" />
+        <button type="button" className="eva" aria-label="Wave to the astronaut" />
       </div>
     </section>
   );

@@ -52,3 +52,29 @@ dialog::backdrop{background:#01030ce8}
 .downloads a{position:relative}
 .downloads a::after{inset:auto 0 -1px;animation:none;transform:scaleX(0);transition:transform .26s var(--ease)}
 .downloads a:is(:hover,:active,:focus-visible)::after{transform:scaleX(1)}
+
+.downloads small { position: relative; }
+.downloads img {
+  position: absolute;
+  z-index: 2;
+  right: 74px;
+  bottom: -12px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: bottom right;
+  transform: perspective(340px) rotateX(-85deg) scale(.55);
+  box-shadow: 0 7px 24px #0008;
+  border-radius: 2px;
+}
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .resume-pair .downloads :is(small, img) {
+    transition: transform .32s var(--ease), opacity .18s ease;
+  }
+  html:not([data-paused]) .resume-pair .downloads a:is(:hover, :focus-visible) small {
+    transform: translate(var(--pull-x, -6px), var(--pull-y, -2px));
+  }
+  html:not([data-paused]) .resume-pair .downloads a:is(:hover, :focus-visible) img {
+    opacity: 1;
+    transform: perspective(340px) rotateX(0) rotateZ(5deg);
+  }
+}

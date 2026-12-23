@@ -1,0 +1,80 @@
+.shelf-legal, .signal-feedback-desk { position:relative }
+.evidence-flow {
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  fill:none;
+  stroke:#e5b36b;
+  stroke-width:2;
+  stroke-linecap:round;
+}
+.evidence-flow path[data-miss=true] {stroke:#ed825c;stroke-dasharray:.045 .08}
+.rating-sky {
+  width:100%;
+  position:absolute;
+  inset:0;
+  height:100%;
+  text-anchor:middle;
+  color:#ffbf72;
+  background:radial-gradient(ellipse at 68% 34%,#52375266,transparent 60%);
+}
+.rating-sky g:nth-of-type(2){color:#e49d99}
+.rating-sky g:last-child{color:#93e8ff}
+.shelf-anime-screen[data-revealed=false] {background:radial-gradient(ellipse at 30% 100%,#30204a,#15121f 82%)}
+.shelf-anime-screen .shelf-anime-anticipation {width:100%}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-paused]) :is(.shelf-legal,.signal-feedback[data-active=true],.shelf-anime)[data-still=false] {
+    & .evidence-flow path:not([data-miss=true]), & .rating-sky polyline {
+      stroke-dasharray:1;
+      animation:evidence-route .56s .22s ease-out backwards;
+    }
+    & .evidence-flow path:nth-child(2){animation-delay:.33s}
+    & .evidence-flow path:nth-child(3){animation-delay:.44s}
+    & .shelf-legal-page {animation:folio-land .54s cubic-bezier(.18,.72,.22,1) backwards; transform-origin: left}
+    & .shelf-legal-page mark {animation:ink-stroke .42s .23s ease-out backwards}
+    & .shelf-legal-answer strong {animation:evidence-pop .5s .5s backwards}
+    & .signal-feedback-fields dl > div {animation:evidence-pop .43s .17s backwards}
+    & .signal-feedback-fields dl > div:nth-child(2){animation-delay:.29s}
+    & .signal-feedback-fields dl > div:nth-child(3){animation-delay:.41s}
+    & .signal-feedback-paper blockquote {animation:folio-land .46s ease-out}
+    & .rating-sky g {animation:star-ignite .68s ease-out backwards}
+    & .shelf-anime-cover {animation:print-rise .64s cubic-bezier(.17,.71,.23,1) backwards}
+    & li:nth-child(2) .shelf-anime-cover {animation-delay:.08s}
+    & li:nth-child(3) .shelf-anime-cover {animation-delay:.16s}
+  }
+}
+@keyframes evidence-route {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes folio-land {from{opacity:.4;transform:perspective(950px) rotateY(-16deg) translateY(-8px)}}
+@keyframes ink-stroke {from{background-color:transparent}60%{background-color:#ffc450}}
+@keyframes evidence-pop {from{opacity:.35;translate:-7px 4px;color:#edbc85}}
+@keyframes star-ignite {from{opacity:.12;translate:0 25px}}
+@keyframes print-rise {from{opacity:.25;translate:0 16px;rotate:y 38deg}}
+
+.shelf-legal-answer, .shelf-anime-actions { scroll-margin-block: 94px 26px }
+.shelf-legal-docket { min-height: 386px }
+.signal-feedback-fields { min-height: 216px }
+.shelf-anime-screen .shelf-anime-anticipation { min-height: 346px }
+@media(max-width: 730px) {
+  .shelf-anime .shelf-anime-actions { min-height: 62px }
+  .shelf-anime .shelf-anime-first { overflow-wrap:anywhere }
+  .shelf-anime-screen .shelf-anime-anticipation { min-height: 440px }
+  .shelf-legal-docket { min-height: 417px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-paused]) .signal-feedback[data-reading=true][data-active=true] mark {
+    background:linear-gradient(#ffce82,#ffce82) left center / 100% 100% no-repeat;
+    animation:extract-phrase .52s ease-out;
+  }
+  html:not([data-paused]) .shelf-anime[data-still=false] .shelf-anime-first {
+    animation:evidence-pop .42s ease-out;
+  }
+}
+@keyframes extract-phrase { from { background-size:0 100% } }
+@media (max-width: 480px) {
+  .shelf-anime-screen { min-height:506px }
+  .shelf-anime-screen .shelf-anime-status {min-height:3.2em}
+  .shelf-legal-file {min-height:389px}
+}

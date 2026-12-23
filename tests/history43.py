@@ -18,7 +18,8 @@ def verify(browser, engine, base, evidence):
         expect(page).to_have_url(base + "#projects")
         title = page.locator("#product-title")
         expect(title).to_have_text("Finsight AI")
-        neighbor = page.get_by_role("navigation", name="Other projects")
+        page.locator(".pick41").tap()
+        neighbor = page.locator(".library41 nav")
         finquant = neighbor.get_by_role("link", name="FinQuant", exact=False)
         finquant.scroll_into_view_if_needed()
         finquant.tap()
@@ -51,7 +52,7 @@ def verify(browser, engine, base, evidence):
 
         # Option-Tab uses full keyboard navigation in the macOS WebKit runner.
         page.keyboard.press("Alt+Tab" if engine == "webkit" else "Tab")
-        expect(page.locator("#projects").get_by_role("button", name="Reset", exact=False)).to_be_focused()
+        expect(page.locator("#finsight").get_by_role("button", name="Reset", exact=False)).to_be_focused()
     except Exception:
         if evidence:
             page.screenshot(path=evidence / f"history43-{engine}-default.png")

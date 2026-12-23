@@ -1,0 +1,60 @@
+.px-ledger { display:grid; gap:3px; margin-block:5px }
+.px-ledger > div { display:flex; overflow:hidden; border-radius:2px }
+.px-ledger span { background:#eebab0; font:600 11px/20px ui-monospace,monospace; color:#351c16; text-align:center; box-shadow:inset 1px 0 #341d23 }
+.px-ledger [data-tx="TX-02"] {background:#ffe4bf}
+.px-ledger [data-tx="TX-03"] {background:#94e6cf}
+.px-ledger .px-outstanding { background:repeating-linear-gradient(125deg,#ffffff15 0 2px,transparent 2px 5px);color:white }
+.px-session { display:flex; flex-wrap:wrap; justify-content:space-between; grid-column:1/-1; gap:4px; font-size:clamp(11px,1.4vw,14px); font-variant-numeric:tabular-nums }
+.px-session input { width:calc(100% - 44px); margin-left:44px; accent-color:var(--q-a); cursor:ew-resize }
+.quant-grid svg { cursor:crosshair }
+.quant-grid .px-session input:focus-visible { outline-color:var(--q-b) }
+.px-impact { color:var(--sales-orange); font-variant-numeric:tabular-nums }
+.px-impact::before {height:10px;background:#ae461b55}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-paused]) [data-still="false"] [data-in-view] {
+    .px-bar { transform-box:fill-box; transform-origin:center bottom; animation:px-post .56s cubic-bezier(.2,.7,.2,1) calc(var(--beat)*42ms) backwards; transition:height .4s, y .4s }
+    .px-projection { animation:px-draw .85s cubic-bezier(.27,.59,.24,1) both }
+    .quant-track { animation:px-draw 1.1s cubic-bezier(.24,.62,.29,1) backwards }
+    .px-scope { transition:transform .22s var(--table-ease);animation:px-scan 1.1s cubic-bezier(.24,.62,.29,1) backwards }
+    .quant-track .table-glide {transition-duration:.58s}
+  }
+  html:not([data-paused]) .finsight[data-motion="on"] {
+    [data-in-view] .px-ledger span { animation:px-draw .52s ease-out backwards; transition:width .48s ease-out }
+    [data-in-view] .px-ledger > div:nth-child(2) span {animation-delay:.14s}
+    .finsight__batch li { animation:px-print .55s ease-out backwards }
+    .finsight__batch li:nth-child(2) {animation-delay:.13s}
+    .finsight__batch li:nth-child(3) {animation-delay:.26s}
+    .finsight__mark {animation:px-stamp .34s ease-out .35s backwards}
+  }
+}
+@keyframes px-scan {from {transform:translateX(12px)}}
+@keyframes px-draw {from {clip-path:inset(-10% 100% -10% 0)} to {clip-path:inset(-10% -4% -10% 0)}}
+@keyframes px-post {from {transform:scaleY(0)}}
+@keyframes px-print {from {clip-path:inset(0 0 100%);translate:0 -8px}to {clip-path:inset(0)}}
+@keyframes px-stamp {from {opacity:0;scale:1.4;rotate:-9deg}65% {opacity:1;scale:.95}}
+.px-ledger { container-type:inline-size }
+.px-ledger i { font-style:normal }
+@container (max-width:260px) { .px-ledger i { display:none } }
+@container (max-width:153px) { .px-ledger span { font-size:9px } }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-paused]) .quant[data-still="false"] .quant-return {
+    animation:px-quote .42s cubic-bezier(.2,.7,.2,1);
+  }
+  html:not([data-paused]) .finsight[data-motion="on"] [data-posted="TX-03"] {
+    animation:px-stamp .3s .53s backwards;
+  }
+}
+@keyframes px-quote { from { opacity:.25; translate:0 5px } }
+
+/* Reserve the receipt and legend while the scroll sample unfolds. Manual
+   forms can grow freely for notes, sizing controls and alternate budgets. */
+.finsight[data-sample-frame] .finsight__controls { min-height:calc(272px + 4cqi) }
+.finsight[data-sample-frame] .finsight__tabletop { min-height:calc(468px + 14cqi) }
+@container (max-width:620px) {
+  .finsight[data-sample-frame] .finsight__controls { min-height:408px }
+  .finsight[data-sample-frame] .finsight__tabletop { min-height:calc(716px + 12cqi) }
+}
+@media (max-width:900px) {
+  .sales[data-sample-frame] .sales-legend { min-height:46px }
+  .sales[data-sample-frame] .sales-total { min-height:154px }
+}

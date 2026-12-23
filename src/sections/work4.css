@@ -114,3 +114,37 @@ html[data-paused] .return43{visibility:hidden}
     linear-gradient(#493528,#493528) right 0/13% 20% no-repeat,
     repeating-linear-gradient(90deg,#593d23 0 2px,transparent 2px 5px,#593d23 5px 6px,transparent 6px 11px) 0 bottom/100% 38% no-repeat;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .library41[open] nav img {
+    pointer-events: none;
+    animation: orbit-in 560ms cubic-bezier(.22,.7,.28,1) calc(var(--order, 0) * 11ms) backwards;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .library41[open] nav a :is(strong, span) {
+    animation: orbit-caption .22s .21s backwards;
+  }
+  .library41[open] nav a:focus-visible :is(strong, span) {
+    opacity: 1 !important;
+  }
+}
+@keyframes orbit-caption { from { opacity: 0; } }
+@keyframes orbit-in {
+  0% { opacity: 0; transform: translate(var(--start-x), var(--start-y)) rotate(-36deg) scale(.38); }
+  34% { opacity: .85; transform: translate(var(--arc-x), var(--arc-y)) rotate(-16deg) scale(.65); }
+  100% { opacity: 1; transform: none; }
+}
+
+.stage41 + .stage41 {
+  margin-top:clamp(38px,7vh,96px);
+  border-top:1px solid var(--line);
+}
+.stage41 .neighbors41 a {padding-block:12px}
+.stage41 .neighbors41 img {width:60px;height:auto}
+.stage41 .neighbors41 .quote43 {max-width:60px}
+.stage41 .neighbors41 small {display:none}
+@media (max-width:690px) {
+  .stage41 .neighbors41 strong {font-size:14px}
+  .stage41 .neighbors41 img {display:none}
+}

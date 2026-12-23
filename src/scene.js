@@ -33,7 +33,8 @@ function layout(subjects, strip, theatre, sky, path) {
   const start = strip.getBoundingClientRect();
   const from = artifact.getBoundingClientRect();
   const edge = sky.getBoundingClientRect();
-  const frame = theatre.getBoundingClientRect();
+  const last = [...document.querySelectorAll(".stage41:not([hidden]) .theatre41")].at(-1) || theatre;
+  const frame = last.getBoundingClientRect();
 
   // A specular edge leaves the active sheet, skirts the links, then rounds the limb.
   const svg = path.ownerSVGElement;
@@ -41,7 +42,7 @@ function layout(subjects, strip, theatre, sky, path) {
   const end = edge.height * .66;
   const margin = (frame.right + width) / 2;
   const left = Math.min(frame.right, from.right);
-  const y = Math.min(frame.bottom, from.bottom) - edge.top;
+  const y = frame.bottom - edge.top;
   const radius = Math.min(width * .09, 115);
   const lead = Math.min(from.width * .6, 245);
   svg.style.top = y + "px";
@@ -92,6 +93,7 @@ function carryEdge(strip, geometry, scroll, paused) {
 export function useSceneProgress(paused) {
   useEffect(() => {
     const subjects = [...document.querySelectorAll("[data-beat],[data-scene],[data-cut]")];
+    const assembly = document.querySelector(".assembly input");
     const strip = document.querySelector(".register41");
     const theatre = document.querySelector(".theatre41");
     const sky = document.querySelector(".chapter41-sky");
@@ -107,7 +109,16 @@ export function useSceneProgress(paused) {
       if (cue) window.dispatchEvent(new CustomEvent("journey-beat", { detail: cue.name }));
       previous = scroll;
       for (const {node, y:anchor, center} of anchors) {
-        if (node.hasAttribute("data-beat")) set(node, "--beat", (paused ? 1 : beatAt(center-scroll,h)).toFixed(4));
+        if (node.dataset.beat === "assembly" && assembly) {
+          if (Math.abs(center - scroll - h / 2) > h) delete node.dataset.manual;
+          if (!node.hasAttribute("data-manual") && document.activeElement !== assembly) {
+            const pose = paused ? 63 : Math.round(63 * beatAt(center - scroll, h));
+            if (assembly.valueAsNumber !== pose) {
+              assembly.value = pose;
+              assembly.dispatchEvent(new Event("pose"));
+            }
+          }
+        } else if (node.hasAttribute("data-beat")) set(node, "--beat", (paused ? 1 : beatAt((center-scroll)*.85+h*.14,h)).toFixed(4));
         const top = (anchor-scroll)/h;
         if (node.hasAttribute("data-scene")) set(node,"--scene",(paused ? 1 : clamp((1-top)/.76)).toFixed(4));
         if (node.hasAttribute("data-cut")) {

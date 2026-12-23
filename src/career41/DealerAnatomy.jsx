@@ -8,7 +8,7 @@ const bays = {
   ridgeline: [594, 563],
 };
 
-export default function DealerAnatomy({ showArt, vehicle, eligible }) {
+export default function DealerAnatomy({ storefront, showArt, vehicle, eligible, tool }) {
   const bay = vehicle && bays[vehicle.id];
   return (
     <div className="dealer41-diorama" data-beat="dealer" data-eligible={eligible ? "" : undefined} aria-hidden="true">
@@ -44,10 +44,22 @@ export default function DealerAnatomy({ showArt, vehicle, eligible }) {
       <svg className="dealer44-eligible" viewBox="0 0 960 710" focusable="false">
         <path d="m428 496-17 12 23 7m57 17 18 6 16-12" />
       </svg>
+      {storefront && (
+        <svg className="showroom-live" key={storefront.title + storefront.offers.length} viewBox="0 0 960 710" focusable="false">
+          <path d="M226 294 593 416 742 325" stroke="#e5fffc" strokeWidth="2" />
+          <path d="M226 298 593 420 742 329 742 400 593 493 226 372Z" fill="#7dedff" fillOpacity=".17"/>
+          {storefront.vehicles.map(bike => (
+            <ellipse key={bike.id} cx={bays[bike.id][0]} cy={bays[bike.id][1]} rx="48" ry="15"
+              stroke={storefront.offers.includes(bike) ? "#ffc574" : "#a3fff0"} strokeWidth="3" />
+          ))}
+        </svg>
+      )}
       {bay && (
         <>
-          <svg className="dealer44-transfer" viewBox="0 0 960 710" focusable="false">
+          <svg key={tool + vehicle.id} className="dealer44-transfer" viewBox="0 0 960 710" focusable="false">
             <path className="dealer44-rule" pathLength="1" d={`M${bay.join(" ")} l-30 36 L165 626 V638`} />
+            <path className="dealer-signal" pathLength="100" d={`M${bay.join(" ")} l-30 36 L165 626 V638`} />
+            <circle className="dealer-lock" r="30" cx={bay[0]} cy={bay[1]} />
             <circle className="dealer44-contact" r="4" cx={bay[0]} cy={bay[1]} />
           </svg>
           <span className="dealer44-leader-end" />
@@ -58,6 +70,8 @@ export default function DealerAnatomy({ showArt, vehicle, eligible }) {
 }
 
 DealerAnatomy.propTypes = {
+  storefront: PropTypes.shape({ title: PropTypes.string.isRequired, vehicles: PropTypes.array.isRequired, offers: PropTypes.array.isRequired }),
+  tool: PropTypes.string.isRequired,
   showArt: PropTypes.bool.isRequired,
   vehicle: PropTypes.shape({ id: PropTypes.oneOf(Object.keys(bays)).isRequired }),
   eligible: PropTypes.bool.isRequired,

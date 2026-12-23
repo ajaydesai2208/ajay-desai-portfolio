@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyFill, filledPosition, sampleFill, retrieveReview, filingRows, lookupFiling, claimId } from "../src/career41/roleScenes.js";
+import { replayReceipt, receiptUnits, applyFill, filledPosition, sampleFill, retrieveReview, filingRows, lookupFiling, claimId } from "../src/career41/roleScenes.js";
 
 test("replaying the same fill ID does not book another position change", () => {
   assert.equal(filledPosition([]), 120);
@@ -36,4 +36,12 @@ test("scan and index find the same row in one synthetic filing order", () => {
   assert.deepEqual(direct.visited, [scan.match]);
   assert.deepEqual(lookupFiling("scan", "missing"), { visited: filingRows, match: undefined });
   assert.deepEqual(lookupFiling("index", "missing"), { visited: [], match: undefined });
+});
+
+test("replay crosses the booking and duplicate boundaries in both directions", () => {
+  const frames = [0, .469, .47, .779, .78, 1, .5, 0].map(replayReceipt);
+  assert.deepEqual(frames.map(frame => frame.booked ? "booked" : "opening"),
+    ["opening", "opening", "booked", "booked", "booked", "booked", "booked", "opening"]);
+  assert.deepEqual(frames.map(frame => frame.duplicate), [false, false, false, false, true, true, false, false]);
+  assert.deepEqual(frames.map(receiptUnits), [120, 120, 160, 160, 160, 160, 160, 120]);
 });

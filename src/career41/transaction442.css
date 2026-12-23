@@ -157,3 +157,28 @@
   font-size: clamp(.66rem, 1.6vw, 1rem);
   opacity: clamp(0, min((var(--p) - .67) * 20, (.80 - var(--p)) * 24), 1);
 }
+
+.trade-trails {
+  position: absolute;
+  left: 3%;
+  bottom: 8px;
+  width: 94%;
+  height: var(--rail-height);
+  fill: none;
+  z-index: 1;
+  stroke: #efffff;
+  filter: drop-shadow(0 1px 2px #194071);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.trade-trails path {
+  vector-effect: non-scaling-stroke;
+  clip-path: inset(0 calc(100% * (1 - var(--fill))) 0 0);
+  opacity: calc(1 - var(--booked) * .65);
+}
+.trade-trails path + path {
+  stroke: #ffdfb4;
+  clip-path: inset(0 0 0 calc(100% - 25% * var(--repeat)));
+  opacity: calc(1 - var(--impact) * .7);
+}

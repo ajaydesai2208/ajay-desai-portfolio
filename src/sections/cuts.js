@@ -345,12 +345,15 @@ function traceLayer(container, panel, bounds, cut, target, duration) {
   }
 
   let frame;
-  const start = performance.now();
+  let previous = performance.now(), elapsed = 0;
   function advance(now) {
-    const progress = clamp((now - start) / duration);
+    // A shader warmup or a suspended frame must not skip the shared shape.
+    elapsed += Math.min(50, Math.max(0, now - previous));
+    previous = now;
+    const progress = clamp(elapsed / duration);
     paint(progress);
-    if (progress === 1) cut.stop();
-    else frame = requestAnimationFrame(advance);
+    // Keep the exact landing geometry through one paint even after a missed frame.
+    frame = requestAnimationFrame(progress === 1 ? cut.stop : advance);
   }
   cut.signal.addEventListener("abort", () => {
     cancelAnimationFrame(frame);

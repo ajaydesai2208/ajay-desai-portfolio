@@ -1,4 +1,5 @@
-import { useId, useLayoutEffect, useReducer, useRef } from "react";
+import { takeOver, useInstrument } from "./financialMotion.js";
+import { useId, useLayoutEffect, useState, useRef } from "react";
 import PropTypes from "prop-types";
 import { playCue } from "../components/media-sound.js";
 import { reconciliationExample, finsightView, initialFinsight, updateFinsight } from "./finsight-model.js";
@@ -24,13 +25,20 @@ function announcement(state) {
 }
 
 const sample = reconciliationExample();
+const connected = updateFinsight(initialFinsight, { type: "connect" });
+const synced = updateFinsight(connected, { type: "sync" });
+const routed = updateFinsight(synced, { type: "rule", merchant: true });
+const examples = [connected, synced, routed, updateFinsight(routed, { type: "import" })];
 
-export default function Finsight({ active = true, paused = false }) {
-  const [state, dispatch] = useReducer(updateFinsight, initialFinsight);
+export default function Finsight({ active = true, paused = false, preview = null }) {
+  const [ledger, setLedger] = useState(initialFinsight);
+  const state = examples[preview] ?? ledger;
+  const dispatch = action => setLedger(current => updateFinsight(current, action));
   const view = finsightView(state);
   const pending = view.pending[0];
   const original = state.posted.find((row) => row.id === "TX-01");
   const uid = useId();
+  const scope = useInstrument();
   const table = useRef(null);
   const ticket = useRef(null);
   const previous = useRef(state);
@@ -70,17 +78,19 @@ export default function Finsight({ active = true, paused = false }) {
     const startX = from.left - bounds.left;
     const startY = from.top - bounds.top;
     const label = ticket.current;
-    const slidesAcrossPaper = Math.abs(startX - endX) > 100 && Math.abs(startY - endY) < 300;
+    const lift = Math.min(52, Math.hypot(startX - endX, startY - endY) * .14);
     const stamp = (x, y, angle, opacity) => ({
       transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
       opacity,
     });
-    const frames = slidesAcrossPaper
-      ? [stamp(startX, startY, 0, 0), stamp(startX, startY, -6, 1),
-        stamp(endX, endY, -3, 1), stamp(endX, endY, 0, 0)]
-      : [stamp(endX + 20, endY + 8, 8, 0), stamp(endX, endY, -3, 1),
-        stamp(endX, endY, 0, 0)];
-    const transfer = label.animate(frames, { duration: 320, easing: "cubic-bezier(.2,.72,.2,1)" });
+    const frames = [
+      stamp(startX, startY, 0, 0),
+      stamp(startX, startY, -5, 1),
+      stamp((startX + endX) / 2 + lift, (startY + endY) / 2 - lift, -3, 1),
+      stamp(endX, endY, 1, 1),
+      stamp(endX, endY, 0, 0),
+    ];
+    const transfer = label.animate(frames, { duration: 840, easing: "cubic-bezier(.2,.72,.2,1)" });
     const stop = () => transfer.cancel();
     document.addEventListener("visibilitychange", stop);
     motion.addEventListener("change", stop);
@@ -110,7 +120,10 @@ export default function Finsight({ active = true, paused = false }) {
   );
 
   return (
-    <div className="finsight" data-motion={active && !paused ? "on" : "off"}>
+    <div {...takeOver(preview, () => setLedger(state))} className="finsight" data-sample-frame={preview} data-connected={state.connected} data-synced={Boolean(state.sync)}
+      data-pending={Boolean(pending)} data-budget={pending?.budget ?? state.posted.find(row => row.id === "TX-03")?.budget}
+      data-example={state.hypothetical ? view.hypotheticalTotal : undefined}
+      data-motion={active && !paused ? "on" : "off"}>
       <div className="finsight__controls" data-connected={state.connected}>
         <div className="finsight__actions">
           {primaryButton}
@@ -133,10 +146,10 @@ export default function Finsight({ active = true, paused = false }) {
               Where did the extra $8 go?<span aria-hidden="true">{state.insight ? "−" : "+"}</span>
             </button>
           )}
-          <div className="finsight__what-if-result" id={`${uid}-hypothetical`} role="status">
+          <div className="finsight__what-if-result" id={`${uid}-hypothetical`} role={preview == null ? "status" : undefined}>
             {state.hypothetical && <p>With repeat: <strong>{dollars(view.hypotheticalTotal)}</strong> (hypothetical)</p>}
           </div>
-          <div className="finsight__answer" id={`${uid}-answer`} role="status">
+          <div className="finsight__answer" id={`${uid}-answer`} role={preview == null ? "status" : undefined}>
             {view.insightExpense && (
               <>
                 <strong>Scripted insight</strong>
@@ -145,11 +158,19 @@ export default function Finsight({ active = true, paused = false }) {
             )}
           </div>
         </div>
-        <div className="finsight__result" role="status" aria-atomic="true">
+        <div ref={scope} className="finsight__result" role={preview == null ? "status" : undefined} aria-atomic="true">
           <dl className="finsight__totals">
             <div><dt>Bank spend</dt><dd>{state.connected ? dollars(view.bankTotal) : "—"}</dd></div>
             <div><dt>Posted</dt><dd>{state.connected ? dollars(view.postedTotal) : "—"}</dd></div>
           </dl>
+          {state.connected && <div className="px-ledger" aria-hidden="true">
+            {[state.bank,state.posted].map((rows,i) => (
+              <div key={i}>
+                {rows.map(row => <span key={row.id} data-tx={row.id} style={{width: `${100*row.amount/view.bankTotal}%`}}><i>TX-</i>{row.id.slice(-2)}</span>)}
+                {i===1 && pending && <span className="px-outstanding" style={{width: `${100*pending.amount/view.bankTotal}%`}}>+${pending.amount}</span>}
+              </div>
+            ))}
+          </div>}
           <p className="finsight__status">{announcement(state)}</p>
         </div>
         {pending && (
@@ -168,7 +189,7 @@ export default function Finsight({ active = true, paused = false }) {
                 </label>
               ))}
             </div>
-            <p className="finsight__rule-result" role="status" aria-atomic="true">
+            <p className="finsight__rule-result" role={preview == null ? "status" : undefined} aria-atomic="true">
               TX-03 preview: {dollars(pending.amount)} to {pending.budget}.
             </p>
           </fieldset>
@@ -287,7 +308,7 @@ export default function Finsight({ active = true, paused = false }) {
             <p><b>{dollars(sample.pending[0].amount)} at {sample.pending[0].merchant}</b> still needs a category.</p>
           </div>}
         </section>
-        <span className="finsight__transfer" ref={ticket} aria-hidden="true">TX-03</span>
+        <span className="finsight__transfer" ref={ticket} aria-hidden="true">TX-03 · {dollars(sample.pending[0].amount)}</span>
       </div>
 
     </div>
@@ -295,6 +316,6 @@ export default function Finsight({ active = true, paused = false }) {
 }
 
 Finsight.propTypes = {
-  active: PropTypes.bool,
+  preview: PropTypes.number, active: PropTypes.bool,
   paused: PropTypes.bool,
 };

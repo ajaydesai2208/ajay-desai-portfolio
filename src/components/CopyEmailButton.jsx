@@ -7,6 +7,7 @@ export default function CopyEmailButton() {
     try {
       await navigator.clipboard.writeText(contactEmail);
       setStatus("Email copied");
+      document.dispatchEvent(new Event("email-copied"));
     } catch {
       setStatus("Copy unavailable. Select the address above to copy it.");
     }

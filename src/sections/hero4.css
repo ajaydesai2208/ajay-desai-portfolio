@@ -200,3 +200,51 @@ html[data-paused] .hero4 :is(.hero4-plate, .hero4-field, .hero4-trace) {
     display: none;
   }
 }
+
+.lens {
+  position: absolute;
+  width: 134%;
+  height: 134%;
+  inset: -17%;
+  pointer-events: none;
+}
+html[data-paused] .lens { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lens { display: none; }
+}
+
+.name-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+
+/* Release the heading automatically if the deferred flight module never arrives. */
+@keyframes await-dust {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) #home-title:not([data-sampled]),
+  html:not([data-paused]) #home-title:not([data-sampled]) ~ :is(p, .hero4-routes, .home-tools) {
+    animation: await-dust 1.6s step-end;
+  }
+
+  html:not([data-paused]) #home-title {
+    mask-image: var(--wake, none);
+    opacity: var(--name-light, 1);
+  }
+
+  html:not([data-paused]) .hero4-copy > p {
+    opacity: var(--role-light, 1);
+  }
+
+  html:not([data-paused]) .hero4-copy > :is(.hero4-routes, .home-tools) {
+    opacity: var(--route-light, 1);
+  }
+
+  .hero4-copy > :is(.hero4-routes, .home-tools):is(:focus-within, :has(:is(a, button):hover)) {
+    opacity: 1 !important;
+  }
+}
