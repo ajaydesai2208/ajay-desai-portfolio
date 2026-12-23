@@ -5,6 +5,7 @@ import { address, initialTerminal, terminalStep } from "./route/terminal-model.j
 import { useStageMotion } from "./route/use-stage-motion.js";
 import "./route/terminal.css";
 import "./signal43.css";
+import "./relays.css";
 
 const names = { server: "Sam", client: "Riley" };
 const scripts = { server: "chat_server.py", client: "chat_client.py" };
@@ -25,16 +26,16 @@ const sessionStatus = {
   closed: "Session closed. Start the server to try again.",
 };
 
-function Shell({ side, state, text, setText, onSend, onCommand, controlRef }) {
+function Shell({ side, state, controlPhase, text, setText, onSend, onCommand, controlRef }) {
   const server = side === "server";
   const name = names[side];
   const { phase, exit } = state;
   const hasPrompt = server
-    ? phase === "prompt" || phase === "waiting"
-    : phase === "prompt" || phase === "server-exited";
+    ? controlPhase === "prompt" || controlPhase === "waiting"
+    : controlPhase === "prompt" || controlPhase === "server-exited";
   const lines = state[side];
   const closed = phase === "closed";
-  const listening = phase === "listening";
+  const listening = controlPhase === "listening";
 
   return (
     <section className="route-terminal-panel" aria-label={`${name}’s ${side} terminal`} data-shell={side}>
@@ -79,7 +80,7 @@ function Shell({ side, state, text, setText, onSend, onCommand, controlRef }) {
               </div>
             </form>
           )}
-          {server && (phase === "stopped" || closed) && (
+          {server && (controlPhase === "stopped" || controlPhase === "closed") && (
             <button type="button" className="signal43-start" ref={controlRef} onClick={() => onCommand("start")}>Start server</button>
           )}
           {!server && listening && (
@@ -92,15 +93,22 @@ function Shell({ side, state, text, setText, onSend, onCommand, controlRef }) {
 }
 
 Shell.propTypes = {
-  side: PropTypes.string, state: PropTypes.object, text: PropTypes.string, setText: PropTypes.func,
+  side: PropTypes.string, controlPhase: PropTypes.string, state: PropTypes.object, text: PropTypes.string, setText: PropTypes.func,
   onSend: PropTypes.func, onCommand: PropTypes.func, controlRef: PropTypes.object,
 };
 
 const samples = { client: "Ready?", server: "Ready." };
 
-export default function Chat({ active = true, paused = false }) {
+const connected = terminalStep(terminalStep(initialTerminal, {type:"start"}), {type:"connect"});
+const requested = terminalStep(connected, {type:"client", text:samples.client});
+const disconnected = terminalStep(requested, {type:"server", text:"bye"});
+const frames = [initialTerminal, connected, requested, disconnected];
+const captions = ["Start Sam’s server to try the session.", "Both endpoints connected.", "Riley asks “Ready?” and waits for a reply.", "Sam sends bye. Riley sees the connection close."];
+
+export default function Chat({ active = true, paused = false, preview = null }) {
   const motion = useStageMotion(active, paused);
-  const [state, dispatch] = useReducer(terminalStep, initialTerminal);
+  const [manual, dispatch] = useReducer(terminalStep, initialTerminal);
+  const state = frames[preview] ?? manual;
   const [drafts, setDrafts] = useState(samples);
   const serverRef = useRef(null);
   const clientRef = useRef(null);
@@ -121,9 +129,9 @@ export default function Chat({ active = true, paused = false }) {
 
   function send(side, text) {
     const action = { type: side, text };
-    const next = terminalStep(state, action);
+    const next = terminalStep(manual, action);
     const newest = next.client.at(-1);
-    if (active && !paused && newest?.who === names.server && newest.id !== state.client.at(-1)?.id) {
+    if (active && !paused && newest?.who === names.server && newest.id !== manual.client.at(-1)?.id) {
       playCue("reply");
     }
     if (next.phase === "closed" || next.phase === "waiting") focusSide.current = "server";
@@ -132,21 +140,50 @@ export default function Chat({ active = true, paused = false }) {
     dispatch(action);
   }
 
+  const closed = state.phase === "closed" || state.phase === "server-exited";
+  const queued = state.pending.length;
+  const outbound = state.server.at(-1)?.who === names.client;
+  const lastReply = state.client.at(-1)?.who === names.server;
+  const signal = closed ? "cut" : state.phase === "stopped" ? "idle" :
+    state.phase === "listening" ? "listen" : !state.next ? "connect" :
+      outbound && lastReply ? "exchange" : outbound ? "request" :
+        queued ? "queue" : "reply";
+
   return (
-    <div className="route-terminal" data-route-stage="chat" data-motion={motion} data-phase={state.phase}>
+    <div className="route-terminal" data-route-stage="chat" data-motion={motion} data-phase={state.phase}
+      data-trace={JSON.stringify({
+        phase: state.phase, status: panelStatus[state.phase], pending: state.pending.length,
+        reply: state.client.at(-1)?.who === names.server, port: address.split(":")[1],
+      })}>
       <div className="route-terminal-rack">
-        <span>Local simulation</span>
+        <span>{preview == null ? "Local simulation" : "Sample replay"}</span>
         <code>{address}</code>
       </div>
+      <div className="relay-scope" data-signal={signal} key={state.phase + state.next}>
+        <span>Sam</span>
+        <svg viewBox="0 0 420 48" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M9 24H411" strokeDasharray="1 5" stroke="#486458" />
+          <g fill="none" stroke="currentColor">
+            <path d="M9 24 H45 L59 10 H361 L375 24 H411 M9 24 H45 L59 38 H361 L375 24 H411" opacity=".32"/>
+            <path className="relay-rx" pathLength="100" d="M411 24 H375 L361 38 H59 L45 24 H9"/>
+            <path className="relay-tx" pathLength="100" d="M9 24 H45 L59 10 H361 L375 24 H411"/>
+            <path className="relay-ping" d="M22 16 Q30 24 22 32 M29 11 Q41 24 29 37 M36 6 Q53 24 36 42"/>
+          </g>
+          <path className="relay-cut" d="M188 24H232" stroke="#0c1717" strokeWidth="38" />
+          <path className="relay-cut" d="M200 31l11-14m-2 14 11-14" stroke="#ffb198" strokeWidth="3"/>
+        </svg>
+        <span>Riley</span>
+        {queued > 0 && <small>{queued} queued for Riley</small>}
+      </div>
       <div className="route-terminal-pair">
-        <Shell side="server" state={state} text={drafts.server} controlRef={serverRef} onCommand={command}
+        <Shell side="server" state={state} controlPhase={manual.phase} text={drafts.server} controlRef={serverRef} onCommand={command}
           setText={(server) => setDrafts((drafts) => ({ ...drafts, server }))} onSend={send} />
-        <Shell side="client" state={state} text={drafts.client} controlRef={clientRef} onCommand={command}
+        <Shell side="client" state={state} controlPhase={manual.phase} text={drafts.client} controlRef={clientRef} onCommand={command}
           setText={(client) => setDrafts((drafts) => ({ ...drafts, client }))} onSend={send} />
       </div>
-      <p className="route-terminal-status" role="status">{sessionStatus[state.phase]}</p>
+      <p className="route-terminal-status" role="status" aria-live={preview == null ? "polite" : "off"}>{captions[preview] ?? sessionStatus[state.phase]}</p>
     </div>
   );
 }
 
-Chat.propTypes = { active: PropTypes.bool, paused: PropTypes.bool };
+Chat.propTypes = { preview: PropTypes.number, active: PropTypes.bool, paused: PropTypes.bool };

@@ -151,7 +151,10 @@ def dynamic_families(sources, add, errors):
         add(f"/space/{plate}.webp", hero)
     projects = "src/sections/Projects.jsx"
     slugs = extract(projects, r"const keys", r'"([\w-]+)"')
+    add("/space/selene.webp", "src/sections/terminator.js")
     for slug in slugs:
+        add(f"/space/voyage-{slug}.webp", projects)
+        add(f"/space/voyage-{slug}-result.webp", projects)
         add(f"/space/preview-{slug}.webp", projects)
     dealer = "src/career41/Dealer.jsx"
     state = "src/career41/dealerState.js"

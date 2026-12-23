@@ -2,6 +2,14 @@ import { useEffect, useRef } from "react";
 import { connectPortrait } from "./portraitTransfer.js";
 import "./chapters41.css";
 
+const portrait = {
+  src: "/flight/ajay-sm.webp",
+  srcSet: "/flight/ajay-sm.webp 860w, /flight/ajay.webp 1600w",
+  sizes: "(max-width: 760px) 88vw, (max-width: 1360px) 48vw, 650px",
+  width: 860, height: 1147, loading: "lazy", decoding: "async",
+};
+const flight = [[-1, .13], [-1, .065], [-1, .02], [1, 0], [1, .045], [1, .09], [1, .14]];
+
 export default function About() {
   const print = useRef(null);
   useEffect(() => connectPortrait(print.current), []);
@@ -15,16 +23,14 @@ export default function About() {
               <path d="M0 0C24 1 72 3 94 35" vectorEffect="non-scaling-stroke" />
             </svg>
             <div className="chapter41-aperture">
-              <img
-                src="/flight/ajay-sm.webp"
-                srcSet="/flight/ajay-sm.webp 860w, /flight/ajay.webp 1600w"
-                sizes="(max-width: 760px) 88vw, (max-width: 1360px) 48vw, 650px"
-                width="860"
-                height="1147"
-                loading="lazy"
-                decoding="async"
-                alt="Ajay Desai outdoors in the evening sun"
-              />
+              <img {...portrait} alt="Ajay Desai outdoors in the evening sun" />
+              <div className="gravity-strips" aria-hidden="true">
+                {flight.map(([side, delay], i) => (
+                  <div key={i} style={{ "--side": side, "--lag": delay, "--slot": i }}>
+                    <img {...portrait} alt="" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </figure>

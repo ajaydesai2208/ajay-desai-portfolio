@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import Resumes from "../components/Resumes";
 import "./hero4.css";
 
+
 const unit = value => Math.max(0, Math.min(1, value));
 
 function easeBetween(value, start, end) {
@@ -40,6 +41,12 @@ export default function Hero({ paused = false }) {
 
     const section = hero.current;
     const scene = artwork.current;
+    let lens;
+    import("./lens").then(({ createLens }) => {
+      if (signal.aborted) return;
+      lens = createLens(scene.querySelector(".lens"));
+      schedule();
+    }).catch(console.error);
     const primary = scene.querySelector(".hero4-sun");
     const corona = scene.querySelector(".hero4-corona");
     const traceSvg = trace.current;
@@ -72,6 +79,7 @@ export default function Hero({ paused = false }) {
       const signalStrength = easeBetween(progress, .29, .86);
 
       // The silhouette stays registered while light and grit separate by depth.
+      lens?.(approach, pass);
       primary.style.transform = `translate3d(${clear * distance * 4.8}%, ${-clear * 1.55}%, 0)`;
       corona.style.opacity = 1 - .45 * clear;
       for (const layer of layers) {
@@ -146,6 +154,7 @@ export default function Hero({ paused = false }) {
         <div className="hero4-sky" />
         <div className="hero4-eclipse">
           <img className="hero4-poster" src="/space/poster.webp" width="1120" height="1120" fetchPriority="high" alt="" />
+          <canvas className="lens" width="1000" height="1000" />
           {plates.slice(0, 4).map(([name, width, height]) => (
             <img key={name} className={`hero4-plate hero4-${name}`} data-plate={`/space/${name}.webp`} width={width} height={height} alt="" />
           ))}
@@ -167,7 +176,7 @@ export default function Hero({ paused = false }) {
       </svg>
 
       <div className="wrap hero4-copy">
-        <h1 id="home-title">Ajay Desai</h1>
+        <h1 id="home-title">Ajay Desai<i className="name-baseline" aria-hidden="true" /></h1>
         <p>Software Engineer · Applied AI</p>
         <div className="routes hero4-routes">
           <a className="action" href="#projects">Selected work <span aria-hidden="true">↓</span></a>

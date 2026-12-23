@@ -1,0 +1,227 @@
+/* Keep the upper and lower fittings in proportion. Only the cable run
+   between rows 440 and 980 of the 1024 x 1536 plate stretches. */
+.canopy {
+  --rail: min(43svh, max(9vw, 80vw - 980px));
+  --unit: calc(var(--rail) / 1024);
+  --hull: url("/space/canopy.webp");
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  pointer-events: none;
+  user-select: none;
+  overflow: clip;
+}
+.port, .starboard {
+  position: absolute;
+  inset-block: 0;
+  width: var(--rail);
+}
+.port { left: 0; }
+.starboard { right: 0; }
+.starboard .spar { transform: scaleX(-1); }
+.spar {
+  position: absolute;
+  inset: 0;
+  filter: brightness(.74) saturate(.75);
+}
+.spar::before, .spar::after {
+  position: absolute;
+  content: "";
+  width: 100%;
+  background: var(--hull) no-repeat;
+  background-size: 100% auto;
+}
+.spar::before { top: calc(-70 * var(--unit)); height: calc(510 * var(--unit)); }
+.spar::after { bottom: 0; height: calc(556 * var(--unit)); background-position: bottom; }
+.loom {
+  position: absolute;
+  inset: calc(370 * var(--unit) - 1px) 0 calc(556 * var(--unit) - 1px);
+  background: var(--hull) left 44.18% / 100% 284.44% no-repeat;
+}
+.loom svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 25%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.loom g { color: var(--ion, #87eaff); transition: color .6s ease; }
+.loom g + g { color: #ffa34f; }
+.canopy[data-station="about"] { --ion: #ffdb94; }
+.canopy[data-station="projects"] { --ion: #afa2ff; }
+.canopy[data-station="contact"] { --ion: #91ffd3; }
+.flux { stroke: currentColor; stroke-dasharray: 36 197 9 258; }
+.loom .halo { opacity: .9; filter: blur(10px); }
+.loom .core { stroke: #fff; stroke-dasharray: 7 226 3 264; }
+.surge { stroke: white; stroke-dasharray: 8 492; }
+.instrument {
+  position: absolute;
+  width: 8.5%;
+  height: calc(80 * var(--unit));
+  bottom: calc(58 * var(--unit));
+  display: grid;
+  place-items: center;
+  color: #97dfed;
+  font: 600 max(7px, calc(22 * var(--unit))) ui-monospace, monospace;
+  text-transform: uppercase;
+  text-shadow: 0 0 5px #63dbffaa;
+}
+.port .instrument { left: 7.2%; transform: rotate(-12deg); }
+.starboard .instrument { right: 7.2%; transform: rotate(12deg); }
+.instrument svg { width: 95%; grid-area: 1 / 1; }
+.port .instrument svg { width: 70%; }
+.distance { grid-area: 1 / 1; }
+.gauge { stroke-dasharray: 100; stroke-dashoffset: 100; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .flux { animation: conduit 3.4s linear infinite; }
+  html:not([data-paused]) .starboard .flux { animation-delay: -1.4s; }
+  html:not([data-paused]) g + g .flux { animation-direction: reverse; animation-duration: 4.6s; }
+  @supports (animation-timeline: scroll()) {
+    html:not([data-paused]) .surge { animation: conduit linear both; animation-timeline: scroll(root); animation-iteration-count: 12; }
+    html:not([data-paused]) g + g .surge { animation-direction: reverse; }
+    html:not([data-paused]) .port .instrument svg { animation: orbit-turn linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes conduit { to { stroke-dashoffset: -500; } }
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+@media (max-width: 1540px), (max-height: 660px) {
+  .instrument { display: none; }
+}
+@media (max-width: 720px) {
+  .canopy { --rail: min(12vw, 76px); }
+  .port, .starboard { width: 3.8vw; overflow: clip; }
+  .spar { width: var(--rail); }
+  .starboard .spar { left: auto; }
+}
+@media print, (forced-colors: active) {
+  .canopy { display: none; }
+}
+
+@media (min-width: 1400px) {
+  .shell4-footer { padding-bottom: 54px; }
+}
+
+/* Fittings registered to the unscaled ends of the hull plate. */
+.spar .scope, .relay, .pilot-lamp {
+  position: absolute;
+  z-index: 1;
+}
+.spar .scope {
+  left: 8.9%;
+  top: calc(40 * var(--unit));
+  width: 7.4%;
+  transform: rotate(12deg);
+  color: var(--ion, #97e9ff);
+  background: radial-gradient(#439db536, transparent 72%);
+}
+.starboard .scope { color: #ffc27e; }
+.attitude { transform-origin: center; }
+.load-meter { transform-origin: 50% 80%; }
+.relay {
+  left: 7%;
+  top: calc(158 * var(--unit));
+  width: 3.1%;
+  height: calc(10 * var(--unit));
+  transform-origin: left center;
+  border-radius: 35%;
+  background: linear-gradient(#b4a595, #473e39 45%, #100e0e);
+  border-right: calc(7 * var(--unit)) solid #ebaa63;
+  box-shadow: 0 1px 3px black;
+}
+.pilot-lamp {
+  width: 16%;
+  aspect-ratio: 1;
+  left: 5%;
+  bottom: calc(210 * var(--unit));
+  background: radial-gradient(#fffad2 4%, #ffb247 9%, #ff852553 16%, transparent 66%);
+}
+.starboard .pilot-lamp {
+  background: radial-gradient(#daffff 4%, #7ffcff 9%, #55cfff53 16%, transparent 67%);
+}
+.loom .scuffs {
+  left: 26.5%;
+  width: 19%;
+  stroke: #c2eaff;
+  opacity: .12;
+  stroke-width: .65;
+}
+.rim-glint {
+  position: absolute;
+  width: 42%;
+  height: 32%;
+  left: 0;
+  top: 34%;
+  color: #9ce1ff;
+  background:
+    radial-gradient(ellipse 1.25% 30% at 62% 50%, white, transparent),
+    radial-gradient(ellipse 6% 48% at 61% 50%, currentColor, transparent),
+    radial-gradient(ellipse 35% 37% at 60% 50%, color-mix(in srgb, currentColor 30%, transparent), transparent);
+}
+.rim-glint::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 64%;
+  background: linear-gradient(118deg, transparent 30%, #d6f2ff25 39%, transparent 40% 43%, #d6f2ff12 44%, transparent 61%);
+  mask-image: radial-gradient(ellipse at left, black, transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .relay { transition: transform 95ms cubic-bezier(.25,1.6,.55,1); }
+  html:not([data-paused]) .rim-glint { transition: color .55s ease; }
+}
+@media (max-width: 720px) {
+  .spar .scope, .relay, .scuffs { display: none; }
+}
+
+.spar .bevel {
+  position: absolute;
+  top: calc(-70 * var(--unit));
+  width: 100%;
+  height: calc(440 * var(--unit));
+  fill: none;
+  stroke: #bef2ff;
+  opacity: .22;
+  mask-image: linear-gradient(122deg, transparent 14%, black 38%, transparent 76%);
+}
+.starboard .bevel { stroke: #ffdeb2; }
+.loom .filament { stroke: currentColor; opacity: .34; }
+.loom .wire-echo {
+  left: 27%;
+  transform: scaleX(-1);
+  opacity: .09;
+  filter: blur(1px);
+  mask-image: linear-gradient(transparent, black 22%, #0009 62%, transparent);
+}
+.rim-glint::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 65%;
+  background:
+    linear-gradient(93deg, #aeedff42, transparent 5% 8%, #a4d6ff15 9%, transparent 18%),
+    repeating-linear-gradient(107deg, transparent 0 5px, #c1f6ff13 6px, transparent 7px 17px);
+  mask-image: radial-gradient(ellipse at left, black, transparent 69%);
+}
+.eclipse-shade {
+  position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+  background:linear-gradient(176deg,transparent 5%,#01030a 46%,#020512 57%,transparent 91%);
+}
+html[data-paused] .eclipse-shade {display:none}
+
+.spar .rail-spill {
+  position:absolute;
+  inset:0 auto auto 0;
+  width:48%;
+  height:40%;
+  opacity:0;
+  pointer-events:none;
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse 2% 48% at 60% 50%, currentColor, transparent),
+    radial-gradient(ellipse 48% 48% at 54% 50%, currentColor, transparent);
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-paused]) .rail-spill {transition:color .5s ease}
+}
+html[data-paused] .rail-spill {display:none}
+@media (prefers-reduced-motion:reduce) { .rail-spill {display:none} }

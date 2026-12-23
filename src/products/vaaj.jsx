@@ -4,6 +4,23 @@ import { searchTitles } from "../studies/featured-model.js";
 import { canPlayClip, initialFeed, shouldPauseClip, updateFeed } from "./shelf/vaaj-model.js";
 import "./shelf/vaaj.css";
 import "./signal43.css";
+import solar from "./Solar-reel.jpg";
+import valley from "./Valley-reel.jpg";
+import "./reel.css";
+
+const rolls = { "/film/Solar.mp4": solar, "/film/Valley.mp4": valley };
+function frame(n) {
+  return `${n % 6 * 20}% ${Math.floor(n / 6) * 50}%`;
+}
+
+function scan(event) {
+  if (event.pointerType === "touch") return;
+  const reel = event.currentTarget;
+  const bounds = reel.getBoundingClientRect();
+  const n = Math.max(0, Math.min(17, Math.floor(18 * (event.clientX-bounds.left)/bounds.width)));
+  reel.style.setProperty("--reel-frame",frame(n));
+}
+
 
 const visualCaptions = {
   "/film/Solar.mp4": "An astronaut drifts above jagged mountains as an eclipse glows orange.",
@@ -16,7 +33,7 @@ function captionTrack(video) {
   )}`;
 }
 
-export default function Vaaj({ active, paused }) {
+export default function Vaaj({ active, paused, preview = null }) {
   const [input, setInput] = useState("");
   const [state, dispatch] = useReducer(updateFeed, initialFeed);
   const opener = useRef(null);
@@ -26,6 +43,7 @@ export default function Vaaj({ active, paused }) {
   const player = useRef(null);
   const matches = searchTitles(state.query);
   const selection = matches.find(({ video }) => video === state.selected);
+  const still = !selection && !state.query && preview !== null ? matches.find(clip => clip.video === "/film/Solar.mp4") : null;
   const failed = state.playback === "failed";
 
   function playbackAllowed() {
@@ -36,6 +54,11 @@ export default function Vaaj({ active, paused }) {
     if (!active || !state.selected || !opening.current) return;
     opening.current = false;
     closeControl.current?.focus({ preventScroll: true });
+    const panel = closeControl.current?.closest(".shelf-vaaj-screening");
+    const bounds = panel?.getBoundingClientRect();
+    if (bounds && (bounds.top < 78 || bounds.bottom > innerHeight - 16)) {
+      panel.scrollIntoView({block: "start", behavior: "instant"});
+    }
   }, [state.selected, active]);
 
   useEffect(() => {
@@ -65,6 +88,9 @@ export default function Vaaj({ active, paused }) {
     dispatch({ type: "close" });
     const returnTo = opener.current?.isConnected ? opener.current : searchInput.current;
     returnTo?.focus({ preventScroll: true });
+    if (returnTo && returnTo.getBoundingClientRect().top < 78) {
+      returnTo.scrollIntoView({block: "center", behavior: "instant"});
+    }
   }
 
   function search(value) {
@@ -125,7 +151,7 @@ export default function Vaaj({ active, paused }) {
         {matches.map((clip, index) => (
           <li key={clip.video}>
             <button type="button" aria-expanded={clip === selection}
-              className="signal43-frame"
+              className="signal43-frame" data-featured={clip === still || undefined}
               aria-controls={clip === selection ? "shelf-vaaj-screening" : undefined}
               onClick={(event) => {
                 if (clip === selection) {
@@ -137,22 +163,39 @@ export default function Vaaj({ active, paused }) {
                   dispatch({ type: "open", video: clip.video });
                 }
               }}>
+              <div className="reel-window" onPointerMove={scan} onPointerLeave={e=>e.currentTarget.style.removeProperty("--reel-frame")}
+                style={{"--film": `url("${rolls[clip.video]}")`}}>
               <img data-artifact={!selection && index === 0 ? "vaaj" : undefined}
                 src={clip.image} width="640" height="360" alt="" decoding="async" loading="lazy" />
+              <div className="reel-exposure" aria-hidden="true" />
+              <div className="reel-frames" aria-hidden="true">
+                {[0,3,6,9,12,15].map(n=><b key={n} style={{backgroundPosition:frame(n)}} />)}
+              </div>
+              </div>
               <span>{clip.title}<i aria-hidden="true" /></span>
             </button>
           </li>
         ))}
       </ul>
 
+      {still && <figure className="reel-proof" style={{"--film": `url("${rolls[still.video]}")`}}>
+        <div className="reel-still" key={preview} style={{backgroundPosition: frame([0,1,8,16][preview])}} />
+        <figcaption><strong>{still.title}</strong>
+          <p>{still.prompt}</p>
+        </figcaption>
+      </figure>}
       {selection && (
         <section id="shelf-vaaj-screening" className="shelf-vaaj-screening" key={selection.video}
           aria-labelledby="shelf-vaaj-clip-title">
-          <div className="shelf-vaaj-monitor" data-artifact="vaaj">
+          <div className="shelf-vaaj-monitor" data-artifact="vaaj" data-reel={active && !failed}>
             {active ? (
               <video ref={player} src={selection.video} poster={selection.image}
                 controls={!failed} muted playsInline preload="none" tabIndex={failed ? -1 : 0}
                 aria-label={`${selection.title} clip`}
+                onTimeUpdate={event=>{
+                  const video = event.currentTarget;
+                  if (video.duration) video.parentElement.style.setProperty("--playhead",video.currentTime/video.duration);
+                }}
                 onPlay={(event) => {
                   if (!playbackAllowed()) event.currentTarget.pause();
                 }}
@@ -170,6 +213,11 @@ export default function Vaaj({ active, paused }) {
                   src={captionTrack(selection.video)} />
               </video>
             ) : <img src={selection.image} width="640" height="360" alt="" />}
+            {active && !failed && <div className="reel-seek" role="group" aria-label="Jump to second">
+              {Array.from({length:6},(_,n)=><button type="button" key={n} aria-label={`Seek to ${n} seconds`}
+                style={{backgroundImage:`url("${rolls[selection.video]}")`,backgroundPosition:frame(3*n)}}
+                onClick={()=>{ player.current.currentTime=n; if (player.current.paused) play(); }} />)}
+            </div>}
           </div>
           <div className="shelf-vaaj-notes">
             <h3 id="shelf-vaaj-clip-title">{selection.title}</h3>
@@ -191,4 +239,4 @@ export default function Vaaj({ active, paused }) {
   );
 }
 
-Vaaj.propTypes = { active: PropTypes.bool.isRequired, paused: PropTypes.bool.isRequired };
+Vaaj.propTypes = { preview: PropTypes.number, active: PropTypes.bool.isRequired, paused: PropTypes.bool.isRequired };

@@ -1,0 +1,409 @@
+.name-light,
+.solar-pass,
+.solar-arc,
+.warp-streaks,
+.guidance,
+.downlink,
+.visitor,
+.flight-status,
+.flight-speed,
+.jets {
+  position: absolute;
+  pointer-events: none;
+}
+.name-light {
+  z-index: 2;
+  max-width: none;
+  clip-path: inset(0);
+}
+.solar-pass {
+  inset: 0;
+  overflow: hidden;
+}
+.near-miss {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(98px, 18vw, 294px);
+  opacity: 0;
+}
+.solar-arc {
+  left: 77.1%;
+  top: 37.8%;
+  width: 6.6%;
+  height: 4%;
+  transform-origin: 0 50%;
+  rotate: -20deg;
+  filter: drop-shadow(0 0 6px #b4deff);
+  mask-image: linear-gradient(90deg, transparent, black 47%);
+}
+.solar-arc::before,
+.solar-arc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 57% 100% 40% 70%;
+  border: 1px solid #b0deff;
+  box-shadow:
+    inset 0 -3px 6px #83baff80,
+    0 0 5px #386df9;
+}
+.solar-arc::after {
+  inset: 10% 10% 24% 0;
+  rotate: 16deg;
+}
+.meteor-streak {
+  position: absolute;
+  height: 1px;
+  width: 13vw;
+  left: 48%;
+  top: 10%;
+  background: linear-gradient(90deg, white, #94e5ff82 15%, transparent);
+  box-shadow: -4px 0 8px #90b6ff;
+}
+.meteor-streak:nth-child(3) {
+  left: 37%;
+  top: 18%;
+  width: 8vw;
+}
+.meteor-streak:nth-child(4) {
+  left: 61%;
+  top: 14%;
+  width: 11vw;
+}
+.sky-chart {
+  position: absolute;
+  z-index: 3;
+  top: max(112px, 26%);
+  left: 23%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 3%, #8ccaff59 10%, transparent 50%);
+  cursor: crosshair;
+}
+.sky-chart::before,
+.sky-chart::after {
+  content: "";
+  position: absolute;
+  inset: 49% 8%;
+  background: linear-gradient(90deg, transparent, #defaff, transparent);
+}
+.sky-chart::after {
+  rotate: 90deg;
+}
+.sky-chart:hover {
+  filter: drop-shadow(0 0 5px #cdffff);
+}
+.star-links {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(33vw, 400px);
+  max-width: none;
+  transform: translate(-10.2%, -52%);
+  pointer-events: none;
+}
+.warp-streaks,
+.guidance {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 36;
+}
+.guidance {
+  width: 100px;
+  height: 1px;
+  transform-origin: left;
+  background:
+    linear-gradient(90deg, transparent 47%, currentColor 50%, transparent 53%) 0 0/200% 100% no-repeat,
+    linear-gradient(90deg, currentColor, transparent 36%, transparent 95%, currentColor);
+  opacity: 0;
+}
+.guidance::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  width: 2px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+  border: 1px solid currentColor;
+}
+.flight-status,
+.flight-speed {
+  font:
+    10px/1.4 ui-monospace,
+    monospace;
+  color: #a5f4ff;
+  text-shadow: 0 0 7px #49d5ff;
+  letter-spacing: 0.08em;
+}
+.flight-status {
+  bottom: 14px;
+  left: 50%;
+  translate: -50%;
+  background: #041322ed;
+  border: 1px solid #52788f;
+  padding: 6px 14px;
+}
+.flight-status:empty {
+  display: none;
+}
+.flight-speed {
+  top: 50%;
+  left: 4.1%;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  opacity: 0.78;
+}
+.canopy.observing .flux {
+  opacity: 0.3;
+}
+.canopy.observing .flight-speed {
+  opacity: 0.35;
+}
+.flyby::before {
+  scale: var(--burn, 1) 1;
+}
+.jets {
+  right: 10%;
+  width: 33%;
+  height: 190%;
+  top: -45%;
+  background:
+    radial-gradient(ellipse 6% 32% at 40% 24%, #c8fbff, transparent),
+    radial-gradient(ellipse 6% 30% at 40% 73%, #6ecaff, transparent);
+}
+.site-nav :is(.motion-switch, .sound-switch):active svg {
+  translate: 0 2px;
+  scale: 0.82;
+}
+.expedition .eva {
+  pointer-events: auto;
+  rotate: calc(var(--wave, 0deg) * 0.055);
+}
+/* Pivot the free sleeve at the elbow, leaving the tethered glove fixed. */
+.expedition .eva::before {
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 82% 48%, 77% 100%, 0 100%, 0 56%, 22% 56%, 20% 43%, 0 42%);
+}
+.eva .free-arm {
+  position: absolute;
+  inset: 0;
+  background: var(--atlas) left top / 304.16% auto no-repeat;
+  clip-path: polygon(0 40%, 16% 39%, 20% 42%, 22% 56%, 0 56%);
+  transform-origin: 14% 42%;
+  transform: rotate(var(--wave, 0deg));
+  filter: brightness(1.22) saturate(0.75);
+}
+.hero4-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 44% 12% at 36% 33%, #435daa1a, transparent),
+    radial-gradient(ellipse 24% 7% at 44% 30%, #8469c114, transparent),
+    radial-gradient(ellipse 16% 6% at 25% 35%, #4a8dbc16, transparent);
+  transform: rotate(-18deg);
+}
+.expedition[data-ready]::after {
+  translate: 0 calc(28% - var(--rise, 28%) * 0.28);
+}
+.visitor {
+  left: -4%;
+  top: 28%;
+  width: 42px;
+  height: 14px;
+  background: var(--atlas) right 95% /135.2% auto no-repeat;
+  filter: brightness(0.52);
+  opacity: 0;
+}
+.downlink {
+  left: 57%;
+  top: 10%;
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  border: 1px solid #b0eaff;
+  box-shadow: 0 0 18px #479cff;
+  opacity: 0;
+}
+@media (max-width: 1280px) {
+  .flight-speed {
+    display: none;
+  }
+}
+@media (max-width: 759px) {
+  .sky-chart {
+    top: 13%;
+    left: 16%;
+  }
+  .star-links {
+    width: 55vw;
+  }
+  .solar-arc {
+    height: 3%;
+  }
+  .near-miss {
+    width: 27vw;
+  }
+}
+html[data-paused]
+  :is(
+    .name-light,
+    .solar-pass,
+    .solar-arc,
+    .warp-streaks,
+    .guidance,
+    .flight-status,
+    .sky-chart,
+    .downlink,
+    .visitor,
+    .glass-reflection
+  ) {
+  display: none;
+}
+html[data-paused] #home-title {
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .name-light,
+  .solar-pass,
+  .solar-arc,
+  .warp-streaks,
+  .guidance,
+  .flight-status,
+  .sky-chart,
+  .downlink,
+  .visitor,
+  .flight-speed,
+  .hull-sheen {
+    display: none;
+  }
+  #home-title {
+    opacity: 1 !important;
+  }
+}
+.expedition button.eva {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.expedition .eva:disabled {
+  pointer-events: none;
+}
+.expedition .eva:focus-visible {
+  outline: 2px solid #afeaff;
+  outline-offset: 3px;
+}
+.courier {
+  filter: brightness(var(--exposure, 1));
+}
+.approach-light, .flyby::after {
+  position: absolute;
+  border-radius: 50%;
+  background: #e3ffff;
+  box-shadow: 0 0 3px #78ffff, 0 0 9px 2px #2facff;
+  opacity: 0;
+  pointer-events: none;
+}
+.approach-light {
+  width: 3px;
+  height: 3px;
+  left: 86%;
+  top: 47%;
+  translate: -50% -50%;
+}
+@media (max-width: 1099px) {
+  .flyby::after {
+    content: "";
+    inset: 50% auto auto 45%;
+    translate: -50% -50%;
+    width: 32px;
+    height: 32px;
+    opacity: var(--running-light, 0);
+    box-shadow: 0 0 32px 15px #81d7ff, 0 0 74px 32px #1c83ed;
+  }
+}
+/* A telescoping collar joins the right truss to the ship's nose. */
+.outpost::before {
+  content: "";
+  position: absolute;
+  left: 61%;
+  top: calc(47% - 2px);
+  width: 27%;
+  height: 4px;
+  border-right: 2px solid #c9e9ff;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 17%, #0d1929 18% 21%),
+    linear-gradient(#cdd4d7, #525b68 42%, #182332 57%, #9ca7aa);
+  transform-origin: left center;
+  transform: scaleX(var(--extension, 0));
+}
+.orbital-view {position:fixed;inset:0 auto auto 0;z-index:38;pointer-events:none;max-width:none}
+.flyby[data-mesh] :is(.courier,.jets),.flyby[data-mesh]::before,
+.expedition[data-mesh] .outpost,.expedition[data-mesh] .eva::before,
+.expedition[data-mesh] .eva::after,.expedition[data-mesh] .free-arm,
+html[data-flypast] .near-miss {visibility:hidden}
+html[data-paused] .flyby, html[data-paused] .orbital-view {display:none}
+@media print,(prefers-reduced-motion:reduce),(forced-colors:active){.orbital-view{display:none}}
+
+.transit-window {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  --shore: max(6vw, (100vw - 1200px) / 2);
+  mask-image: linear-gradient(90deg,black, #000b calc(var(--shore)*.78),
+    transparent calc(var(--shore) + 4px),transparent calc(100% - var(--shore) - 4px),
+    #000b calc(100% - var(--shore)*.78),black);
+}
+.transit-window > * { position:absolute; }
+.deep-orbit {
+  position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;opacity:0;
+}
+.deep-orbit > * {position:absolute;top:0;left:0;}
+.deep-orbit .selene {
+  width:clamp(240px,38vw,780px);aspect-ratio:1;
+  clip-path:circle(49.85%);background:radial-gradient(circle at 86% 20%,#394152,#060b15 67%);
+}
+.selene > * { position:absolute;inset:0;width:100%;height:100%; }
+.selene img { transform:scale(-1.01,1.01);filter:brightness(.4); }
+.deep-orbit div:last-of-type {
+  width:90vmax;aspect-ratio:1;
+  mask-image:radial-gradient(closest-side,black,transparent);
+  transition:background-color 800ms ease;
+}
+.deep-orbit > :first-child {
+  inset:-5% -3% -36%;
+  background:url('/space/stars.webp') center / cover;
+  opacity:.38;
+}
+.transit-window > :first-child {
+  width:max(111vh,690px);
+  aspect-ratio:3;
+  background:url('/space/earthrise.webp') center / cover;
+  mask-image:linear-gradient(90deg,transparent,#000 22% 78%,transparent);
+}
+.transit-window > :last-child {
+  right:0;width:var(--shore);height:370px;
+  background:radial-gradient(ellipse at right,#ffeac1 0%,#ffba7a55 8%,#79bcff38 33%,transparent 71%);
+}
+.deep-orbit > canvas { opacity:.52; width:max(100vw,920px);max-width:none;height:158%;left:-2%; }
+html[data-paused] .deep-orbit,html[data-paused] .transit-window {display:none}
+@media print,(prefers-reduced-motion:reduce),(forced-colors:active){.transit-window,.deep-orbit{display:none}}
+
+/* The instruments stay opaque. Gaps and captions reveal the same moving sky. */
+body:has(.deep-orbit) .shell4-experience.career41 { background:transparent; }
+body:has(.deep-orbit) .career41-evidence { background:#03061150; }
+body:has(.deep-orbit) .career41 .career41-role-header {
+  background:radial-gradient(ellipse at 23% 112%,var(--career-pool),transparent 73%),#03061162;
+}
+body:has(.deep-orbit) .work41 {
+  background:linear-gradient(#23182080,#090e1977 clamp(152px,20vw,284px),#090e1944 60%,var(--ink));
+}

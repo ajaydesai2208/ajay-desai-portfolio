@@ -1,5 +1,6 @@
+import { takeOver, useInstrument } from "./financialMotion.js";
 import PropTypes from "prop-types";
-import { useReducer } from "react";
+import { useState } from "react";
 import { dollars } from "./table/format.js";
 import { missingSale, openingLedger, salesFigures, updateLedger } from "./table/sales-model.js";
 import "./table/motion.css";
@@ -11,15 +12,17 @@ const monthX = (index) => 10 + index * 20;
 const salesY = (sales) => 168 - (sales - 14800) / 20;
 const ticks = [17800, 16800, 15800, 14800];
 const decemberX = monthX(11);
-const baselineJanuary = salesFigures({ ...openingLedger, forecast: true }).projected[0];
+const baseline = salesFigures({ ...openingLedger, forecast: true });
+const baselineJanuary = baseline.projected[0];
 
 function LedgerPlot({ observed, fitted, projected, corrected }) {
+  const scope = useInstrument();
   const fittedRise = salesY(fitted.at(-1)) - salesY(fitted[0]);
   const projectedRise = projected ? salesY(projected.at(-1)) - salesY(projected[0]) : 0;
   const decemberY = salesY(observed.at(-1));
   const decemberGap = salesY(fitted.at(-1)) - decemberY;
   return (
-    <figure className="sales-chart" aria-label="Monthly revenue and linear regression">
+    <figure ref={scope} className="sales-chart" aria-label="Monthly revenue and linear regression">
       <div className="sales-chart-grid">
         <div aria-hidden="true" className="sales-scale">
           {ticks.map((tick) => <span key={tick} style={{ top: `${salesY(tick) / 1.84}%` }}>${tick / 1000}k</span>)}
@@ -33,6 +36,16 @@ function LedgerPlot({ observed, fitted, projected, corrected }) {
             <path key={tick} d={`M0 ${salesY(tick)}H480`} className="sales-gridline" />
           ))}
           <line className="sales-yearline" x1="240" x2="240" y2="184" />
+          {observed.map((sale, i) => (
+            <g key={i} style={{"--beat":i}}>
+              <rect className="px-bar" x={monthX(i)-5} y={salesY(sale)} width="10" height={168-salesY(sale)}
+                fill={i===11 ? "#aa391c" : "#655139"} fillOpacity={i===11 ? .55 : .2}/>
+            </g>
+          ))}
+          {projected && <g key={String(corrected)} className="px-projection">
+            {projected.map((sale,i) => <path key={i} d={`M${monthX(i+12)} ${salesY(sale)}V168`} stroke="#aa391c" strokeWidth="3" strokeOpacity=".24" />)}
+            {corrected && <path d={`M250 ${salesY(baselineJanuary)} L470 ${salesY(baseline.projected.at(-1))} L470 ${salesY(projected.at(-1))} L250 ${salesY(projected[0])}Z`} fill="#ae461b" fillOpacity=".28"/>}
+          </g>}
           <line x2="220" vectorEffect="non-scaling-stroke" className="table-glide sales-fit" data-artifact={projected ? undefined : "findash"}
             style={{ transform: `translate(10px, ${salesY(fitted[0])}px) skewY(${Math.atan2(fittedRise, 220)}rad)` }} />
           <line y2="1" vectorEffect="non-scaling-stroke" className="table-glide money43-sales-gap"
@@ -58,6 +71,7 @@ function LedgerPlot({ observed, fitted, projected, corrected }) {
         <span className="sales-key-actual">Actuals</span>
         <span className="sales-key-fit">Linear fit</span>
         {projected && <span className="sales-key-future">Forecast</span>}
+        {projected && corrected && <span className="px-impact">Shaded gain · +{dollars(projected[0]-baselineJanuary)} in Jan → +{dollars(projected.at(-1)-baseline.projected.at(-1))} in Dec</span>}
       </figcaption>
     </figure>
   );
@@ -70,12 +84,15 @@ LedgerPlot.propTypes = {
   corrected: PropTypes.bool.isRequired,
 };
 
-export default function Findash({ active = true, paused = false }) {
-  const [state, dispatch] = useReducer(updateLedger, openingLedger);
+export default function Findash({ active = true, paused = false, preview = null }) {
+  const [ledger, setLedger] = useState(openingLedger);
+  const state = preview == null ? ledger : { corrected: preview >= 2, forecast: preview === 1 || preview === 3 };
+  const dispatch = action => setLedger(current => updateLedger(current, action));
   const { observed, fitted, projected, slope } = salesFigures(state);
   const { corrected, forecast } = state;
   return (
-    <div className="sales" data-table-study="findash" data-still={paused || !active}>
+    <div {...takeOver(preview, () => setLedger(state))} className="sales" data-sample-frame={preview} data-table-study="findash" data-correction={corrected} data-forecast={forecast}
+      data-still={paused || !active}>
       <header className="sales-head">
         <p>Monthly revenue · Simulated sales</p>
         <h3>One missing sale</h3>
@@ -84,7 +101,7 @@ export default function Findash({ active = true, paused = false }) {
       <div className="sales-spread">
         <LedgerPlot observed={observed} fitted={fitted} projected={projected} corrected={corrected} />
         <div className="sales-slip">
-          <div role="status" aria-atomic="true" className="sales-total">
+          <div role={preview == null ? "status" : undefined} aria-atomic="true" className="sales-total">
             {forecast ? (
               <>
                 <span>Next January forecast</span><strong>{dollars(projected[0])}</strong>
@@ -133,4 +150,4 @@ export default function Findash({ active = true, paused = false }) {
   );
 }
 
-Findash.propTypes = { active: PropTypes.bool, paused: PropTypes.bool };
+Findash.propTypes = { preview: PropTypes.number, active: PropTypes.bool, paused: PropTypes.bool };

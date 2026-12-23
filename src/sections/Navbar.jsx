@@ -44,19 +44,39 @@ export default function Navbar({ paused, toggle }) {
         }
       });
     }, { signal });
+    const cockpit = document.querySelector(".canopy");
+    const station = cockpit.querySelector(".station");
+    const gauge = cockpit.querySelector(".gauge");
+    const distance = cockpit.querySelector(".distance");
+    let current, lastPercent;
     function shade() {
+      const travel = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const active = scrollY >= travel - 1 ? sections.at(-1) :
+        sections.findLast(el => el.getBoundingClientRect().top <= innerHeight * .35);
+      const percent = Math.round(100 * Math.min(1, Math.max(0, scrollY / travel)));
+      if (percent !== lastPercent) {
+        lastPercent = percent;
+        distance.textContent = percent + "%";
+        gauge.style.strokeDashoffset = 100 - percent;
+      }
       bar.current.classList.toggle("shaded", scrollY > 36);
-      const active = sections.filter(el =>
-        el.getBoundingClientRect().top <= innerHeight * .35).at(-1);
+      if (current === active) return;
+      current = active;
+      const hash = active?.classList.contains("proof44") ? "#projects" : "#" + active?.id;
+      cockpit.dataset.station = hash.slice(1);
+      station.textContent = ({ "#projects": "Work", "#experience": "Career" })[hash] || active?.id || "Home";
       for (const link of links) {
-        if (link.hash === (active?.classList.contains("proof44") ? "#projects" : "#" + active?.id)) link.setAttribute("aria-current", "location");
+        if (link.hash === hash) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       }
     }
     shade();
+    const resize = new ResizeObserver(shade);
+    resize.observe(document.body);
     window.addEventListener("scroll", shade, { passive: true, signal });
     window.addEventListener("resize", shade, { signal });
     return () => {
+      resize.disconnect();
       controller.abort();
       cancelAnimationFrame(restoreFrame);
     };

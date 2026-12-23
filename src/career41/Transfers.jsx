@@ -2,15 +2,15 @@ import PropTypes from "prop-types";
 import { useLayoutEffect, useRef } from "react";
 import { openingPosition, sampleFill } from "./roleScenes.js";
 
-const switchback = ".dealer41-inventory [data-dealer-vehicle=switchback]";
+const listing = ".dealer41-inventory [data-dealer-vehicle]";
 const geometry = {
   tape: {
-    start: [`${switchback}:has([data-selection]) > img`],
+    start: [`${listing}:has([data-selection]) > img`],
     end: [".trade44-measure", ".trade41-tick"],
   },
   paper: {
     start: [".trade41-divisions"],
-    middle: [".research41-archive .research41-baselines"],
+    middle: ['.research41-archive [data-archive-memo="14"]:not([data-removed]) .research41-baselines'],
     end: [".research41-paper mark", ".research41-empty-mark"],
   },
   ledger: {
@@ -36,7 +36,7 @@ function measureExchange(boundary, box, from, destination) {
     "--listing-width": listingWidth,
     "--listing-height": Math.min(70, from?.height ?? 56),
     "--listing-x": canLift ? from.left - box.left + from.width / 2 : -gutter / 2,
-    "--listing-y": canLift ? from.top - box.top + from.height / 2 : -48,
+    "--listing-y": canLift ? from.top - box.top + from.height / 2 : -8,
     "--stock-edge": -gutter / 2,
     "--fold-width": Math.max(4, gutter - 6),
     "--ticket-x": dockX,
@@ -76,7 +76,9 @@ export default function Transfers({ material }) {
       const from = source?.box;
       const destination = anchor(incoming, end);
       if (exchange) {
-        measureExchange(boundary, box, from, destination);
+        const image = boundary.querySelector("img");
+        if (source?.element.src && image.src !== source.element.src) image.src = source.element.src;
+        measureExchange(boundary, box, source?.element.naturalWidth ? from : null, destination);
         return;
       }
       const to = destination?.box;
@@ -137,7 +139,7 @@ export default function Transfers({ material }) {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["open", "data-included", "data-selection", "data-source", "data-lookup", "data-removed", "data-input"],
+      attributeFilter: ["open", "src", "data-included", "data-selection", "data-source", "data-lookup", "data-removed", "data-input"],
     };
     content.observe(outgoing, changes);
     content.observe(incoming, changes);

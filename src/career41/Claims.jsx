@@ -5,7 +5,11 @@ import "./passive44.css";
 const sampleScanCount = lookupFiling("scan", claimId).visited.length;
 
 export default function Claims() {
-  const [mode, setMode] = useState("index");
+  const [{ mode, run }, setLookup] = useState({ mode: "index", run: 0 });
+  function lookup(next) {
+    setHasInput(true);
+    setLookup(previous => ({ mode: next, run: previous.run + 1 }));
+  }
   const [hasInput, setHasInput] = useState(false);
   const [directVisit] = useState(() => window.location.hash === "#experience-ltimindtree");
   const { visited, match } = lookupFiling(mode, claimId);
@@ -24,7 +28,10 @@ export default function Claims() {
           <div className="claims41-tabletop" data-beat="claims">
             <div className="claims41-book">
               <h5>Claims ledger</h5>
-              <div className="claims41-order" aria-hidden="true">
+              <div key={run} className="claims41-order" aria-hidden="true">
+                <svg className="claim-trace" viewBox="0 0 120 20" preserveAspectRatio="none">
+                  <path pathLength="1" d={mode === "scan" ? "M5 5H115V10H5V15H65" : "M65 20V15"} />
+                </svg>
                 {filingRows.map((row, index) => (
                   <span key={row.id} data-hit={row === match || undefined} data-visited={visited.includes(row) || undefined}
                     style={index < sampleScanCount ? { "--scan-order": index / (sampleScanCount - 1) } : undefined} />
@@ -52,8 +59,8 @@ export default function Claims() {
         </figure>
         <div className="career41-controls">
           <div className="career41-choice" role="group" aria-label="Claim lookup method">
-            <button type="button" aria-pressed={mode === "scan"} onClick={() => { setHasInput(true); setMode("scan"); }}>Scan ledger</button>
-            <button type="button" aria-pressed={mode === "index"} onClick={() => { setHasInput(true); setMode("index"); }}>Use index</button>
+            <button type="button" aria-pressed={mode === "scan"} onClick={() => lookup("scan")}>Scan ledger</button>
+            <button type="button" aria-pressed={mode === "index"} onClick={() => lookup("index")}>Use index</button>
           </div>
           <p role="status">
             <strong>{match ? `${claimId} is on page ${match.page}.` : "No matching claim."}</strong>{" "}

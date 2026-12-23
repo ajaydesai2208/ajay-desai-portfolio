@@ -1,0 +1,24 @@
+.fridge { isolation:isolate; overflow:clip; }
+.fridge-plate { position:relative; }
+.assembly-piece { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-paused]) .fridge[data-still=false] .assembly-piece {
+    display:block; position:absolute; width:clamp(36px,22%,72px); aspect-ratio:1; pointer-events:none;
+    background:center/contain no-repeat; z-index:2; opacity:0;
+    animation:assemble-dish 780ms cubic-bezier(.36,.1,.36,.96) both;
+  }
+}
+@keyframes assemble-dish {
+  0% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.6); }
+  15% { opacity:1; }
+  56% { opacity:1; transform:translate(calc(var(--dx)*.46),calc(var(--dy)*.38 - 44px)) rotate(38deg) scale(1.2); filter:drop-shadow(-7px 18px 8px #16090188); }
+  86% { opacity:1; }
+  100% { opacity:0; transform:translate(0,0) rotate(76deg) scale(.4); }
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-paused]) .fridge[data-still=false] {
+    & .fridge-plate {transition:transform .8s cubic-bezier(.22,.7,.25,1)}
+    &[data-passive="3"] .fridge-meal[data-match=true] .fridge-plate {transform:rotate(8deg) scale(1.045)}
+    &[data-passive="3"] .fridge-meal[data-match=true] .fridge-tag {border-color:#ffdf96;color:#ffdf96}
+  }
+}

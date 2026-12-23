@@ -1,3 +1,4 @@
+import { takeOver, useInstrument } from "./financialMotion.js";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { riskProfiles } from "../studies/featured-model.js";
@@ -10,19 +11,26 @@ import "./money43.css";
 const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format;
 
 function PricePlot({ series, indexed, selected }) {
+  const scope = useInstrument();
+  const [session, setSession] = useState(5);
+  const cursorX = 12 + session * 91;
+  function inspect(event) {
+    const { left, width } = event.currentTarget.getBoundingClientRect();
+    setSession(Math.max(0, Math.min(5, Math.round(((event.clientX - left) * 480 / width - 12) / 91))));
+  }
   const bounds = indexed ? [95, 120] : [40, 140];
   const ticks = indexed ? [120, 110, 100] : [140, 100, 60];
   const vertical = (value) => 184 - (value - bounds[0]) / (bounds[1] - bounds[0]) * 166;
   const horizontal = (index) => 12 + index * 91;
   return (
-    <figure className="quant-plot" aria-label={indexed ? "Closing prices rebased to 100" : "Closing prices in dollars"}>
+    <figure ref={scope} className="quant-plot" aria-label={indexed ? "Closing prices rebased to 100" : "Closing prices in dollars"}>
       <div className="quant-grid">
         <div aria-hidden="true" className="quant-scale">
           {ticks.map((tick) => (
             <span key={tick} style={{ top: `${vertical(tick) / 2}%` }}>{indexed ? tick : dollars(tick)}</span>
           ))}
         </div>
-        <svg viewBox="0 0 480 200" preserveAspectRatio="none" aria-hidden="true">
+        <svg onPointerMove={e => { if (e.pointerType === "mouse") inspect(e); }} onPointerDown={inspect} viewBox="0 0 480 200" preserveAspectRatio="none" aria-hidden="true">
           {[0, 1, 2, 3, 4, 5].map((index) => (
             <line key={index} x1={horizontal(index)} x2={horizontal(index)} y1="14" y2="185" className="quant-gridline" />
           ))}
@@ -30,6 +38,15 @@ function PricePlot({ series, indexed, selected }) {
             <line key={tick} x1="12" x2="467" y1={vertical(tick)} y2={vertical(tick)}
               className={tick === 100 && indexed ? "quant-origin" : "quant-gridline"} />
           ))}
+          <g className="px-scope" style={{transform: `translateX(${cursorX}px)`}}>
+            <path d="M0 10V184" stroke="#effffb" strokeOpacity=".6" strokeDasharray="2 3" />
+            {series.map(({ label, values }) => (
+              <g key={label} className={`table-glide quant-track--${label}`} style={{transform:`translateY(${vertical(values[session])}px)`}}>
+                <circle r="15" fill="currentColor" opacity=".14"/>
+                <circle r="10" fill="none" stroke="currentColor" strokeWidth="1.3"/>
+              </g>
+            ))}
+          </g>
           {series.map(({ label, values }) => (
             <g key={label} id={selected === label ? "active-price-line" : undefined} className={`quant-track quant-track--${label}`} data-chart-selected={selected === label}
               data-artifact={selected === label ? "finquant" : undefined}>
@@ -47,7 +64,11 @@ function PricePlot({ series, indexed, selected }) {
             </g>
           ))}
         </svg>
-        <div className="quant-time"><span>Session 1</span><span>Session 6</span></div>
+        <label className="px-session">
+          <input aria-label="Compare closing session" type="range" min="1" max="6" value={session + 1} onChange={e => setSession(Number(e.target.value) - 1)}/>
+          <span>Session {session + 1}</span>
+          {series.map(({label,values,name}) => <span className={`quant-track--${label}`} key={label}>{name} {indexed ? values[session] : dollars(values[session])}</span>)}
+        </label>
       </div>
     </figure>
   );
@@ -132,12 +153,19 @@ function SizingWorksheet({ instrument, entry }) {
 
 SizingWorksheet.propTypes = { instrument: PropTypes.object.isRequired, entry: PropTypes.number.isRequired };
 
-export default function FinQuant({ active = true, paused = false }) {
-  const [indexed, setIndexed] = useState(false);
-  const [selected, setSelected] = useState("A");
+export default function FinQuant({ active = true, paused = false, preview = null }) {
+  const [manualIndex, setIndexed] = useState(false);
+  const [manualSelection, setSelected] = useState("A");
+  const indexed = preview == null ? manualIndex : preview >= 2;
+  const selected = preview == null ? manualSelection : preview === 1 || preview === 2 ? "B" : "A";
+  const handoff = takeOver(preview, () => {
+    setIndexed(indexed);
+    setSelected(selected);
+  });
   const { series, instrument, closes, entry } = researchBrief(indexed, selected);
   return (
-    <div className="quant" data-table-study="finquant" data-still={paused || !active}>
+    <div {...handoff} className="quant" data-table-study="finquant" data-indexed={indexed} data-selected={selected}
+      data-still={paused || !active}>
       <header className="quant-head">
         <div>
           <p>Research brief · Fictional instruments</p>
@@ -160,9 +188,9 @@ export default function FinQuant({ active = true, paused = false }) {
             {indexed ? "Show dollar closes" : "Rebase to 100"}
           </button>
         </div>
-        <div className="quant-note" role="status" aria-atomic="true">
+        <div className="quant-note" role={preview == null ? "status" : undefined} aria-atomic="true">
           <p>{instrument.name} · Six closing prices</p>
-          <strong className="quant-return">+{instrument.change}%</strong>
+          <strong key={selected} className="quant-return">+{instrument.change}%</strong>
           <p>{indexed ? "Both tracks start at 100." : "Dollar closes share one scale."} {instrument.name} went from {dollars(closes[0])} to {dollars(entry)}.</p>
           <ol className="quant-closes" aria-label={`${instrument.name} closes by session`}>
             {closes.map((close, index) => <li key={index}>{dollars(close)}</li>)}
@@ -174,4 +202,4 @@ export default function FinQuant({ active = true, paused = false }) {
   );
 }
 
-FinQuant.propTypes = { active: PropTypes.bool, paused: PropTypes.bool };
+FinQuant.propTypes = { preview: PropTypes.number, active: PropTypes.bool, paused: PropTypes.bool };

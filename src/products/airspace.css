@@ -1,0 +1,35 @@
+.route-flight .route-flight-chart { background: linear-gradient(100deg,#030611e6,#0d243b85), url(/space/stars.webp) center/cover; }
+.route-flight .route-flight-chart :is(.route-flight-label,.route-flight-codes,figcaption) { background:#050f1dc9; }
+.route-flight .route-flight-codes { font-size:clamp(21px,3cqi,34px); }
+.route-flight .route-flight-map { height:calc(100% - 60px); inset-block-start:16px; }
+.airspace-grid { fill:none; stroke:#93e8ff47; stroke-width:.8; }
+.airspace-jet { display:none; filter:drop-shadow(0 0 4px #ffa853); }
+.airspace-delta { display:block; color:#ffcc93; }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-paused]) .route-flight[data-motion=true] .airspace-jet {
+    display:block; animation:airspace-travel 2.4s cubic-bezier(.35,.1,.6,.95) both;
+  }
+  html:not([data-paused]) .route-flight[data-motion=true] .airspace-delta { animation:airspace-in .48s ease-out; }
+}
+@keyframes airspace-travel {
+  0% { offset-distance:0%; opacity:0; }
+  12%, 85% { opacity:1; }
+  100% { offset-distance:100%; opacity:0; }
+}
+@keyframes airspace-in { from { opacity:0; transform:translateY(4px); } }
+@container (max-width: 560px) {
+  .route-flight .route-flight-map { inset-block-start:36px; height:calc(100% - 88px); }
+  .route-flight .route-flight-codes { font-size:18px; }
+}
+.airspace-arrival {fill:none;stroke:#ffdf9c;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.airspace-limb {filter:drop-shadow(0 0 5px #8edfff)}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-paused]) .route-flight[data-motion=true] {
+    & .airspace-arrival {animation:airspace-pulse 1.2s ease-out 2.1s}
+    & .route-flight-map {transition:transform 1.1s cubic-bezier(.22,.7,.25,1)}
+    &[data-passive="1"] .route-flight-map {transform:scale(.95) rotate(-4deg)}
+    &[data-passive="2"] .route-flight-map {transform:translateX(1%) scale(1.03) rotate(2deg)}
+    &[data-passive="3"] .airspace-delta {animation:airspace-in .45s ease-out}
+  }
+}
+@keyframes airspace-pulse {0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(3.3)}}

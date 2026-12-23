@@ -12,7 +12,7 @@ export default function Research() {
   return (
     <div className="career41-spread" data-role-scene="research">
       <div className="career41-shot research41 passive44" data-scene="" data-input={hasInput || undefined}
-        data-direct={directVisit || undefined} aria-labelledby="research41-title">
+        data-trace={source ? "cited" : memo ? "unsupported" : "removed"} data-direct={directVisit || undefined} aria-labelledby="research41-title">
         <figure>
           <figcaption>
             <p>Fictional policy archive</p>
@@ -32,7 +32,11 @@ export default function Research() {
                 );
               })}
             </div>
-            <div className="research41-paper" data-source={source ? "supported" : "empty"}>
+            <svg key={"route" + question + memoAvailable} aria-hidden="true" className="citation-route" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path pathLength="1" d="M1 75V51Q1 48 3 48H43" />
+              <circle cx="1" cy="75" r="1" />
+            </svg>
+            <div key={question + memoAvailable} className="research41-paper" data-source={source ? "supported" : "empty"}>
               {memo ? (
                 <>
                   <p>{memo.id}</p>
