@@ -1,4 +1,4 @@
-export const contactEmail = "ajayhnd1983@gmail.com";
+export const contactEmail = "ajayhnd1973@gmail.com";
 
 export const myProjects = [
   {
